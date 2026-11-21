@@ -14,7 +14,7 @@ The host bootstrap now selects the account invoking sudo, or accepts an explicit
 - A new account named `replica`, UID/GID 2001. The account exists only in the disposable client; no new host account was created.
 - A fresh Git clone in a directory named `robot CV`, testing a path containing a space.
 - No original project downloads, generated image dataset, or ROS build/install/log directories.
-- `bash scripts/install.sh --no-cache --pull`, using a separate image tag. Application layers were rebuilt, apt dependencies downloaded/installed, model/assets fetched and checked, and all five ROS packages compiled.
+- `bash tools/setup/install.sh --no-cache --pull`, using a separate image tag. Application layers were rebuilt, apt dependencies downloaded/installed, model/assets fetched and checked, and all five ROS packages compiled.
 - The existing host Docker daemon and immutable ROS base-image layers were reused. `--pull` refreshed the pinned manifest. The disposable client accessed that daemon through its socket; its supplemental socket group was supplied by the test fixture.
 
 This was **not a newly provisioned VM or newly started Docker daemon**. Package installation and bootstrap account handling were exercised in the fresh client, but its lack of systemd means the systemd daemon-start branch was not exercised there. The README requires a working local Docker daemon and describes session renewal and daemon startup.
@@ -56,6 +56,6 @@ Validated image ID: `sha256:8f1c73a331276d26a47c0cd7c738ea59edbd439bb6fc0f903c48
 - [Path, ownership, terminal, and configuration-preservation checks](../evidence/installation/portability.log)
 - [Anonymous clone failure](../evidence/installation/anonymous_clone.log)
 
-Follow the [README](../README.md) using your own authorised clone. Run `bash scripts/install.sh`, then `bash scripts/verify_install.sh`. To rebuild application layers without cache and refresh the base manifest, pass `--no-cache --pull` to the installer. Later apt repository changes or upstream dependency-tag changes can affect rebuilds; the project does not claim byte-identical images on arbitrary future dates.
+Follow the [README](../README.md) using your own authorised clone. Run `bash tools/setup/install.sh`, then `bash tools/checks/verify_install.sh`. To rebuild application layers without cache and refresh the base manifest, pass `--no-cache --pull` to the installer. Later apt repository changes or upstream dependency-tag changes can affect rebuilds; the project does not claim byte-identical images on arbitrary future dates.
 
 No depth-based person localisation, identity tracking, Nav2, following, or robot motion was enabled by this validation. Physical OAK-D and VPU performance remain **NOT VERIFIED**.

@@ -7,7 +7,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 from ament_index_python.packages import get_package_share_directory
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def generate(case_id):

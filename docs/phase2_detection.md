@@ -92,13 +92,13 @@ Run from the server project directory:
 ```bash
 # Phase 1 image already exists; download the ~10MB model, ~1MB person asset,
 # and pinned source, then build the overlay
-bash scripts/setup_perception.sh
+bash tools/setup/setup_perception.sh
 
 # Six cases; change only virtual person poses, with no robot motion-control input
-bash scripts/run_person_suite.sh
+bash tools/evaluation/run_person_suite.sh
 
 # HOG comparison on the same data, ROS round trips without rendering, and summary
-bash scripts/analyze_person_suite.sh
+bash tools/evaluation/analyze_person_suite.sh
 ```
 
 Download verification, five package builds, six-scene capture, HOG comparison, ROS round trips, and four scoring unit tests were actually executed. Pinned inputs can be reused, but a second full rebuild on a fresh machine has not been performed. Complete PNG data is not distributed through Git and must be captured again for reproduction.

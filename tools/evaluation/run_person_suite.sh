@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/container_common.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../setup/container_common.sh"
 tb4_check_image
 tb4_check_perception
 cd "$TB4_PROJECT_DIR"
@@ -16,6 +16,6 @@ for case_id in "${cases[@]}"; do
   esac
   echo "Running perception case: $case_id"
   docker run "${tb4_docker_args[@]}" --network none "$TB4_IMAGE" \
-    bash scripts/run_person_case.sh "$case_id" > "evidence/phase2/${case_id}_console.log" 2>&1
+    bash tools/simulation/run_person_case.sh "$case_id" > "evidence/phase2/${case_id}_console.log" 2>&1
   echo "Finished perception case: $case_id"
 done

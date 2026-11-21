@@ -99,7 +99,8 @@ The runtime container has no external network, uses localhost ROS discovery and 
 ```text
 turtlebot4_person_following/
   docs/                 Research, selection, design, hardware, plan, test records
-  scripts/              Build, runtime, environment and sensor checks
+  scripts/              Person detection and ranging
+  tools/                Simulation, setup, checks and evaluation
   config/               Model, synchronisation and protection parameters
   worlds/               Stationary test world without a Fuel dependency
   src/                  Future ROS packages; no placeholders presented as features

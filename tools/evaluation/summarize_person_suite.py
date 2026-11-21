@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 from detection_metrics import summarize
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 settings = json.loads((ROOT / 'config/person_scenarios.json').read_text())
 rows, summaries, samples = [], [], []
 for case in settings['cases']:

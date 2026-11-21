@@ -2,14 +2,17 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 import urllib.request
 import urllib.error
 import zipfile
 import tarfile
 import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
 from person_models import download_model, model_catalog
 
-ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'downloads/phase2'
 DEST.mkdir(parents=True, exist_ok=True)
 HF_REV = 'e046fc5125ee6b579f1801f0b6df68a60b949c42'

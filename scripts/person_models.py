@@ -23,7 +23,7 @@ def get_model_path(model_id, root=ROOT):
     path = root / 'downloads/phase2/models' / model['file']
     if not path.is_file() or path.stat().st_size == 0:
         if model.get('local_export'):
-            raise FileNotFoundError(f'Missing {model_id}; run scripts/export_person_pose.py with your local pose .pt weights')
+            raise FileNotFoundError(f'Missing {model_id}; run tools/setup/export_person_pose.py with your local pose .pt weights')
         raise FileNotFoundError(f'Missing or empty {model_id}; run: python3 scripts/person_models.py download {model_id}')
     return path
 
@@ -34,7 +34,7 @@ def download_model(model_id, root=ROOT):
     if path.is_file() and path.stat().st_size > 0:
         return path
     if model.get('local_export'):
-        raise ValueError(f'{model_id} requires a local export; use scripts/export_person_pose.py')
+        raise ValueError(f'{model_id} requires a local export; use tools/setup/export_person_pose.py')
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix('.onnx.part')
     try:

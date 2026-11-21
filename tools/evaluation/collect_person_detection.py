@@ -16,7 +16,7 @@ from rosgraph_msgs.msg import Clock
 from vision_msgs.msg import Detection2DArray
 from detection_metrics import match_frame, summarize
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def stamp_ns(stamp):

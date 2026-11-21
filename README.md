@@ -4,6 +4,8 @@ Phases 1 and 2 provide technical research, an isolated simulation environment, s
 
 The original six-scene benchmark contains 360 frames and 322 visible person annotations. Recall was 78.26% overall, 100% for a nearby single person, 68.33% for crossing people, and 40.91% under occlusion. These are measurements of one synthetic human mesh, not evidence of reliable real-world following. See the [Phase 2 report](docs/phase2_detection.md).
 
+The person detection and ranging code lives in [`scripts/`](scripts). Supporting tools are in [`tools/setup`](tools/setup), [`tools/simulation`](tools/simulation), [`tools/checks`](tools/checks), and [`tools/evaluation`](tools/evaluation).
+
 ## Integration status
 
 Integration with commit [ece8c84](https://github.com/Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7/commit/ece8c84aa07ab65b9950223d08c630c2b4139b6f) is pending because of unresolved merge conflicts. That commit has not been merged into this branch; this version remains based on [23d4ef3](https://github.com/Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7/commit/23d4ef304fd5c5dd1f9569ccbeaa90554fce6038).
@@ -118,15 +120,15 @@ sudo apt-get update
 sudo apt-get install --no-install-recommends -y git ca-certificates
 
 # Clone the requested branch into a directory you own
-git clone --branch robotcv2 --single-branch \
+git clone --branch robotcv3 --single-branch \
   https://github.com/Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7.git robot-cv
 cd robot-cv
 
 # One-time host setup; automatically selects the account invoking sudo
-sudo bash scripts/bootstrap_host.sh
+sudo bash tools/setup/bootstrap_host.sh
 ```
 
-If your account uses SSH authentication, replace the clone URL above with `git@github.com:Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7.git` and keep `--branch robotcv2 --single-branch`.
+If your account uses SSH authentication, replace the clone URL above with `git@github.com:Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7.git` and keep `--branch robotcv3 --single-branch`.
 
 Log out and back in, or disconnect and reconnect SSH, to activate docker-group membership. Return to your clone directory, then confirm Docker access:
 
@@ -134,12 +136,12 @@ Log out and back in, or disconnect and reconnect SSH, to activate docker-group m
 docker info
 ```
 
-If running the bootstrap from a root shell rather than through your own sudo session, specify an existing non-root account explicitly: `bash scripts/bootstrap_host.sh --user ACCOUNT`. There is no fixed username, UID, or host project path.
+If running the bootstrap from a root shell rather than through your own sudo session, specify an existing non-root account explicitly: `bash tools/setup/bootstrap_host.sh --user ACCOUNT`. There is no fixed username, UID, or host project path.
 
 Build the simulation image, download and checksum the model/assets, and compile the perception overlay:
 
 ```bash
-bash scripts/install.sh
+bash tools/setup/install.sh
 ```
 
 This runs `build_env.sh` followed by `setup_perception.sh`. Four ONNX detection models total approximately 143MB, the person asset approximately 1MB, and additional source/vendor dependencies are downloaded during compilation. The base image and apt packages account for most network and disk usage. Logs remain visible in the terminal; a successful install prints `Installation complete`.
@@ -151,7 +153,7 @@ Large inputs and build products are generated locally in `downloads/` and `resea
 ## Verify installation and run Phases 1–2
 
 ```bash
-bash scripts/verify_install.sh
+bash tools/checks/verify_install.sh
 ```
 
 This runs four scoring tests, the 45-second stationary RGB-D/lidar/TF check, all six person-detection scenes, HOG comparison, a 120-image ROS round-trip replay without rendering, and result/provenance generation. Allow several minutes after compilation. It stops at the first failed command and prints `PASS` only after the checks complete.
@@ -171,15 +173,15 @@ Individual commands are also available:
 
 ```bash
 # Stationary virtual sensor check only
-bash scripts/run_env.sh bash scripts/run_smoke.sh
+bash tools/setup/run_env.sh bash tools/checks/run_smoke.sh
 
 # Rebuild only perception, then run the complete scene suite and analysis
-bash scripts/setup_perception.sh
-bash scripts/run_person_suite.sh
-bash scripts/analyze_person_suite.sh
+bash tools/setup/setup_perception.sh
+bash tools/evaluation/run_person_suite.sh
+bash tools/evaluation/analyze_person_suite.sh
 
 # Optional interactive shell; the wrapper automatically detects a terminal
-bash scripts/run_env.sh bash
+bash tools/setup/run_env.sh bash
 ```
 
 All runtime wrappers use the caller's numeric UID/GID, a writable temporary home, a dynamically located host checkout, and the constant internal mount `/workspace`. They work without a TTY in SSH/CI. No physical devices are mapped; capabilities are dropped and resources are limited. Scene services move only synthetic person meshes; no robot velocity or navigation goals are sent.
@@ -192,7 +194,7 @@ Existing installations can download the models without rebuilding or installing 
 
 ```bash
 python3 scripts/person_models.py list
-bash scripts/setup_person_models.sh
+bash tools/setup/setup_person_models.sh
 ```
 
 For a manually prepared simulation, select the launch model with `model:=yolo26s` (or another registered ID). For an existing RGB topic, inside the ROS container use `bash scripts/run_person_detector.sh yolo26s`; start `person_detection_adapter.py` separately for the standard person-only output. Standalone detector selection does not start a camera, tracking, navigation, or robot motion.
@@ -245,8 +247,8 @@ Depth-guided regions remain a proposed direction. Pose-guided ranging now runs t
 The optional `yolo26x-pose` and `yolo26n-pose` entries reuse existing local Ultralytics pose weights. They are not downloaded during the standard four-detector installation. In a Python environment with `ultralytics`, `torch` and `onnx`, export each required checkpoint:
 
 ```bash
-python scripts/export_person_pose.py /path/to/yolo26x-pose.pt --model yolo26x-pose
-python scripts/export_person_pose.py /path/to/yolo26n-pose.pt --model yolo26n-pose
+python tools/setup/export_person_pose.py /path/to/yolo26x-pose.pt --model yolo26x-pose
+python tools/setup/export_person_pose.py /path/to/yolo26n-pose.pt --model yolo26n-pose
 ```
 
 The exporter copies the weights into ignored `downloads/phase2/models`, preserves the originals, and writes ONNX output and a SHA-256 receipt. Export uses raw pose output `[1, 56, 8400]`, 640×640 input and opset 17 for the pinned C++ Pose decoder. PyTorch is needed for export, not for the ROS runtime.
@@ -520,10 +522,10 @@ The point is ahead and to the right, at a horizontal distance of about 3.57 metr
 From the Ubuntu project directory, enter the container and run the remaining commands in that same container terminal:
 
 ```bash
-bash scripts/run_env.sh bash
+bash tools/setup/run_env.sh bash
 source /opt/ros/jazzy/setup.bash
 source /workspace/research_ws/install/setup.bash
-python3 scripts/prepare_person_world.py single_front
+python3 tools/simulation/prepare_person_world.py single_front
 xvfb-run -a ros2 launch /workspace/launch/person_detection_eval.launch.py \
   case:=single_front model:=yolov8n > /tmp/person_detection.log 2>&1 &
 ros2 topic echo /perception/people/distances
@@ -563,17 +565,17 @@ The current output is for inspecting distance and bearing data. It sends no base
 
 ```bash
 # Rebuild without application-layer cache and refresh the pinned base manifest
-bash scripts/install.sh --no-cache --pull
+bash tools/setup/install.sh --no-cache --pull
 
 # Optional: use a separate image tag for an independent checkout
 export TB4_IMAGE=turtlebot4-research:my-test
-bash scripts/install.sh
-bash scripts/verify_install.sh
+bash tools/setup/install.sh
+bash tools/checks/verify_install.sh
 ```
 
 - **Docker unavailable/permission denied:** finish the host bootstrap, reconnect your session, and retry `docker info` without sudo. If Docker is installed but the daemon is stopped, start it with `sudo systemctl start docker` on a systemd host.
 - **Download or registry failure:** check the installation endpoints listed above and retry installation. Asset downloads use temporary files and retries; cached immutable files are checked against committed hashes. A hash mismatch is an error: do not disable verification. Remove only the named corrupt input from your own clone before retrying.
-- **Overlay missing:** run `bash scripts/setup_perception.sh` and inspect the compiler output before starting evaluation. All five upstream packages must build successfully.
+- **Overlay missing:** run `bash tools/setup/setup_perception.sh` and inspect the compiler output before starting evaluation. All five upstream packages must build successfully.
 - **Insufficient disk/memory or slow rendering:** inspect `df -h`, `free -h`, and Docker resource usage, then allocate the recommended VM resources. Do not interpret simulation-time FPS as wall-clock performance. Case-specific logs are in `evidence/phase2/CASE/simulation.log` and `evidence/phase2/CASE_console.log`.
 - **Switching directories after compiling:** CMake/colcon outputs may contain absolute paths. Clone/build in the intended location; rebuild the overlay after moving it. Keep the same `TB4_IMAGE` for installation and execution.
 

@@ -22,4 +22,4 @@ cleanup() {
   kill -TERM "$sim_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
-python3 /workspace/scripts/capture_sensor_smoke.py --duration 45
+python3 /workspace/tools/checks/capture_sensor_smoke.py --duration 45

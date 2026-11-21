@@ -47,7 +47,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('case')
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     cases = json.loads((root / 'config/person_scenarios.json').read_text())['cases']
     people = next(c['actors'] for c in cases if c['id'] == args.case)
     rclpy.init()

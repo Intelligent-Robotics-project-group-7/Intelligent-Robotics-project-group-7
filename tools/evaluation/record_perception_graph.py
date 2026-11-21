@@ -17,7 +17,7 @@ for topic in topics:
 truth_nodes = report['subscriptions']['/evaluation/semantic/labels_map']
 report['detector_subscribed_to_truth'] = any(x['node'] in ('yolo_node', 'person_detection_adapter') for x in truth_nodes)
 report['robot_velocity_topics'] = [name for name,types in report['all_topics'] if 'cmd_vel' in name]
-target = Path(__file__).resolve().parents[1] / 'evidence/phase2/graph_audit.json'
+target = Path(__file__).resolve().parents[2] / 'evidence/phase2/graph_audit.json'
 target.write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({'detector_subscribed_to_truth':report['detector_subscribed_to_truth'],
                   'robot_velocity_topics':report['robot_velocity_topics']},indent=2))

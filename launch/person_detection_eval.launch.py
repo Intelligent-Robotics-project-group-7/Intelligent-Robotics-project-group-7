@@ -60,7 +60,7 @@ def setup(context):
                             '-p', 'minimum_keypoints:=' + LaunchConfiguration('minimum_keypoints').perform(context),
                             '-p', 'outlier_tolerance_m:=' + LaunchConfiguration('outlier_tolerance_m').perform(context),
                             '-p', 'outlier_mad_scale:=' + LaunchConfiguration('outlier_mad_scale').perform(context)], output='screen'),
-        ExecuteProcess(cmd=['python3', str(root / 'scripts/drive_virtual_people.py'), case_id], output='screen'),
+        ExecuteProcess(cmd=['python3', str(root / 'tools/simulation/drive_virtual_people.py'), case_id], output='screen'),
     ]
 
 

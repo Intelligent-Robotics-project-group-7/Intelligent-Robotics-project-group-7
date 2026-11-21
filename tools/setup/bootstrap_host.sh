@@ -2,7 +2,7 @@
 # Run once with sudo on an Ubuntu host. No physical robot drivers are installed.
 set -euo pipefail
 usage() {
-  echo 'Usage: sudo bash scripts/bootstrap_host.sh [--user EXISTING_USER]' >&2
+  echo 'Usage: sudo bash tools/setup/bootstrap_host.sh [--user EXISTING_USER]' >&2
 }
 target_user="${SUDO_USER:-}"
 if [ "${1:-}" = --user ] && [ "$#" -eq 2 ]; then
