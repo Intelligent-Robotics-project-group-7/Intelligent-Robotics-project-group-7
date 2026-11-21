@@ -14,6 +14,9 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from person_models import model_catalog, model_spec, get_model_path
 
 
+LOCALIZATION_OVERRIDES = ('keypoint_threshold', 'minimum_keypoints', 'outlier_tolerance_m', 'outlier_mad_scale')
+
+
 def setup(context):
     root = Path(__file__).resolve().parents[1]
     case_id = LaunchConfiguration('case').perform(context)
@@ -24,6 +27,12 @@ def setup(context):
         raise ValueError('pose_method:=head_point requires a Pose model, e.g. model:=yolo26x-pose')
     method = pose_method if model_type == 'Pose' else 'box_center'
     model_path = get_model_path(model_id)
+    localization_config = LaunchConfiguration('localization_config').perform(context)
+    distance_args = ['--ros-args', '--params-file', localization_config, '-p', f'method:={method}']
+    for name in LOCALIZATION_OVERRIDES:
+        value = LaunchConfiguration(name).perform(context)
+        if value:
+            distance_args.extend(['-p', f'{name}:={value}'])
     generated = root / 'downloads/phase2/generated' / case_id
     description = (generated / 'robot.urdf').read_text()
     camera = '/world/person_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/'
@@ -54,12 +63,7 @@ def setup(context):
              parameters=[str(root / 'config/person_detection.yaml'), {'detection.model_path': str(model_path),
                          'detection.model_type': model_type}]),
         ExecuteProcess(cmd=['python3', str(root / 'scripts/person_detection_adapter.py')], output='screen'),
-        ExecuteProcess(cmd=['python3', str(root / 'scripts/person_distance.py'), '--ros-args',
-                            '-p', 'method:=' + method,
-                            '-p', 'keypoint_threshold:=' + LaunchConfiguration('keypoint_threshold').perform(context),
-                            '-p', 'minimum_keypoints:=' + LaunchConfiguration('minimum_keypoints').perform(context),
-                            '-p', 'outlier_tolerance_m:=' + LaunchConfiguration('outlier_tolerance_m').perform(context),
-                            '-p', 'outlier_mad_scale:=' + LaunchConfiguration('outlier_mad_scale').perform(context)], output='screen'),
+        ExecuteProcess(cmd=['python3', str(root / 'scripts/person_distance.py'), *distance_args], output='screen'),
         ExecuteProcess(cmd=['python3', str(root / 'tools/simulation/drive_virtual_people.py'), case_id], output='screen'),
     ]
 
@@ -72,9 +76,9 @@ def generate_launch_description():
         DeclareLaunchArgument('pose_method', default_value='leg_center',
                               choices=['leg_center', 'keypoint_mean', 'head_point'],
                               description='Localisation method when running a Pose model'),
-        DeclareLaunchArgument('keypoint_threshold', default_value='0.7'),
-        DeclareLaunchArgument('minimum_keypoints', default_value='3'),
-        DeclareLaunchArgument('outlier_tolerance_m', default_value='0.5'),
-        DeclareLaunchArgument('outlier_mad_scale', default_value='3.0'),
+        DeclareLaunchArgument('localization_config', default_value=str(ROOT / 'config/person_localization.yaml'),
+                              description='ROS parameter file for the person distance node'),
+        *[DeclareLaunchArgument(name, default_value='', description='Override the parameter file when set')
+          for name in LOCALIZATION_OVERRIDES],
         OpaqueFunction(function=setup),
     ])

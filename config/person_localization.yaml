@@ -1,0 +1,16 @@
+person_distance:
+  ros__parameters:
+    # 相机光心相对 base_link 原点的位置，单位为米。
+    camera_x_m: -0.0596       # 正值向前
+    camera_y_m: 0.0           # 正值向左
+    camera_height_m: 0.24353  # 正值向上，从底盘原点量起
+
+    # 相机安装角度，单位为度。默认水平朝前。
+    camera_roll_deg: 0.0      # 绕前向轴，正值抬高相机左侧
+    camera_pitch_deg: 0.0     # 正值向下俯视
+    camera_yaw_deg: 0.0       # 正值向左转
+
+    keypoint_threshold: 0.7   # 关键点最低置信度
+    minimum_keypoints: 3      # 全身关键点平均及双髋回退所需的最少点数
+    outlier_tolerance_m: 0.5  # 背景深度筛选的容差，单位为米
+    outlier_mad_scale: 3.0    # 仅用于原 keypoint_mean 模式

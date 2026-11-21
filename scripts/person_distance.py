@@ -7,6 +7,7 @@ import numpy as np
 import rclpy
 from cv_bridge import CvBridge, CvBridgeError
 from geometry_msgs.msg import Pose, PoseArray
+from rcl_interfaces.msg import ParameterDescriptor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
@@ -14,7 +15,8 @@ from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import String
 from vision_msgs.msg import Detection2DArray
 from yolo_msgs.msg import DetectionArray
-from keypoint_distance import SELECTION_POLICIES, measure_head, measure_keypoints, measure_leg_center
+from keypoint_distance import (SELECTION_POLICIES, TURTLEBOT4_CAMERA_OFFSET_M, CameraMount,
+                               measure_head, measure_keypoints, measure_leg_center)
 
 
 def measure_center(depth_m, u, v, k):
@@ -60,6 +62,14 @@ class PersonDistance(Node):
             raise ValueError('invalid_keypoint_parameters')
         if not all(math.isfinite(v) and v > 0 for v in (self.outlier_tolerance, self.outlier_mad_scale)):
             raise ValueError('invalid_depth_outlier_parameters')
+
+        offset_names = ('camera_x_m', 'camera_y_m', 'camera_height_m')
+        offset_m = [self.declare_parameter(name, default, ParameterDescriptor(read_only=True)).value
+                    for name, default in zip(offset_names, TURTLEBOT4_CAMERA_OFFSET_M)]
+        rpy_deg = [self.declare_parameter(f'camera_{axis}_deg', 0.0, ParameterDescriptor(read_only=True)).value
+                   for axis in ('roll', 'pitch', 'yaw')]
+        self.camera = CameraMount(offset_m, rpy_deg)
+
         self.distances = self.create_publisher(String, '/perception/people/distances', 10)
         pose_topic = 'head_poses' if self.method == 'head_point' else 'center_poses'
         self.poses = self.create_publisher(PoseArray, '/perception/people/' + pose_topic, 10)
@@ -72,7 +82,7 @@ class PersonDistance(Node):
             self, Image, '/oakd/rgb/preview/depth', qos_profile=qos_profile_sensor_data)
         self.info = message_filters.Subscriber(
             self, CameraInfo, '/oakd/rgb/preview/camera_info', qos_profile=qos_profile_sensor_data)
-        # Require the same source frame; never combine a box with a newer depth image.
+        # 检测、深度和内参按同一时间戳配对。
         self.sync = message_filters.TimeSynchronizer([self.detections, self.depth, self.info], 20)
         self.sync.registerCallback(self.receive)
 
@@ -120,10 +130,11 @@ class PersonDistance(Node):
                 if pose_mode:
                     nodes = [(p.id, p.point.x, p.point.y, p.score) for p in detection.keypoints.data]
                     if self.method == 'head_point':
-                        person.update(measure_head(image, nodes, info.k, self.threshold))
+                        person.update(measure_head(image, nodes, info.k, self.threshold, camera=self.camera))
                     elif self.method == 'leg_center':
                         person.update(measure_leg_center(image, nodes, info.k, u, v, self.threshold,
-                                                         self.min_points, self.outlier_tolerance))
+                                                         self.min_points, self.outlier_tolerance,
+                                                         camera=self.camera))
                     else:
                         person.update(measure_keypoints(image, nodes, info.k, self.threshold, self.min_points,
                                                         self.outlier_tolerance, self.outlier_mad_scale,
@@ -137,7 +148,7 @@ class PersonDistance(Node):
                 pose = Pose()
                 point = person['position_m']
                 pose.position.x, pose.position.y, pose.position.z = point['x'], point['y'], point['z']
-                # Orientation is the heading towards the point, not the person's facing direction.
+                # 朝向表示小车转向目标的角度。
                 pose.orientation.z = math.sin(person['turn_yaw_rad'] / 2)
                 pose.orientation.w = math.cos(person['turn_yaw_rad'] / 2)
                 poses.poses.append(pose)

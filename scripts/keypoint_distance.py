@@ -10,8 +10,38 @@ HEAD_KEYPOINT_IDS = frozenset(range(1, 6))  # COCO 头部点编号从 1 开始
 HIP_KEYPOINT_IDS = (12, 13)
 LEG_KEYPOINT_IDS = (14, 15, 16, 17)
 UPPER_BODY_KEYPOINT_IDS = frozenset(range(6, 14))
-# 相机相对底盘的固定偏移，单位为米。
+# TurtleBot 4 仿真相机的默认安装位置，单位为米。
 TURTLEBOT4_CAMERA_OFFSET_M = (-0.0596, 0.0, 0.24353)
+
+
+class CameraMount:
+    """相机相对底盘的安装位置和角度。"""
+
+    def __init__(self, offset_m=TURTLEBOT4_CAMERA_OFFSET_M, rpy_deg=(0.0, 0.0, 0.0)):
+        if not all(math.isfinite(value) for value in (*offset_m, *rpy_deg)):
+            raise ValueError('camera mount offsets and angles must be finite')
+
+        roll, pitch, yaw = map(math.radians, rpy_deg)
+        sr, cr = math.sin(roll), math.cos(roll)
+        sp, cp = math.sin(pitch), math.cos(pitch)
+        sy, cy = math.sin(yaw), math.cos(yaw)
+        rotate_x = np.array([[1, 0, 0], [0, cr, -sr], [0, sr, cr]])
+        rotate_y = np.array([[cp, 0, sp], [0, 1, 0], [-sp, 0, cp]])
+        rotate_z = np.array([[cy, -sy, 0], [sy, cy, 0], [0, 0, 1]])
+        self.rotation = rotate_z @ rotate_y @ rotate_x
+        self.offset_m = np.array(offset_m)
+
+    def to_base(self, camera_point):
+        return (self.rotation @ camera_point + self.offset_m).tolist()
+
+
+DEFAULT_CAMERA_MOUNT = CameraMount()
+
+
+def pixel_to_camera_point(u, v, depth, k):
+    """用像素和光轴深度换算相机坐标，X 向前、Y 向左、Z 向上。"""
+    fx, fy, cx, cy = k[0], k[4], k[2], k[5]
+    return depth, (cx - u) * depth / fx, (cy - v) * depth / fy
 
 
 def sample_keypoint_depths(depth_m, keypoints, k, threshold):
@@ -31,7 +61,7 @@ def sample_keypoint_depths(depth_m, keypoints, k, threshold):
         depth = float(depth_m[pixel_v, pixel_u])
         if not math.isfinite(depth) or depth <= 0:
             continue
-        x, y, z = depth, -(pixel_u-cx)*depth/fx, -(pixel_v-cy)*depth/fy
+        x, y, z = pixel_to_camera_point(pixel_u, pixel_v, depth, k)
         samples.append({'id': int(node_id), 'score': float(confidence),
                         'sample_pixel': {'u': pixel_u, 'v': pixel_v}, 'depth_m': depth,
                         'position_m': {'x': x, 'y': y, 'z': z},
@@ -40,7 +70,7 @@ def sample_keypoint_depths(depth_m, keypoints, k, threshold):
     return samples
 
 
-def measure_head(depth_m, keypoints, k, threshold=.7):
+def measure_head(depth_m, keypoints, k, threshold=.7, *, camera=DEFAULT_CAMERA_MOUNT):
     if not math.isfinite(threshold) or not 0 <= threshold <= 1:
         raise ValueError('invalid_keypoint_parameters')
     head_nodes = (point for point in keypoints if point[0] in HEAD_KEYPOINT_IDS)
@@ -50,10 +80,7 @@ def measure_head(depth_m, keypoints, k, threshold=.7):
 
     head = max(samples, key=lambda sample: (sample['score'], -sample['id']))
     camera_point = head['position_m']
-    offset_x, offset_y, offset_z = TURTLEBOT4_CAMERA_OFFSET_M
-    x = camera_point['x'] + offset_x
-    y = camera_point['y'] + offset_y
-    z = camera_point['z'] + offset_z
+    x, y, z = camera.to_base((camera_point['x'], camera_point['y'], camera_point['z']))
     yaw = math.atan2(y, x)
     return {'valid': True, 'keypoint_id': head['id'], 'keypoint_score': head['score'],
             'sample_pixel': head['sample_pixel'], 'depth_m': head['depth_m'],
@@ -62,7 +89,8 @@ def measure_head(depth_m, keypoints, k, threshold=.7):
             'turn_yaw_rad': yaw, 'turn_yaw_deg': math.degrees(yaw)}
 
 
-def measure_leg_center(depth_m, keypoints, k, u, v, threshold=.7, min_points=3, tolerance_m=.5):
+def measure_leg_center(depth_m, keypoints, k, u, v, threshold=.7, min_points=3, tolerance_m=.5,
+                       *, camera=DEFAULT_CAMERA_MOUNT):
     """用人体前景深度和检测框方向估算底盘坐标系下的平面中心。"""
     samples = {point['id']: point for point in sample_keypoint_depths(depth_m, keypoints, k, threshold)}
     height, width = depth_m.shape
@@ -97,19 +125,19 @@ def measure_leg_center(depth_m, keypoints, k, u, v, threshold=.7, min_points=3, 
     if not selected:
         return {'valid': False, 'reason': 'insufficient_foreground_keypoint_depths'}
 
-    offset_x, offset_y, _ = TURTLEBOT4_CAMERA_OFFSET_M
     depth = sum(point['depth_m'] for point in selected) / len(selected)
-    local_x = depth + offset_x
-    local_y = sum(point['position_m']['y'] for point in selected) / len(selected) + offset_y
-    ground_distance = math.hypot(local_x, local_y)
+    camera_y = sum(point['position_m']['y'] for point in selected) / len(selected)
+    camera_z = sum(point['position_m']['z'] for point in selected) / len(selected)
+    center_x, center_y, _ = camera.to_base((depth, camera_y, camera_z))
+    ground_distance = math.hypot(center_x, center_y)
     # 框中心只决定方向，不读取该像素的深度。
-    box_y = (k[2] - u) * depth / k[0] + offset_y
-    box_range = math.hypot(local_x, box_y)
-    if box_range == 0:
+    box_x, box_y, _ = camera.to_base(pixel_to_camera_point(u, v, depth, k))
+    box_range = math.hypot(box_x, box_y)
+    if box_range == 0 or ground_distance == 0:
         return {'valid': False, 'reason': 'undefined_box_bearing'}
 
-    yaw = math.atan2(box_y, local_x)
-    x = ground_distance * (local_x / box_range)
+    yaw = math.atan2(box_y, box_x)
+    x = ground_distance * (box_x / box_range)
     y = ground_distance * (box_y / box_range)
     return {'valid': True, 'range_source': source, 'keypoint_ids': [point['id'] for point in selected],
             'depth_m': depth, 'position_m': {'x': x, 'y': y, 'z': 0.0},

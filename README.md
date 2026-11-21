@@ -210,13 +210,26 @@ ros2 launch /workspace/launch/person_detection_eval.launch.py \
 
 The ROS node publishes the result in `base_link` on `/perception/people/center_poses` and `/perception/people/distances`. In `position_m`, X is forward, Y is left and Z is zero for the planar estimate. `turn_yaw_deg` is the angle from the robot towards that point, positive to the left. The JSON `range_source` and `keypoint_ids` identify the samples used. If all depth checks fail, the JSON marks the detection invalid and the pose array omits it.
 
-The method uses the nominal, level TurtleBot 4 camera mount described below. The mesh-centre reference and standing-person simulation results are described in the [maze report](evidence/group7_leg_geometry/README.md).
+The mesh-centre reference and standing-person simulation results are described in the [maze report](evidence/group7_leg_geometry/README.md).
+
+### Camera mount and depth settings
+
+Edit [`config/person_localization.yaml`](config/person_localization.yaml) and restart the distance node. The simulation launch loads this file by default. To use a separate calibration, pass `localization_config:=/path/to/person_localization.yaml`. For a standalone node:
+
+```bash
+python3 scripts/person_distance.py --ros-args \
+  --params-file config/person_localization.yaml -p method:=leg_center
+```
+
+`camera_x_m`, `camera_y_m` and `camera_height_m` locate the camera's optical centre relative to `base_link`. Use metres, with positive X forward, Y left and Z up. Measure the height from the `base_link` origin. If you measured from the floor, subtract the height of that origin above the floor. The rotation parameters are in degrees. Positive pitch tilts the camera down, positive yaw turns it left, and positive roll raises its left side.
+
+The mount settings apply to `leg_center` and `head_point`. Changing the height alone changes the head's Z coordinate. The planar mode projects onto XY, so it uses the horizontal offsets and mounting angles for position and publishes Z as zero. The same file holds the minimum keypoint confidence, depth tolerance and minimum keypoint count. Explicit launch arguments for those thresholds take precedence over the file.
 
 ## Head-point position and bearing
 
 This first version measures one head point per detected person. In each frame, it chooses the highest-confidence nose, eye or ear keypoint with a score of at least `0.7` and a finite positive depth at that pixel. The RGB keypoints, aligned depth image and camera intrinsics share the same timestamp. If no head point has usable depth, the person's result is marked invalid for that frame.
 
-The camera intrinsics (`fx`, `fy`, `cx`, `cy`) convert the selected RGB pixel `(u, v)` into a viewing ray. Combining that ray with the aligned optical depth `D` gives the point in metres relative to the robot's `base_link`. The camera is assumed to face straight ahead and is fixed at `(-0.0596, 0, 0.24353)` m relative to `base_link`, using the nominal TurtleBot 4 mount in the simulation model.
+The camera intrinsics (`fx`, `fy`, `cx`, `cy`) and aligned optical depth `D` give a point in camera coordinates. The node then applies the configured camera mount to get the point in `base_link`. With the default TurtleBot 4 simulation mount at `(-0.0596, 0, 0.24353)` m and zero mounting angles:
 
 ```text
 x = D - 0.0596               forward
@@ -234,7 +247,7 @@ ros2 launch /workspace/launch/person_detection_eval.launch.py \
 
 `/perception/people/head_poses` publishes valid positions as a `PoseArray` in `base_link`. The pose yaw points from the robot towards the head. `/perception/people/distances` also provides the sampled pixel, head keypoint ID, `position_m`, horizontal distance, and bearing in radians and degrees. Head points are selected independently in each frame, so the selected feature can change as the person turns.
 
-In the Gazebo single-person check, 20 of 21 matched frames had a valid head position. The 20 positions were recomputed from the matching depth images and camera intrinsics and checked against both ROS outputs. One frame gave `(3.45, -0.74, 1.45)` m and a bearing of `-12.17°`. This checks the simulated coordinate conversion and data path. The fixed mount still needs calibration on the physical robot.
+In the Gazebo single-person check, 20 of 21 matched frames had a valid head position. The 20 positions were recomputed from the matching depth images and camera intrinsics and checked against both ROS outputs. One frame gave `(3.45, -0.74, 1.45)` m and a bearing of `-12.17°`. These measurements used the simulated camera mount.
 
 ## Person-centre distance and turn angle
 
