@@ -136,6 +136,8 @@ The measurements go under `downloads/phase4/`. Each test sends one explicit init
 
 In a running simulation, start the evaluation launch with `phase:=3 tracking:=true`. Read the session ID and a confirmed track ID from `/perception/people/tracks`. Publish a `std_msgs/msg/String` with JSON `{"session_id":"<session>","track_id":1}` to `/perception/people/select_target` within the same ROS graph. To clear the target, send the session ID with `"track_id":null`. After a target reaches `LOST`, send a new explicit selection to resume. The output carries the input image timestamp, confirmed and tentative tracks, and the selected target state. [Phase 4 validation report](docs/phase4_tracking.md)
 
+For a locked target with valid depth, the tracker looks up the camera-to-`base_link` transform at the input image timestamp. `target.base_xyz_m` is the transformed point and `target.turn_yaw_rad` / `target.turn_yaw_deg` give its horizontal bearing from the base origin. Positive angles point left, negative angles point right. The new position and angle fields are `null` when depth or the timestamped TF is unavailable. The angle is also `null` at the base origin in the horizontal plane. The tracker publishes this bearing as telemetry and keeps the robot stationary.
+
 ## Rebuild and troubleshooting
 
 ```bash
