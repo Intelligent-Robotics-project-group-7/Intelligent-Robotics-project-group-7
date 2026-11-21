@@ -7,6 +7,9 @@ import numpy as np
 # silently running the retired anatomical preference.
 SELECTION_POLICIES = ('all_valid',)
 HEAD_KEYPOINT_IDS = frozenset(range(1, 6))  # COCO 头部点编号从 1 开始
+HIP_KEYPOINT_IDS = (12, 13)
+LEG_KEYPOINT_IDS = (14, 15, 16, 17)
+UPPER_BODY_KEYPOINT_IDS = frozenset(range(6, 14))
 # 相机相对底盘的固定偏移，单位为米。
 TURTLEBOT4_CAMERA_OFFSET_M = (-0.0596, 0.0, 0.24353)
 
@@ -56,6 +59,61 @@ def measure_head(depth_m, keypoints, k, threshold=.7):
             'sample_pixel': head['sample_pixel'], 'depth_m': head['depth_m'],
             'position_m': {'x': x, 'y': y, 'z': z},
             'distance_m': math.hypot(x, y, z), 'ground_distance_m': math.hypot(x, y),
+            'turn_yaw_rad': yaw, 'turn_yaw_deg': math.degrees(yaw)}
+
+
+def measure_leg_center(depth_m, keypoints, k, u, v, threshold=.7, min_points=3, tolerance_m=.5):
+    """用人体前景深度和检测框方向估算底盘坐标系下的平面中心。"""
+    samples = {point['id']: point for point in sample_keypoint_depths(depth_m, keypoints, k, threshold)}
+    height, width = depth_m.shape
+    if not (0 <= u < width and 0 <= v < height):
+        raise ValueError('box_center_outside_image')
+
+    selected = []
+    source = ''
+    if all(node in samples for node in HIP_KEYPOINT_IDS):
+        left, right = (samples[node]['depth_m'] for node in HIP_KEYPOINT_IDS)
+        if abs(left - right) <= tolerance_m:
+            anchor = (left + right) / 2
+            foreground = {node: point for node, point in samples.items()
+                          if abs(point['depth_m'] - anchor) <= tolerance_m}
+            if all(node in foreground for node in LEG_KEYPOINT_IDS):
+                selected = [foreground[node] for node in LEG_KEYPOINT_IDS]
+                source = 'knee_ankle_foreground'
+            elif len(foreground) >= min_points:
+                selected = list(foreground.values())
+                source = 'hip_anchored_body_range'
+
+    if not selected:
+        face = [point for node, point in samples.items() if node in HEAD_KEYPOINT_IDS]
+        if face:
+            head = max(face, key=lambda point: (point['score'], -point['id']))
+            support = sum(abs(point['depth_m'] - head['depth_m']) <= tolerance_m
+                          for node, point in samples.items() if node in UPPER_BODY_KEYPOINT_IDS)
+            if support >= 2:
+                selected = [head]
+                source = 'head_depth_with_torso_support'
+
+    if not selected:
+        return {'valid': False, 'reason': 'insufficient_foreground_keypoint_depths'}
+
+    offset_x, offset_y, _ = TURTLEBOT4_CAMERA_OFFSET_M
+    depth = sum(point['depth_m'] for point in selected) / len(selected)
+    local_x = depth + offset_x
+    local_y = sum(point['position_m']['y'] for point in selected) / len(selected) + offset_y
+    ground_distance = math.hypot(local_x, local_y)
+    # 框中心只决定方向，不读取该像素的深度。
+    box_y = (k[2] - u) * depth / k[0] + offset_y
+    box_range = math.hypot(local_x, box_y)
+    if box_range == 0:
+        return {'valid': False, 'reason': 'undefined_box_bearing'}
+
+    yaw = math.atan2(box_y, local_x)
+    x = ground_distance * (local_x / box_range)
+    y = ground_distance * (box_y / box_range)
+    return {'valid': True, 'range_source': source, 'keypoint_ids': [point['id'] for point in selected],
+            'depth_m': depth, 'position_m': {'x': x, 'y': y, 'z': 0.0},
+            'distance_m': ground_distance, 'ground_distance_m': ground_distance,
             'turn_yaw_rad': yaw, 'turn_yaw_deg': math.degrees(yaw)}
 
 

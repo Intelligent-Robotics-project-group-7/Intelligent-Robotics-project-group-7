@@ -1,4 +1,4 @@
-"""根据检测框、人体关键点或头部点测距。"""
+"""根据检测框或人体关键点定位。"""
 import json
 import math
 
@@ -14,7 +14,7 @@ from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import String
 from vision_msgs.msg import Detection2DArray
 from yolo_msgs.msg import DetectionArray
-from keypoint_distance import SELECTION_POLICIES, measure_head, measure_keypoints
+from keypoint_distance import SELECTION_POLICIES, measure_head, measure_keypoints, measure_leg_center
 
 
 def measure_center(depth_m, u, v, k):
@@ -52,8 +52,8 @@ class PersonDistance(Node):
         self.outlier_tolerance = self.declare_parameter('outlier_tolerance_m', .5).value
         self.outlier_mad_scale = self.declare_parameter('outlier_mad_scale', 3.).value
         self.selection_policy = self.declare_parameter('selection_policy', 'all_valid').value
-        if self.method not in ('box_center', 'keypoint_mean', 'head_point'):
-            raise ValueError('method must be box_center, keypoint_mean or head_point')
+        if self.method not in ('box_center', 'keypoint_mean', 'head_point', 'leg_center'):
+            raise ValueError('method must be box_center, keypoint_mean, head_point or leg_center')
         if self.selection_policy not in SELECTION_POLICIES:
             raise ValueError('invalid_selection_policy')
         if not math.isfinite(self.threshold) or not 0 <= self.threshold <= 1 or self.min_points < 1:
@@ -77,12 +77,12 @@ class PersonDistance(Node):
         self.sync.registerCallback(self.receive)
 
     def receive(self, detections, depth, info):
-        head_mode = self.method == 'head_point'
         pose_mode = self.method != 'box_center'
-        frame_id = 'base_link' if head_mode else 'assumed_robot'
+        base_frame = self.method in ('head_point', 'leg_center')
+        frame_id = 'base_link' if base_frame else 'assumed_robot'
         output = {'stamp': {'sec': detections.header.stamp.sec, 'nanosec': detections.header.stamp.nanosec},
                   'frame_id': frame_id, 'method': self.method, 'people': []}
-        if not head_mode:
+        if not base_frame:
             output['robot_position_m'] = {'x': 0.0, 'y': 0.0, 'z': 0.0}
             output['robot_yaw_rad'] = 0.0
         if self.method == 'keypoint_mean':
@@ -119,8 +119,11 @@ class PersonDistance(Node):
                     raise ValueError(error)
                 if pose_mode:
                     nodes = [(p.id, p.point.x, p.point.y, p.score) for p in detection.keypoints.data]
-                    if head_mode:
+                    if self.method == 'head_point':
                         person.update(measure_head(image, nodes, info.k, self.threshold))
+                    elif self.method == 'leg_center':
+                        person.update(measure_leg_center(image, nodes, info.k, u, v, self.threshold,
+                                                         self.min_points, self.outlier_tolerance))
                     else:
                         person.update(measure_keypoints(image, nodes, info.k, self.threshold, self.min_points,
                                                         self.outlier_tolerance, self.outlier_mad_scale,

@@ -69,8 +69,9 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('case', default_value='single_front'),
         DeclareLaunchArgument('model', default_value=catalog['default_model'], choices=list(catalog['models'])),
-        DeclareLaunchArgument('pose_method', default_value='keypoint_mean', choices=['keypoint_mean', 'head_point'],
-                              description='Ranging method when running a Pose model'),
+        DeclareLaunchArgument('pose_method', default_value='leg_center',
+                              choices=['leg_center', 'keypoint_mean', 'head_point'],
+                              description='Localisation method when running a Pose model'),
         DeclareLaunchArgument('keypoint_threshold', default_value='0.7'),
         DeclareLaunchArgument('minimum_keypoints', default_value='3'),
         DeclareLaunchArgument('outlier_tolerance_m', default_value='0.5'),

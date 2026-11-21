@@ -199,6 +199,19 @@ bash tools/setup/setup_person_models.sh
 
 For a manually prepared simulation, select the launch model with `model:=yolo26s` (or another registered ID). For an existing RGB topic, inside the ROS container use `bash scripts/run_person_detector.sh yolo26s`; start `person_detection_adapter.py` separately for the standard person-only output. Standalone detector selection does not start a camera, tracking, navigation, or robot motion.
 
+## Planar person position and bearing
+
+With a Pose model, the default `leg_center` method estimates the ground-plane projection of the person's centre. It uses the midpoint of both knees and both ankles for horizontal range, after checking their optical depths against a consistent hip pair. If any leg point fails, it uses the other hip-consistent body points. If that fails too, it uses a head point only when at least two upper-body keypoints support its depth. The RGB box centre supplies the bearing using the selected foreground depth.
+
+```bash
+ros2 launch /workspace/launch/person_detection_eval.launch.py \
+  case:=single_front model:=yolo26x-pose pose_method:=leg_center
+```
+
+The ROS node publishes the result in `base_link` on `/perception/people/center_poses` and `/perception/people/distances`. In `position_m`, X is forward, Y is left and Z is zero for the planar estimate. `turn_yaw_deg` is the angle from the robot towards that point, positive to the left. The JSON `range_source` and `keypoint_ids` identify the samples used. If all depth checks fail, the JSON marks the detection invalid and the pose array omits it.
+
+The method uses the nominal, level TurtleBot 4 camera mount described below. The mesh-centre reference and standing-person simulation results are described in the [maze report](evidence/group7_leg_geometry/README.md).
+
 ## Head-point position and bearing
 
 This first version measures one head point per detected person. In each frame, it chooses the highest-confidence nose, eye or ear keypoint with a score of at least `0.7` and a finite positive depth at that pixel. The RGB keypoints, aligned depth image and camera intrinsics share the same timestamp. If no head point has usable depth, the person's result is marked invalid for that frame.
@@ -219,7 +232,7 @@ ros2 launch /workspace/launch/person_detection_eval.launch.py \
   case:=single_front model:=yolo26x-pose pose_method:=head_point
 ```
 
-`/perception/people/head_poses` publishes valid positions as a `PoseArray` in `base_link`. The pose yaw points from the robot towards the head. `/perception/people/distances` also provides the sampled pixel, head keypoint ID, `position_m`, horizontal distance, and bearing in radians and degrees. `keypoint_mean` remains the default Pose mode. Head points are selected independently in each frame, so the selected feature can change as the person turns.
+`/perception/people/head_poses` publishes valid positions as a `PoseArray` in `base_link`. The pose yaw points from the robot towards the head. `/perception/people/distances` also provides the sampled pixel, head keypoint ID, `position_m`, horizontal distance, and bearing in radians and degrees. Head points are selected independently in each frame, so the selected feature can change as the person turns.
 
 In the Gazebo single-person check, 20 of 21 matched frames had a valid head position. The 20 positions were recomputed from the matching depth images and camera intrinsics and checked against both ROS outputs. One frame gave `(3.45, -0.74, 1.45)` m and a bearing of `-12.17°`. This checks the simulated coordinate conversion and data path. The fixed mount still needs calibration on the physical robot.
 
@@ -257,14 +270,14 @@ With the simulation assets prepared and the ROS/perception overlay sourced in th
 
 ```bash
 ros2 launch /workspace/launch/person_detection_eval.launch.py \
-  case:=single_front model:=yolo26x-pose \
+  case:=single_front model:=yolo26x-pose pose_method:=keypoint_mean \
   keypoint_threshold:=0.7 minimum_keypoints:=3 \
   outlier_tolerance_m:=0.5 outlier_mad_scale:=3.0
 ```
 
 For each person independently, the distance node reads `/perception/people/poses2d` and exactly timestamp-matched aligned depth and camera intrinsics. It retains nodes with confidence ≥0.7, in-image coordinates and finite positive depth. It computes the median optical depth and median absolute deviation (MAD), then rejects nodes whose depth differs from the median by more than `max(0.5 m, 3 × 1.4826 × MAD)`. The 0.5 m tolerance and MAD multiplier are configurable. At least three nodes must remain; otherwise the result is invalid, with no box-centre fallback.
 
-In pose mode, `depth_m` is the arithmetic mean of retained optical depths; `distance_m` is the arithmetic mean of retained 3D node ranges; `ground_distance_m` is the mean horizontal node range. `position_m` and `/perception/people/center_poses` contain the nodes' 3D centroid, and the bearing points towards that centroid. `centroid_distance_m` is its range, which can differ from the mean node range. These are camera-relative quantities under the existing origin assumptions, not anatomical centre-of-mass measurements.
+In `keypoint_mean` mode, `depth_m` is the arithmetic mean of retained optical depths; `distance_m` is the arithmetic mean of retained 3D node ranges; `ground_distance_m` is the mean horizontal node range. `position_m` and `/perception/people/center_poses` contain the nodes' 3D centroid, and the bearing points towards that centroid. `centroid_distance_m` is its range, which can differ from the mean node range. These are camera-relative quantities under the existing origin assumptions, not anatomical centre-of-mass measurements.
 
 JSON output includes `method`, `sample_count`, `candidate_count`, `rejected_count`, the accepted `samples`, and `rejected_samples` with pixel, node ID, confidence, depth and rejection reason. COCO node IDs follow the pinned ROS decoder's 1–17 numbering. The external preview displays USED nodes in green and rejected depth samples as red crosses, with per-node confidence/depth/range/status tables. Its pose mode switches between x and n; the original detector mode keeps the four box-detector choices. Local test scripts and accuracy reports remain in the sibling `treerobot-CVothers` directory.
 
