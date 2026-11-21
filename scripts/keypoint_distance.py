@@ -6,22 +6,12 @@ import numpy as np
 # Kept as a compatibility parameter so stale callers fail explicitly instead of
 # silently running the retired anatomical preference.
 SELECTION_POLICIES = ('all_valid',)
+HEAD_KEYPOINT_IDS = frozenset(range(1, 6))  # COCO 头部点编号从 1 开始
+# 相机相对底盘的固定偏移，单位为米。
+TURTLEBOT4_CAMERA_OFFSET_M = (-0.0596, 0.0, 0.24353)
 
 
-def measure_keypoints(depth_m, keypoints, k, threshold=.7, min_points=3,
-                      outlier_tolerance_m=.5, outlier_mad_scale=3., selection_policy='all_valid'):
-    """keypoints contains (id, u, v, confidence); average valid nodes equally.
-
-    depth_m is optical Z in metres. distance_m is the mean of the nodes'
-    Euclidean ranges, while position_m is their 3D centroid. They differ.
-    All surviving nodes are averaged without anatomical preference.
-    """
-    if not math.isfinite(threshold) or not 0 <= threshold <= 1 or min_points < 1:
-        raise ValueError('invalid_keypoint_parameters')
-    if not all(math.isfinite(v) and v > 0 for v in (outlier_tolerance_m, outlier_mad_scale)):
-        raise ValueError('invalid_depth_outlier_parameters')
-    if selection_policy not in SELECTION_POLICIES:
-        raise ValueError('invalid_selection_policy')
+def sample_keypoint_depths(depth_m, keypoints, k, threshold):
     if depth_m.ndim != 2:
         raise ValueError('invalid_depth_shape')
     fx, fy, cx, cy = k[0], k[4], k[2], k[5]
@@ -44,6 +34,46 @@ def measure_keypoints(depth_m, keypoints, k, threshold=.7, min_points=3,
                         'position_m': {'x': x, 'y': y, 'z': z},
                         'distance_m': math.sqrt(x*x+y*y+z*z),
                         'ground_distance_m': math.hypot(x, y)})
+    return samples
+
+
+def measure_head(depth_m, keypoints, k, threshold=.7):
+    if not math.isfinite(threshold) or not 0 <= threshold <= 1:
+        raise ValueError('invalid_keypoint_parameters')
+    head_nodes = (point for point in keypoints if point[0] in HEAD_KEYPOINT_IDS)
+    samples = sample_keypoint_depths(depth_m, head_nodes, k, threshold)
+    if not samples:
+        return {'valid': False, 'reason': 'no_valid_head_keypoint_depth'}
+
+    head = max(samples, key=lambda sample: (sample['score'], -sample['id']))
+    camera_point = head['position_m']
+    offset_x, offset_y, offset_z = TURTLEBOT4_CAMERA_OFFSET_M
+    x = camera_point['x'] + offset_x
+    y = camera_point['y'] + offset_y
+    z = camera_point['z'] + offset_z
+    yaw = math.atan2(y, x)
+    return {'valid': True, 'keypoint_id': head['id'], 'keypoint_score': head['score'],
+            'sample_pixel': head['sample_pixel'], 'depth_m': head['depth_m'],
+            'position_m': {'x': x, 'y': y, 'z': z},
+            'distance_m': math.hypot(x, y, z), 'ground_distance_m': math.hypot(x, y),
+            'turn_yaw_rad': yaw, 'turn_yaw_deg': math.degrees(yaw)}
+
+
+def measure_keypoints(depth_m, keypoints, k, threshold=.7, min_points=3,
+                      outlier_tolerance_m=.5, outlier_mad_scale=3., selection_policy='all_valid'):
+    """keypoints contains (id, u, v, confidence); average valid nodes equally.
+
+    depth_m is optical Z in metres. distance_m is the mean of the nodes'
+    Euclidean ranges, while position_m is their 3D centroid. They differ.
+    All surviving nodes are averaged without anatomical preference.
+    """
+    if not math.isfinite(threshold) or not 0 <= threshold <= 1 or min_points < 1:
+        raise ValueError('invalid_keypoint_parameters')
+    if not all(math.isfinite(v) and v > 0 for v in (outlier_tolerance_m, outlier_mad_scale)):
+        raise ValueError('invalid_depth_outlier_parameters')
+    if selection_policy not in SELECTION_POLICIES:
+        raise ValueError('invalid_selection_policy')
+    samples = sample_keypoint_depths(depth_m, keypoints, k, threshold)
     candidates = samples
     rejected = []
     median = gate = None

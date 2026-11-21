@@ -1,4 +1,4 @@
-"""Measure each person's box centre or confident pose nodes from an assumed origin."""
+"""根据检测框、人体关键点或头部点测距。"""
 import json
 import math
 
@@ -14,7 +14,7 @@ from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import String
 from vision_msgs.msg import Detection2DArray
 from yolo_msgs.msg import DetectionArray
-from keypoint_distance import SELECTION_POLICIES, measure_keypoints
+from keypoint_distance import SELECTION_POLICIES, measure_head, measure_keypoints
 
 
 def measure_center(depth_m, u, v, k):
@@ -52,8 +52,8 @@ class PersonDistance(Node):
         self.outlier_tolerance = self.declare_parameter('outlier_tolerance_m', .5).value
         self.outlier_mad_scale = self.declare_parameter('outlier_mad_scale', 3.).value
         self.selection_policy = self.declare_parameter('selection_policy', 'all_valid').value
-        if self.method not in ('box_center', 'keypoint_mean'):
-            raise ValueError('method must be box_center or keypoint_mean')
+        if self.method not in ('box_center', 'keypoint_mean', 'head_point'):
+            raise ValueError('method must be box_center, keypoint_mean or head_point')
         if self.selection_policy not in SELECTION_POLICIES:
             raise ValueError('invalid_selection_policy')
         if not math.isfinite(self.threshold) or not 0 <= self.threshold <= 1 or self.min_points < 1:
@@ -61,10 +61,12 @@ class PersonDistance(Node):
         if not all(math.isfinite(v) and v > 0 for v in (self.outlier_tolerance, self.outlier_mad_scale)):
             raise ValueError('invalid_depth_outlier_parameters')
         self.distances = self.create_publisher(String, '/perception/people/distances', 10)
-        self.poses = self.create_publisher(PoseArray, '/perception/people/center_poses', 10)
+        pose_topic = 'head_poses' if self.method == 'head_point' else 'center_poses'
+        self.poses = self.create_publisher(PoseArray, '/perception/people/' + pose_topic, 10)
+        pose_mode = self.method != 'box_center'
         self.detections = message_filters.Subscriber(
-            self, DetectionArray if self.method == 'keypoint_mean' else Detection2DArray,
-            '/perception/people/poses2d' if self.method == 'keypoint_mean' else '/perception/people/detections2d',
+            self, DetectionArray if pose_mode else Detection2DArray,
+            '/perception/people/poses2d' if pose_mode else '/perception/people/detections2d',
             qos_profile=10)
         self.depth = message_filters.Subscriber(
             self, Image, '/oakd/rgb/preview/depth', qos_profile=qos_profile_sensor_data)
@@ -75,16 +77,19 @@ class PersonDistance(Node):
         self.sync.registerCallback(self.receive)
 
     def receive(self, detections, depth, info):
+        head_mode = self.method == 'head_point'
+        pose_mode = self.method != 'box_center'
+        frame_id = 'base_link' if head_mode else 'assumed_robot'
         output = {'stamp': {'sec': detections.header.stamp.sec, 'nanosec': detections.header.stamp.nanosec},
-                  'frame_id': 'assumed_robot',
-                  'robot_position_m': {'x': 0.0, 'y': 0.0, 'z': 0.0},
-                  'robot_yaw_rad': 0.0, 'people': []}
-        output['method'] = self.method
+                  'frame_id': frame_id, 'method': self.method, 'people': []}
+        if not head_mode:
+            output['robot_position_m'] = {'x': 0.0, 'y': 0.0, 'z': 0.0}
+            output['robot_yaw_rad'] = 0.0
         if self.method == 'keypoint_mean':
             output['selection_policy'] = self.selection_policy
         poses = PoseArray()
         poses.header.stamp = detections.header.stamp
-        poses.header.frame_id = 'assumed_robot'
+        poses.header.frame_id = frame_id
         image = None
         error = None
         try:
@@ -100,7 +105,6 @@ class PersonDistance(Node):
         except (ValueError, CvBridgeError) as exc:
             error = str(exc)
         for index, detection in enumerate(detections.detections):
-            pose_mode = self.method == 'keypoint_mean'
             if not pose_mode and (not detection.results or detection.results[0].hypothesis.class_id != 'person'):
                 continue
             u = float(detection.bbox.center.position.x)
@@ -115,9 +119,12 @@ class PersonDistance(Node):
                     raise ValueError(error)
                 if pose_mode:
                     nodes = [(p.id, p.point.x, p.point.y, p.score) for p in detection.keypoints.data]
-                    person.update(measure_keypoints(image, nodes, info.k, self.threshold, self.min_points,
-                                                    self.outlier_tolerance, self.outlier_mad_scale,
-                                                    self.selection_policy))
+                    if head_mode:
+                        person.update(measure_head(image, nodes, info.k, self.threshold))
+                    else:
+                        person.update(measure_keypoints(image, nodes, info.k, self.threshold, self.min_points,
+                                                        self.outlier_tolerance, self.outlier_mad_scale,
+                                                        self.selection_policy))
                 else:
                     person.update(measure_center(image, u, v, info.k))
                     person['valid'] = True

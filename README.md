@@ -1,6 +1,6 @@
 # TurtleBot 4 Person Detection and Following Research
 
-Phases 1 and 2 provide technical research, an isolated simulation environment, sensor checks, and 2D person detection. Depth ranging supports the box-centre baseline and a YOLO26 Pose mode that averages high-confidence nodes after rejecting depth outliers, assuming the robot is at (0, 0, 0) with zero heading. All hardware is virtual. Real robot pose, camera mounting offsets, identity tracking and following are not integrated.
+Phases 1 and 2 provide technical research, an isolated simulation environment, sensor checks, and 2D person detection. Depth ranging supports box-centre sampling and a YOLO26 Pose mode that averages high-confidence nodes after rejecting depth outliers. The optional [head-point mode](#head-point-position-and-bearing) estimates a person's head position and bearing relative to the TurtleBot 4 using a fixed camera mount. Testing so far uses Gazebo simulation.
 
 The original six-scene benchmark contains 360 frames and 322 visible person annotations. Recall was 78.26% overall, 100% for a nearby single person, 68.33% for crossing people, and 40.91% under occlusion. These are measurements of one synthetic human mesh, not evidence of reliable real-world following. See the [Phase 2 report](docs/phase2_detection.md).
 
@@ -197,6 +197,30 @@ bash scripts/setup_person_models.sh
 
 For a manually prepared simulation, select the launch model with `model:=yolo26s` (or another registered ID). For an existing RGB topic, inside the ROS container use `bash scripts/run_person_detector.sh yolo26s`; start `person_detection_adapter.py` separately for the standard person-only output. Standalone detector selection does not start a camera, tracking, navigation, or robot motion.
 
+## Head-point position and bearing
+
+This first version measures one head point per detected person. In each frame, it chooses the highest-confidence nose, eye or ear keypoint with a score of at least `0.7` and a finite positive depth at that pixel. The RGB keypoints, aligned depth image and camera intrinsics share the same timestamp. If no head point has usable depth, the person's result is marked invalid for that frame.
+
+The camera intrinsics (`fx`, `fy`, `cx`, `cy`) convert the selected RGB pixel `(u, v)` into a viewing ray. Combining that ray with the aligned optical depth `D` gives the point in metres relative to the robot's `base_link`. The camera is assumed to face straight ahead and is fixed at `(-0.0596, 0, 0.24353)` m relative to `base_link`, using the nominal TurtleBot 4 mount in the simulation model.
+
+```text
+x = D - 0.0596               forward
+y = (cx - u) * D / fx        left
+z = (cy - v) * D / fy + 0.24353   up
+bearing = atan2(y, x)        positive left, negative right
+```
+
+With the Pose model installed, the simulation assets prepared and the ROS/perception overlay sourced in the same container:
+
+```bash
+ros2 launch /workspace/launch/person_detection_eval.launch.py \
+  case:=single_front model:=yolo26x-pose pose_method:=head_point
+```
+
+`/perception/people/head_poses` publishes valid positions as a `PoseArray` in `base_link`. The pose yaw points from the robot towards the head. `/perception/people/distances` also provides the sampled pixel, head keypoint ID, `position_m`, horizontal distance, and bearing in radians and degrees. `keypoint_mean` remains the default Pose mode. Head points are selected independently in each frame, so the selected feature can change as the person turns.
+
+In the Gazebo single-person check, 20 of 21 matched frames had a valid head position. The 20 positions were recomputed from the matching depth images and camera intrinsics and checked against both ROS outputs. One frame gave `(3.45, -0.74, 1.45)` m and a bearing of `-12.17°`. This checks the simulated coordinate conversion and data path. The fixed mount still needs calibration on the physical robot.
+
 ## Person-centre distance and turn angle
 
 `scripts/person_distance.py` reads the depth at the geometric centre of a YOLO person box and calculates the distance and bearing to that point. The detection launch file starts it automatically. This is the centre of the image rectangle, not the person's centre of mass or a fixed anatomical landmark.
@@ -244,7 +268,7 @@ JSON output includes `method`, `sample_count`, `candidate_count`, `rejected_coun
 
 ### Body-part-neutral node averaging
 
-The experimental eye/head-first anatomical preference has been removed at the user's request. There is no head/torso/limb priority or launch control for it. All nodes that pass the original confidence, aligned-depth, global outlier and minimum-count checks contribute equally. Qualified eye/head nodes can still contribute normally; they receive no preference. `selection_policy=all_valid` remains as a compatibility value in the data interface; the retired value is rejected explicitly.
+In `keypoint_mean`, all nodes that pass the confidence, aligned-depth, global outlier and minimum-count checks contribute equally. `selection_policy=all_valid` remains as a compatibility value in the data interface. Use the separate `head_point` mode to publish a single head keypoint in `base_link`.
 
 The source and measurements of the removed experiment are retained only in the external test archive. Camera-height experiments, including a rig matching the robot's nominal approximately 25 cm mount and a matched-optics 90 cm control, are reported below; raw records remain in the external development archive. The existing robot simulation and depth-unit/coordinate conventions are preserved.
 
