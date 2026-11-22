@@ -138,6 +138,8 @@ In a running simulation, start the evaluation launch with `phase:=3 tracking:=tr
 
 For a locked target with valid depth, the tracker looks up the camera-to-`base_link` transform at the input image timestamp. `target.base_xyz_m` is the transformed point and `target.turn_yaw_rad` / `target.turn_yaw_deg` give its horizontal bearing from the base origin. Positive angles point left, negative angles point right. The new position and angle fields are `null` when depth or the timestamped TF is unavailable. The angle is also `null` at the base origin in the horizontal plane. The tracker publishes this bearing as telemetry and keeps the robot stationary.
 
+Call `/perception/people/get_target` to read one snapshot, or subscribe to `/perception/people/tracks` for continuous updates. See the [Person Target API](docs/person_target_api.md) for commands, Python usage, fields, and failure responses.
+
 ## Rebuild and troubleshooting
 
 ```bash

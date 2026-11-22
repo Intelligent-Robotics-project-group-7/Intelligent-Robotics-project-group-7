@@ -6,6 +6,7 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
     ros-jazzy-irobot-create-nodes \
     ros-jazzy-cv-bridge \
     ros-jazzy-image-transport \
+    ros-jazzy-std-srvs \
     ros-jazzy-tf2-geometry-msgs \
     ros-jazzy-vision-msgs \
     python3-colcon-common-extensions \
