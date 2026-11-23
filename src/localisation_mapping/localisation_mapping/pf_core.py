@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
+from scipy.ndimage import distance_transform_edt
 
 
 def wrap_angle(theta):
@@ -130,4 +131,118 @@ def predict_odometry(poses, ds, dtheta, sigma_s=0.0, sigma_theta=0.0, rng=None):
     out[:, 1] = poses[:, 1] + ds_i * np.sin(mid_heading)
     out[:, 2] = wrap_angle(poses[:, 2] + dtheta_i)
     return out
+
+
+class LikelihoodField:
+    #Map lookup: metres from each cell to the nearest occupied cell
+
+    def __init__(self, occupancy, resolution, origin_x=0.0, origin_y=0.0,
+                 occupied_threshold=50):
+        occupancy = np.asarray(occupancy)
+        if occupancy.ndim != 2:
+            raise ValueError('occupancy must be a 2D grid')
+        if resolution <= 0.0:
+            raise ValueError('resolution must be positive')
+
+        self.resolution = float(resolution)
+        self.origin_x = float(origin_x)
+        self.origin_y = float(origin_y)
+        self.height, self.width = occupancy.shape
+
+        obstacles = occupancy >= int(occupied_threshold)
+        # EDT distance is to nearest 0, so obstacles are 0 and free/unknown are 1
+        binary = np.where(obstacles, 0, 1).astype(np.uint8)
+        self.distances = distance_transform_edt(binary).astype(float) * self.resolution
+
+    def world_to_grid(self, x, y):
+        gx = np.floor((np.asarray(x, dtype=float) - self.origin_x) / self.resolution).astype(int)
+        gy = np.floor((np.asarray(y, dtype=float) - self.origin_y) / self.resolution).astype(int)
+        return gx, gy
+
+    def distance_at(self, x, y, out_of_bounds=1e6):
+        #Nearest-obstacle distance (m); large value if outside the map
+        gx, gy = self.world_to_grid(x, y)
+        gx = np.asarray(gx)
+        gy = np.asarray(gy)
+        inside = (gx >= 0) & (gx < self.width) & (gy >= 0) & (gy < self.height)
+        out = np.full(gx.shape, float(out_of_bounds), dtype=float)
+        if np.any(inside):
+            out[inside] = self.distances[gy[inside], gx[inside]]
+        return out if out.shape else float(out)
+
+
+def make_box_occupancy(width_m, height_m, resolution, wall_thickness_m=None):
+    #Fake room: free inside, occupied border (for unit tests)
+    if wall_thickness_m is None:
+        wall_thickness_m = resolution
+    cols = max(3, int(round(width_m / resolution)))
+    rows = max(3, int(round(height_m / resolution)))
+    grid = np.zeros((rows, cols), dtype=np.int8)
+    border = max(1, int(round(wall_thickness_m / resolution)))
+    grid[:border, :] = 100
+    grid[-border:, :] = 100
+    grid[:, :border] = 100
+    grid[:, -border:] = 100
+    return grid
+
+
+def beam_endpoints(poses, ranges, angles):
+    #World (x, y) hit points for each particle and beam
+    poses = np.asarray(poses, dtype=float)
+    ranges = np.asarray(ranges, dtype=float)
+    angles = np.asarray(angles, dtype=float)
+    if poses.ndim != 2 or poses.shape[1] != 3:
+        raise ValueError('poses must have shape (N, 3)')
+    if ranges.shape != angles.shape:
+        raise ValueError('ranges and angles must have the same shape')
+
+    heading = poses[:, 2][:, None] + angles[None, :]
+    x = poses[:, 0][:, None] + ranges[None, :] * np.cos(heading)
+    y = poses[:, 1][:, None] + ranges[None, :] * np.sin(heading)
+    return x, y
+
+
+def measurement_log_likelihood(
+        poses, ranges, angles, field, sigma=0.2, z_hit=0.95, z_rand=0.05,
+        max_range=12.0, beam_stride=1):
+    #S4 weight step: log p(z|x) via likelihood-field beam endpoints
+    poses = np.asarray(poses, dtype=float)
+    ranges = np.asarray(ranges, dtype=float)
+    angles = np.asarray(angles, dtype=float)
+    if poses.ndim != 2 or poses.shape[1] != 3:
+        raise ValueError('poses must have shape (N, 3)')
+    if sigma <= 0.0:
+        raise ValueError('sigma must be positive')
+    if beam_stride < 1:
+        raise ValueError('beam_stride must be >= 1')
+
+    idx = np.arange(0, ranges.size, beam_stride)
+    ranges = ranges[idx]
+    angles = angles[idx]
+
+    valid = np.isfinite(ranges) & (ranges >= 0.0) & (ranges <= max_range)
+    if not np.any(valid):
+        return np.zeros(poses.shape[0], dtype=float)
+
+    ranges = ranges[valid]
+    angles = angles[valid]
+    x_end, y_end = beam_endpoints(poses, ranges, angles)
+    dist = field.distance_at(x_end, y_end)
+
+    #Mixture: Gaussian hit on nearest obstacle + small uniform random term
+    p_hit = np.exp(-(dist * dist) / (2.0 * sigma * sigma))
+    p = z_hit * p_hit + z_rand / max_range
+    p = np.clip(p, 1e-300, None)
+    return np.sum(np.log(p), axis=1)
+
+
+def weight_particles_from_scan(
+        poses, ranges, angles, field, sigma=0.2, z_hit=0.95, z_rand=0.05,
+        max_range=12.0, beam_stride=1):
+    #Unnormalised weights from a LiDAR scan (normalise separately)
+    log_w = measurement_log_likelihood(
+        poses, ranges, angles, field, sigma=sigma, z_hit=z_hit, z_rand=z_rand,
+        max_range=max_range, beam_stride=beam_stride)
+    log_w = log_w - np.max(log_w)
+    return np.exp(log_w)
 

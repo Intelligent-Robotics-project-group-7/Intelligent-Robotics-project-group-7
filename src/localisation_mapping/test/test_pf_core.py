@@ -12,17 +12,47 @@ if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
 from localisation_mapping.pf_core import (
+    LikelihoodField,
     create_particles,
     create_uniform_particles,
     effective_sample_size,
+    make_box_occupancy,
+    measurement_log_likelihood,
     normalize_weights,
     odometry_from_wheels,
     predict_odometry,
+    weight_particles_from_scan,
     weighted_covariance,
     weighted_mean_pose,
     wrap_angle,
     yaw_error,
 )
+
+
+def _raycast_box_scan(x, y, theta, angles, width_m, height_m, resolution=0.1,
+                      max_range=10.0):
+    #Ranges to the inner face of border wall cells (avoids out-of-map endpoints)
+    x_min = 0.5 * resolution
+    y_min = 0.5 * resolution
+    x_max = width_m - 0.5 * resolution
+    y_max = height_m - 0.5 * resolution
+    ranges = []
+    for a in angles:
+        bearing = theta + a
+        dx = math.cos(bearing)
+        dy = math.sin(bearing)
+        hits = []
+        if dx > 1e-9:
+            hits.append((x_max - x) / dx)
+        if dx < -1e-9:
+            hits.append((x_min - x) / dx)
+        if dy > 1e-9:
+            hits.append((y_max - y) / dy)
+        if dy < -1e-9:
+            hits.append((y_min - y) / dy)
+        positive = [h for h in hits if h > 0.0]
+        ranges.append(min(min(positive), max_range) if positive else max_range)
+    return np.asarray(ranges, dtype=float)
 
 
 def test_wrap_angle_into_pi_range():
@@ -180,3 +210,47 @@ def test_predict_noise_is_reproducible_with_seed():
     c = predict_odometry(poses, 0.5, 0.1, sigma_s=0.02, sigma_theta=0.01, rng=8)
     assert np.allclose(a, b)
     assert not np.allclose(a, c)
+
+
+def test_likelihood_field_zero_on_wall_positive_inside():
+    grid = make_box_occupancy(5.0, 5.0, resolution=0.1)
+    field = LikelihoodField(grid, resolution=0.1, origin_x=0.0, origin_y=0.0)
+    assert field.distance_at(0.05, 2.5) == pytest.approx(0.0, abs=1e-9)
+    assert field.distance_at(2.5, 2.5) > 1.0
+
+
+def test_measurement_true_pose_beats_offset_pose():
+    width_m, height_m, resolution = 5.0, 5.0, 0.1
+    grid = make_box_occupancy(width_m, height_m, resolution)
+    field = LikelihoodField(grid, resolution, origin_x=0.0, origin_y=0.0)
+
+    true_pose = np.array([[2.5, 2.5, 0.0]])
+    wrong_pose = np.array([[3.5, 2.5, 0.0]])
+    angles = np.linspace(-math.pi, math.pi, 36, endpoint=False)
+    ranges = _raycast_box_scan(
+        2.5, 2.5, 0.0, angles, width_m, height_m, resolution=resolution)
+
+    log_true = measurement_log_likelihood(true_pose, ranges, angles, field, sigma=0.15)
+    log_wrong = measurement_log_likelihood(wrong_pose, ranges, angles, field, sigma=0.15)
+    assert log_true[0] > log_wrong[0]
+
+
+def test_weight_particles_from_scan_favours_true_pose():
+    width_m, height_m, resolution = 5.0, 5.0, 0.1
+    grid = make_box_occupancy(width_m, height_m, resolution)
+    field = LikelihoodField(grid, resolution, origin_x=0.0, origin_y=0.0)
+
+    poses = np.array([
+        [2.5, 2.5, 0.0],
+        [1.5, 2.5, 0.0],
+        [2.5, 3.5, 0.5],
+    ])
+    angles = np.linspace(-math.pi, math.pi, 72, endpoint=False)
+    ranges = _raycast_box_scan(
+        2.5, 2.5, 0.0, angles, width_m, height_m, resolution=resolution)
+
+    weights = weight_particles_from_scan(poses, ranges, angles, field, sigma=0.15)
+    weights = normalize_weights(weights)
+    assert weights[0] == pytest.approx(np.max(weights))
+    assert weights[0] > weights[1]
+    assert weights[0] > weights[2]
