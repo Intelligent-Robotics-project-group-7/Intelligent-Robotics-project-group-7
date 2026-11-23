@@ -13,6 +13,7 @@ if str(PACKAGE_ROOT) not in sys.path:
 
 from localisation_mapping.pf_core import (
     LikelihoodField,
+    ParticleFilter,
     create_particles,
     create_uniform_particles,
     effective_sample_size,
@@ -21,6 +22,7 @@ from localisation_mapping.pf_core import (
     normalize_weights,
     odometry_from_wheels,
     predict_odometry,
+    systematic_resample,
     weight_particles_from_scan,
     weighted_covariance,
     weighted_mean_pose,
@@ -254,3 +256,74 @@ def test_weight_particles_from_scan_favours_true_pose():
     assert weights[0] == pytest.approx(np.max(weights))
     assert weights[0] > weights[1]
     assert weights[0] > weights[2]
+
+
+def test_systematic_resample_matches_lab_example():
+    #Lab: weights 0.10,0.60,0.20,0.10 with u0=0.05 -> P1,P2,P2,P3
+    poses = np.array([
+        [1.0, 0.0, 0.0],
+        [2.0, 0.0, 0.0],
+        [3.0, 0.0, 0.0],
+        [4.0, 0.0, 0.0],
+    ])
+    weights = np.array([0.10, 0.60, 0.20, 0.10])
+    new_poses, new_weights = systematic_resample(poses, weights, u0=0.05)
+    assert new_poses.shape == (4, 3)
+    assert np.allclose(new_poses[:, 0], [1.0, 2.0, 2.0, 3.0])
+    assert new_weights == pytest.approx(np.full(4, 0.25))
+    assert new_poses[:, 0].mean() == pytest.approx(2.0)
+
+
+def test_systematic_resample_preserves_count_and_favours_heavy_weights():
+    poses = np.array([[float(i), 0.0, 0.0] for i in range(10)])
+    weights = np.zeros(10)
+    weights[7] = 1.0
+    new_poses, new_weights = systematic_resample(poses, weights, u0=0.01)
+    assert new_poses.shape[0] == 10
+    assert np.allclose(new_poses[:, 0], 7.0)
+    assert new_weights == pytest.approx(np.full(10, 0.1))
+
+
+def test_particle_filter_converges_on_fake_room():
+    width_m, height_m, resolution = 8.0, 8.0, 0.1
+    grid = make_box_occupancy(width_m, height_m, resolution)
+    field = LikelihoodField(grid, resolution, origin_x=0.0, origin_y=0.0)
+
+    true = np.array([2.0, 2.0, 0.0])
+    poses, weights = create_particles(
+        300, x=true[0], y=true[1], theta=true[2],
+        std=(0.4, 0.4, 0.15), rng=0)
+    pf = ParticleFilter(
+        poses, weights, field,
+        sigma_s=0.02, sigma_theta=0.01, sigma_z=0.15,
+        beam_stride=1, resample_ess_ratio=0.5, rng=1)
+
+    angles = np.linspace(-math.pi, math.pi, 36, endpoint=False)
+    path = [
+        (0.4, 0.0),
+        (0.4, 0.0),
+        (0.0, math.pi / 2.0),
+        (0.4, 0.0),
+        (0.4, 0.0),
+        (0.0, math.pi / 2.0),
+        (0.4, 0.0),
+        (0.4, 0.0),
+    ]
+
+    for ds, dtheta in path:
+        #Move the simulated robot without process noise
+        mid = true[2] + 0.5 * dtheta
+        true[0] += ds * math.cos(mid)
+        true[1] += ds * math.sin(mid)
+        true[2] = float(wrap_angle(true[2] + dtheta))
+
+        pf.predict(ds, dtheta)
+        ranges = _raycast_box_scan(
+            true[0], true[1], true[2], angles, width_m, height_m,
+            resolution=resolution)
+        pf.update(ranges, angles)
+
+    mean, _ = pf.estimate()
+    assert abs(mean[0] - true[0]) < 0.35
+    assert abs(mean[1] - true[1]) < 0.35
+    assert abs(float(yaw_error(mean[2], true[2]))) < 0.35

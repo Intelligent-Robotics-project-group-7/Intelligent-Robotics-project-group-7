@@ -246,3 +246,91 @@ def weight_particles_from_scan(
     log_w = log_w - np.max(log_w)
     return np.exp(log_w)
 
+
+def systematic_resample(poses, weights, rng=None, u0=None):
+    #Lab systematic resampling; returns N particles with uniform weights
+    poses = np.asarray(poses, dtype=float)
+    weights = normalize_weights(weights)
+    if poses.ndim != 2 or poses.shape[1] != 3:
+        raise ValueError('poses must have shape (N, 3)')
+    if weights.shape[0] != poses.shape[0]:
+        raise ValueError('weights length must match number of particles')
+
+    n = poses.shape[0]
+    rng = np.random.default_rng(rng)
+    if u0 is None:
+        u0 = float(rng.uniform(0.0, 1.0 / n))
+    else:
+        u0 = float(u0)
+
+    cumulative = np.cumsum(weights)
+    #Guard floating-point drift so the last pointer always finds a particle
+    cumulative[-1] = 1.0
+    pointers = u0 + np.arange(n) / n
+
+    indexes = np.empty(n, dtype=int)
+    j = 0
+    for i, u in enumerate(pointers):
+        while u > cumulative[j]:
+            j += 1
+        indexes[i] = j
+
+    new_poses = poses[indexes]
+    new_weights = np.full(n, 1.0 / n, dtype=float)
+    return new_poses, new_weights
+
+
+class ParticleFilter:
+
+    def __init__(
+            self, poses, weights, field, sigma_s=0.02, sigma_theta=0.01,
+            sigma_z=0.2, z_hit=0.95, z_rand=0.05, max_range=12.0,
+            beam_stride=1, resample_ess_ratio=0.5, rng=None):
+        poses = np.asarray(poses, dtype=float)
+        if poses.ndim != 2 or poses.shape[1] != 3:
+            raise ValueError('poses must have shape (N, 3)')
+        self.poses = poses.copy()
+        self.weights = normalize_weights(weights)
+        if self.weights.shape[0] != self.poses.shape[0]:
+            raise ValueError('weights length must match number of particles')
+        self.field = field
+        self.sigma_s = float(sigma_s)
+        self.sigma_theta = float(sigma_theta)
+        self.sigma_z = float(sigma_z)
+        self.z_hit = float(z_hit)
+        self.z_rand = float(z_rand)
+        self.max_range = float(max_range)
+        self.beam_stride = int(beam_stride)
+        self.resample_ess_ratio = float(resample_ess_ratio)
+        self.rng = np.random.default_rng(rng)
+        self.last_resampled = False
+
+    @property
+    def n(self):
+        return self.poses.shape[0]
+
+    def predict(self, ds, dtheta):
+        self.poses = predict_odometry(
+            self.poses, ds, dtheta,
+            sigma_s=self.sigma_s, sigma_theta=self.sigma_theta, rng=self.rng)
+        self.last_resampled = False
+
+    def update(self, ranges, angles):
+        raw = weight_particles_from_scan(
+            self.poses, ranges, angles, self.field, sigma=self.sigma_z,
+            z_hit=self.z_hit, z_rand=self.z_rand, max_range=self.max_range,
+            beam_stride=self.beam_stride)
+        self.weights = normalize_weights(raw)
+        ess = effective_sample_size(self.weights)
+        self.last_resampled = False
+        if ess < self.resample_ess_ratio * self.n:
+            self.poses, self.weights = systematic_resample(
+                self.poses, self.weights, rng=self.rng)
+            self.last_resampled = True
+        return ess
+
+    def estimate(self):
+        mean = weighted_mean_pose(self.poses, self.weights)
+        cov = weighted_covariance(self.poses, self.weights, mean=mean)
+        return mean, cov
+
