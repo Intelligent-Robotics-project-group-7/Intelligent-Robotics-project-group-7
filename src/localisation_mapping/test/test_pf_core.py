@@ -11,11 +11,13 @@ PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
-from localisation_mapping.pf_core import ( 
+from localisation_mapping.pf_core import (
     create_particles,
     create_uniform_particles,
     effective_sample_size,
     normalize_weights,
+    odometry_from_wheels,
+    predict_odometry,
     weighted_covariance,
     weighted_mean_pose,
     wrap_angle,
@@ -137,3 +139,44 @@ def test_mismatched_weights_raise():
         weighted_mean_pose(poses, weights)
     with pytest.raises(ValueError, match='weights length'):
         weighted_covariance(poses, weights)
+
+
+def test_odometry_from_wheels_straight_and_turn():
+    ds, dtheta = odometry_from_wheels(0.2, 0.2, wheel_base=0.25)
+    assert ds == pytest.approx(0.2)
+    assert dtheta == pytest.approx(0.0)
+
+    ds, dtheta = odometry_from_wheels(0.1, 0.2, wheel_base=0.25)
+    assert ds == pytest.approx(0.15)
+    assert dtheta == pytest.approx((0.2 - 0.1) / 0.25)
+
+
+def test_predict_zero_motion_keeps_particles_still():
+    poses, _ = create_particles(10, x=1.0, y=2.0, theta=0.3, std=(0, 0, 0))
+    out = predict_odometry(poses, ds=0.0, dtheta=0.0, sigma_s=0.0, sigma_theta=0.0)
+    assert np.allclose(out, poses)
+
+
+def test_predict_deterministic_forward_motion():
+    poses = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, math.pi / 2.0]])
+    out = predict_odometry(poses, ds=1.0, dtheta=0.0, sigma_s=0.0, sigma_theta=0.0)
+    assert out[0] == pytest.approx(np.array([1.0, 0.0, 0.0]))
+    assert out[1] == pytest.approx(np.array([0.0, 1.0, math.pi / 2.0]))
+
+
+def test_predict_noise_spreads_particles():
+    poses, _ = create_particles(200, x=0.0, y=0.0, theta=0.0, std=(0, 0, 0))
+    out = predict_odometry(
+        poses, ds=1.0, dtheta=0.0, sigma_s=0.05, sigma_theta=0.02, rng=0)
+    assert out[:, 0].std() > 0.01
+    assert out[:, 1].std() > 0.0 or out[:, 2].std() > 0.0
+    assert abs(out[:, 0].mean() - 1.0) < 0.05
+
+
+def test_predict_noise_is_reproducible_with_seed():
+    poses, _ = create_particles(30, std=(0, 0, 0))
+    a = predict_odometry(poses, 0.5, 0.1, sigma_s=0.02, sigma_theta=0.01, rng=7)
+    b = predict_odometry(poses, 0.5, 0.1, sigma_s=0.02, sigma_theta=0.01, rng=7)
+    c = predict_odometry(poses, 0.5, 0.1, sigma_s=0.02, sigma_theta=0.01, rng=8)
+    assert np.allclose(a, b)
+    assert not np.allclose(a, c)

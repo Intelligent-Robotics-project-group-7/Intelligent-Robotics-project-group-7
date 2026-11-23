@@ -100,3 +100,34 @@ def weighted_covariance(poses, weights, mean=None):
     delta[:, 2] = yaw_error(poses[:, 2], mean[2])
 
     return (weights[:, None] * delta).T @ delta
+
+
+def odometry_from_wheels(ds_left, ds_right, wheel_base):
+    #ds = (ds_r + ds_l)/2, dtheta = (ds_r - ds_l)/b
+    if wheel_base <= 0.0:
+        raise ValueError('wheel_base must be positive')
+    ds = 0.5 * (float(ds_right) + float(ds_left))
+    dtheta = (float(ds_right) - float(ds_left)) / float(wheel_base)
+    return ds, dtheta
+
+
+def predict_odometry(poses, ds, dtheta, sigma_s=0.0, sigma_theta=0.0, rng=None):
+    #Noisy (ds, dtheta), then midpoint-heading pose update
+    poses = np.asarray(poses, dtype=float)
+    if poses.ndim != 2 or poses.shape[1] != 3:
+        raise ValueError('poses must have shape (N, 3)')
+    if sigma_s < 0.0 or sigma_theta < 0.0:
+        raise ValueError('noise std must be non-negative')
+
+    n = poses.shape[0]
+    rng = np.random.default_rng(rng)
+    ds_i = float(ds) + rng.normal(0.0, sigma_s, size=n)
+    dtheta_i = float(dtheta) + rng.normal(0.0, sigma_theta, size=n)
+
+    mid_heading = poses[:, 2] + 0.5 * dtheta_i
+    out = np.empty_like(poses)
+    out[:, 0] = poses[:, 0] + ds_i * np.cos(mid_heading)
+    out[:, 1] = poses[:, 1] + ds_i * np.sin(mid_heading)
+    out[:, 2] = wrap_angle(poses[:, 2] + dtheta_i)
+    return out
+
