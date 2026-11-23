@@ -1,0 +1,2 @@
+OBSERVED: after source stamp rollback, the tracker discarded all four lower timestamps.
+OBSERVED: watchdog cleared the lock; the tracker stayed at the last pre-reset stamp.

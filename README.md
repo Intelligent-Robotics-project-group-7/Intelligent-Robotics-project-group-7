@@ -162,6 +162,7 @@ bash scripts/verify_install.sh
 
 - [Phase 3 depth accuracy, output coverage, and occlusion evaluation](docs/phase3_depth.md)
 - [Phase 4 tracking and target lock evaluation](docs/phase4_tracking.md)
+- [Phase 5 target handoff tests and evidence](docs/phase5_handoff.md)
 - [Four-model detection comparison from robotcv2](docs/robotcv2_model_comparison.md)
 - [Clean installation validation](docs/installation_validation.md)
 - [Phase 2 detection results, limitations, and reproduction](docs/phase2_detection.md)
