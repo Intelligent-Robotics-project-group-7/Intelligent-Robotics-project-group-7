@@ -284,6 +284,47 @@ def test_systematic_resample_preserves_count_and_favours_heavy_weights():
     assert new_weights == pytest.approx(np.full(10, 0.1))
 
 
+def test_update_keeps_weights_when_no_valid_returns():
+    #Empty/invalid scan must not reset a peaked prior to uniform
+    grid = make_box_occupancy(5.0, 5.0, 0.1)
+    field = LikelihoodField(grid, 0.1, origin_x=0.0, origin_y=0.0)
+    poses = np.array([
+        [1.0, 2.5, 0.0],
+        [1.8, 2.5, 0.0],
+    ])
+    weights = np.array([0.9, 0.1])
+    pf = ParticleFilter(poses, weights, field, resample_ess_ratio=0.0, rng=0)
+
+    mean_before, _ = pf.estimate()
+    pf.update(
+        np.array([np.nan, np.inf, -1.0, 99.0]),
+        np.array([0.0, 0.5, 1.0, 1.5]),
+    )
+
+    assert pf.weights == pytest.approx(np.array([0.9, 0.1]))
+    mean_after, _ = pf.estimate()
+    assert mean_after == pytest.approx(mean_before)
+    assert abs(mean_after[0] - mean_before[0]) < 0.01
+
+
+def test_update_multiplies_prior_by_likelihood():
+    #Equal likelihoods should leave a peaked prior unchanged after normalise
+    grid = make_box_occupancy(5.0, 5.0, 0.1)
+    field = LikelihoodField(grid, 0.1, origin_x=0.0, origin_y=0.0)
+    poses = np.array([
+        [2.5, 2.5, 0.0],
+        [2.5, 2.5, 0.0],
+    ])
+    pf = ParticleFilter(
+        poses, np.array([0.9, 0.1]), field, resample_ess_ratio=0.0, rng=0)
+    #Identical poses = identical likelihoods; prior must be preserved
+    angles = np.linspace(-math.pi, math.pi, 36, endpoint=False)
+    ranges = _raycast_box_scan(
+        2.5, 2.5, 0.0, angles, 5.0, 5.0, resolution=0.1)
+    pf.update(ranges, angles)
+    assert pf.weights == pytest.approx(np.array([0.9, 0.1]))
+
+
 def test_particle_filter_converges_on_fake_room():
     width_m, height_m, resolution = 8.0, 8.0, 0.1
     grid = make_box_occupancy(width_m, height_m, resolution)

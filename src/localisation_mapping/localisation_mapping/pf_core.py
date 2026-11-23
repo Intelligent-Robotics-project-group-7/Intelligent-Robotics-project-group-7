@@ -222,7 +222,7 @@ def measurement_log_likelihood(
 
     valid = np.isfinite(ranges) & (ranges >= 0.0) & (ranges <= max_range)
     if not np.any(valid):
-        return np.zeros(poses.shape[0], dtype=float)
+        return None
 
     ranges = ranges[valid]
     angles = angles[valid]
@@ -239,10 +239,12 @@ def measurement_log_likelihood(
 def weight_particles_from_scan(
         poses, ranges, angles, field, sigma=0.2, z_hit=0.95, z_rand=0.05,
         max_range=12.0, beam_stride=1):
-    #Unnormalised weights from a LiDAR scan (normalise separately)
+    #Scan likelihoods, or None if no valid returns
     log_w = measurement_log_likelihood(
         poses, ranges, angles, field, sigma=sigma, z_hit=z_hit, z_rand=z_rand,
         max_range=max_range, beam_stride=beam_stride)
+    if log_w is None:
+        return None
     log_w = log_w - np.max(log_w)
     return np.exp(log_w)
 
@@ -316,13 +318,17 @@ class ParticleFilter:
         self.last_resampled = False
 
     def update(self, ranges, angles):
-        raw = weight_particles_from_scan(
+        #No valid returns: keep prior weights. Otherwise: prior * likelihood
+        likelihood = weight_particles_from_scan(
             self.poses, ranges, angles, self.field, sigma=self.sigma_z,
             z_hit=self.z_hit, z_rand=self.z_rand, max_range=self.max_range,
             beam_stride=self.beam_stride)
-        self.weights = normalize_weights(raw)
-        ess = effective_sample_size(self.weights)
         self.last_resampled = False
+        if likelihood is None:
+            return effective_sample_size(self.weights)
+
+        self.weights = normalize_weights(self.weights * likelihood)
+        ess = effective_sample_size(self.weights)
         if ess < self.resample_ess_ratio * self.n:
             self.poses, self.weights = systematic_resample(
                 self.poses, self.weights, rng=self.rng)
