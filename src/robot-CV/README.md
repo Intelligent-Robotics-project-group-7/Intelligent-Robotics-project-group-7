@@ -4,6 +4,8 @@ Project start: 2026-11-10. The virtual setup includes sensor checks, a CPU YOLO 
 
 The original six-scene benchmark contains 360 frames and 322 visible person annotations. Recall was 78.26% overall, 100% for a nearby single person, 68.33% for crossing people, and 40.91% under occlusion. These are measurements of one synthetic human mesh, not evidence of reliable real-world following. See the [Phase 2 report](docs/phase2_detection.md).
 
+Integrating another ROS 2 node? See [Read the selected person's position and angle](#read-the-selected-persons-position-and-angle).
+
 ## Supported setup and prerequisites
 
 - An x86_64 Ubuntu 24.04 or 26.04 Linux host/VM, an existing non-root account, and sudo access for host setup. ROS runs inside an Ubuntu 24.04 container. Native Windows/macOS, ARM, and physical cameras are outside the validated setup; on Windows, use an Ubuntu VM.
@@ -136,9 +138,30 @@ The measurements go under `downloads/phase4/`. Each test sends one explicit init
 
 In a running simulation, start the evaluation launch with `phase:=3 tracking:=true`. Read the session ID and a confirmed track ID from `/perception/people/tracks`. Publish a `std_msgs/msg/String` with JSON `{"session_id":"<session>","track_id":1}` to `/perception/people/select_target` within the same ROS graph. To clear the target, send the session ID with `"track_id":null`. After a target reaches `LOST`, send a new explicit selection to resume. The output carries the input image timestamp, confirmed and tentative tracks, and the selected target state. [Phase 4 validation report](docs/phase4_tracking.md)
 
-For a locked target with valid depth, the tracker looks up the camera-to-`base_link` transform at the input image timestamp. `target.base_xyz_m` is the transformed point and `target.turn_yaw_rad` / `target.turn_yaw_deg` give its horizontal bearing from the base origin. Positive angles point left, negative angles point right. The new position and angle fields are `null` when depth or the timestamped TF is unavailable. The angle is also `null` at the base origin in the horizontal plane. The tracker publishes this bearing as telemetry and keeps the robot stationary.
+## Read the selected person's position and angle
 
-Call `/perception/people/get_target` to read one snapshot, or subscribe to `/perception/people/tracks` for continuous updates. See the [Person Target API](docs/person_target_api.md) for commands, Python usage, fields, and failure responses.
+With tracking running and a person selected, call the `std_srvs/srv/Trigger` service for a snapshot or subscribe to the `std_msgs/msg/String` topic for updates. Run these commands from the same ROS graph as the tracker.
+
+```bash
+ros2 service call /perception/people/get_target std_srvs/srv/Trigger '{}'
+ros2 topic echo /perception/people/tracks std_msgs/msg/String --once
+```
+
+Decode `response.message` for the service or `msg.data` for the topic as JSON. Both expose the selected person under `target`.
+
+| JSON field | What to read |
+| --- | --- |
+| `target.base_xyz_m` | `[x, y, z]` in metres in `base_link`. Axes point forward, left, and up. |
+| `target.turn_yaw_rad`, `target.turn_yaw_deg` | Horizontal angle from the base heading to that point, `atan2(y, x)`. Positive is left, negative is right, and zero is straight ahead. |
+| `target.base_ground_range_m` | Horizontal distance from the base origin in metres, `hypot(x, y)`. |
+| `target.optical_xyz_m`, `target.camera_depth_m`, `target.camera_range_m` | Camera-frame `[x, y, z]`, forward depth, and straight-line range in metres. The root `image_frame_id` gives the optical frame, whose axes point right, down, and forward. |
+| `stamp_ns`, `session_id`, `target.track_id` | Image timestamp in ROS nanoseconds and the session and track IDs that identify the selected person. |
+
+For 3D position and bearing, use a service response with `success: true`. Topic consumers should check for `state == "LOCKED"`, a non-null `target`, and non-null position and bearing on each update. Expire the last observation if updates stop.
+
+Base-frame geometry uses TF at the image timestamp. The bearing describes where the person is relative to the robot and is published as telemetry. See the [Person Target API](docs/person_target_api.md) for track selection, a Python client, and all response statuses.
+
+See the [robot-CV branch API reference](https://github.com/Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7/blob/robot-CV/docs/person_target_api.md#read-the-response) for the optional YOLO26n-Pose planar fields.
 
 ## Rebuild and troubleshooting
 
