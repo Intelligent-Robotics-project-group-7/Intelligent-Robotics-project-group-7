@@ -1,3 +1,8 @@
+# ZH: 基于雷达、里程计和全局路径，使用动态窗口法预测、筛选并评分局部轨迹，选出最佳候选速度
+# EN: Uses LiDAR, odometry, and a global path to predict, filter, 
+#     and score local trajectories with DWA, selecting the best candidate velocity
+
+
 import math
 import random
 
@@ -61,7 +66,7 @@ class DWA_run(Node):
         self.car_radius = 0.20
         self.safety_margin = 0.05   
 
-        # ZH: 保存最新路径和本轮选出的最佳候选。
+        # ZH: 保存最新路径和本轮选出的最佳候选
         # EN: Store the latest path and the best candidate for this cycle.
         self.latest_path = None
         self.best_candidate = None
@@ -71,15 +76,15 @@ class DWA_run(Node):
         self.lookahead_distance = 0.8
         self.clearance_reference = 0.8
 
-        # ZH: 初始测试权重，分数越小越好。
+        # ZH: 初始测试权重，分数越小越好
         # EN: Initial test weights
         self.weight_goal = 3.0
         self.weight_heading = 1.0
         self.weight_obstacle = 2.0
         self.weight_speed = 0.5
 
-        # ZH: 每 0.1 秒执行一次 control_step，目标频率是 10 Hz。
-        # EN: Run control_step every 0.1 seconds, targeting 10 Hz.
+        # ZH: 每0.1秒执行一次control_step目标频率是10Hz
+        # EN: Run control_step every 0.1 seconds, targeting 10 Hz
         self.DWA_time = self.create_timer(0.1,self.DWA_control_step)
 
 
@@ -199,14 +204,14 @@ class DWA_run(Node):
                 f'safe group:{len(safe_group)}'
             )
 
-        # ZH: 等待 A* 规划产生非空路径。
-        # EN: Wait for a non-empty path from the global planner.
+        # ZH: 等待 A* 规划产生非空路径
+        # EN: Wait for a non-empty path from the global planner
         if self.latest_path is None or not self.latest_path.poses:
             self.get_logger().info('Waiting for a global path')
             return
 
-        # ZH: 当前实现要求所有输入都在 map 中。
-        # EN: This implementation expects all inputs in map.
+        # ZH: 当前实现要求所有输入都在map中
+        # EN: This implementation expects all inputs in map
         if self.latest_path.header.frame_id != 'map':
             self.get_logger().warning(
                 f'Unexpected path frame: {self.latest_path.header.frame_id}'
@@ -452,8 +457,8 @@ class DWA_run(Node):
         end_x, end_y, end_yaw = trajectory[-1]
         goal_x, goal_y = goal
 
-        # ZH: 目标距离代价，按当前距离和前视距离进行尺度调整。
-        # EN: Scale the goal-distance cost using current distance and lookahead.
+        # ZH: 目标距离代价，按当前距离和前视距离进行尺度调整
+        # EN: Scale the goal-distance cost using current distance and lookahead
         start_distance = math.hypot(goal_x - pose[0], goal_y - pose[1])
         end_distance = math.hypot(goal_x - end_x, goal_y - end_y)
 
@@ -461,8 +466,8 @@ class DWA_run(Node):
             start_distance, self.lookahead_distance
         )
 
-        # ZH: 终点车头与目标方向的夹角代价，归一化到 0～1。
-        # EN: Normalise the endpoint heading error to the range 0–1.
+        # ZH: 终点车头与目标方向的夹角代价归一化到 0～1
+        # EN: Normalise the endpoint heading error to the range 0–1
         heading_cost = 0.0
 
         if end_distance > 0.05:
@@ -472,8 +477,8 @@ class DWA_run(Node):
                 math.atan2(math.sin(error), math.cos(error))
             ) / math.pi
 
-        # ZH: 计算整条轨迹到障碍点的最小净空。
-        # EN: Find the minimum clearance over the entire trajectory.
+        # ZH: 计算整条轨迹到障碍点的最小净空
+        # EN: Find the minimum clearance over the entire trajectory
         obstacle_cost = 0.0
 
         if scan_group:
@@ -491,14 +496,14 @@ class DWA_run(Node):
             if clearance <= self.safety_margin:
                 return math.inf
 
-            # ZH: 净空达到参考值后，障碍代价降为零。
-            # EN: Obstacle cost reaches zero at the reference clearance.
+            # ZH: 净空达到参考值后，障碍代价降为零
+            # EN: Obstacle cost reaches zero at the reference clearance
             obstacle_cost = 1.0 - min(
                 clearance / self.clearance_reference, 1.0
             )
 
-        # ZH: 在允许前进的范围内，速度越高，速度代价越小。
-        # EN: Within the forward-speed limits, faster motion has a lower cost.
+        # ZH: 在允许前进的范围内，速度越高，速度代价越小
+        # EN: Within the forward-speed limits, faster motion has a lower cost
         speed_cost = 1.0 - min(
             max(float(candidate["v"]), 0.0) / self.v_max, 1.0
         )
@@ -516,8 +521,8 @@ class DWA_run(Node):
 
   
 def main(args=None):
-    # CH: 初始化 ROS，并创建真正包含订阅和定时器的节点。
-    # EN: Initialise ROS and create the node containing subscriptions and timer.
+    # CH: 初始化 ROS，并创建真正包含订阅和定时器的节点
+    # EN: Initialise ROS and create the node containing subscriptions and timer
     rclpy.init(args=args)
 
     node = DWA_run()    
