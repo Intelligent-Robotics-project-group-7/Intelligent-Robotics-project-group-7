@@ -108,6 +108,26 @@ bash scripts/run_env.sh python3 scripts/evaluate_depth_suite.py two_crossing par
 
 Capture the whole suite with one model for an aggregate report. The evaluator checks that the selected captures use the same model. Use separate checkouts to keep results for multiple models, since a new capture replaces the files for that case.
 
+### Optional YOLO26n-Pose model
+
+The Pose model adds a horizontal position estimate alongside the existing torso-based 3D estimate. It uses foreground knees and ankles when available, then tries other supported keypoints. If keypoint geometry is unavailable, the selected target uses the torso estimate for its planar position. The tracked target exposes the chosen source and bearing in `target.planar`. The geometry is adapted from [robotcv3 at `e41556a`](https://github.com/Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7/blob/e41556a3542807d744d49c8013801c29233665f1/scripts/keypoint_distance.py).
+
+Export once in a Python 3.12 environment. The exporter verifies the official weight checksum and saves an ONNX model and a checksum receipt. It can also take the path to a previously downloaded official `yolo26n-pose.pt`.
+
+```bash
+python3.12 -m venv .venv/pose-export
+source .venv/pose-export/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1
+python -m pip install ultralytics==8.4.218 onnx==1.17.0
+python scripts/export_person_pose.py
+deactivate
+TB4_MODEL=yolo26n-pose bash scripts/run_tracking_suite.sh torso_occlusion
+```
+
+To export on another computer, copy the complete `downloads/phase2/models/yolo26n-pose/` directory into the matching location on the simulation host. Existing detector models continue to use the same download workflow.
+
+See the [Pose planar validation](docs/pose_planar_validation.md) for the paired replay result and the near-camera fallback.
+
 When launching the simulation manually, set `model:=yolo26s` on `person_detection_eval.launch.py`. For an existing RGB source, run `bash scripts/run_person_detector.sh yolo26s` inside the container and start `person_detection_adapter.py` in the same ROS graph. Model selection takes effect when the detector starts. Wenhao Fan's report includes the original four-model results and screenshots from his local preview. [Model comparison report](docs/robotcv2_model_comparison.md)
 
 ## Run Phase 3 person depth evaluation

@@ -23,6 +23,8 @@ class Observation:
     score: float
     index: int
     optical_xyz: tuple | None = None
+    pose_planar: dict | None = None
+    torso_fallback: tuple | None = None
 
 
 def measurement(box):
@@ -211,13 +213,22 @@ class TargetLock:
 
 
 def observations_from_frame(boxes, depth):
-    points = {}
+    points, planar, fallback = {}, {}, {}
     if depth and depth.get('status') == 'paired':
         for estimate in depth['estimates']:
-            if estimate['status'] != 'valid' or estimate.get('support_fraction', 0) < MIN_DEPTH_SUPPORT:
+            index = estimate['detection_index']
+            if estimate.get('pose_planar') is not None:
+                planar[index] = estimate['pose_planar']
+            support = estimate.get('support_fraction', 0)
+            if estimate['status'] != 'valid':
                 continue
             point = estimate['xyz_m']
             if len(point) == 3 and all(math.isfinite(value) for value in point) and point[2] > 0:
-                points[estimate['detection_index']] = tuple(point)
-    return [Observation(tuple(item['bbox']), item['score'], index, points.get(index))
+                if support >= MIN_DEPTH_SUPPORT:
+                    points[index] = tuple(point)
+                elif 'pose_planar' in estimate:
+                    # The original estimator already validated this point. Keep it out of identity gating.
+                    fallback[index] = (tuple(point), support)
+    return [Observation(tuple(item['bbox']), item['score'], index, points.get(index),
+                        planar.get(index), fallback.get(index))
             for index, item in enumerate(boxes)]

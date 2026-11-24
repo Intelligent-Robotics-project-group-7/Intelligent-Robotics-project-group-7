@@ -11,7 +11,7 @@ from launch_ros.actions import Node
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from person_models import get_model_path, model_catalog
+from person_models import get_model_path, model_catalog, model_spec
 
 
 def setup(context):
@@ -22,17 +22,20 @@ def setup(context):
     use_depth = LaunchConfiguration('tracking_depth').perform(context)
     if track and phase != '3':
         raise ValueError('Tracking uses the Phase 3 RGB-D scene')
-    model_path = get_model_path(LaunchConfiguration('model').perform(context))
+    model = LaunchConfiguration('model').perform(context)
+    model_type = model_spec(model).get('model_type', 'YOLO')
+    use_pose = model_type == 'Pose'
+    model_path = get_model_path(model)
     generated = root / f'downloads/phase{phase}/generated' / case_id
     description = (generated / 'robot.urdf').read_text()
     camera = '/world/person_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/'
     lidar = '/world/person_eval/model/turtlebot4/link/rplidar_link/sensor/rplidar/scan'
-    detector_params = {'detection.model_path': str(model_path)}
-    adapter_args = []
+    detector_params = {'detection.model_path': str(model_path), 'detection.model_type': model_type}
+    adapter_args = ['--ros-args', '-p', f'publish_pose:={str(use_pose).lower()}']
     if track:
         from person_tracking import LOW_SCORE
         detector_params['detection.threshold'] = LOW_SCORE
-        adapter_args = ['--ros-args', '-p', f'minimum_score:={LOW_SCORE}']
+        adapter_args.extend(['-p', f'minimum_score:={LOW_SCORE}'])
     actions = [
         SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', ':'.join([
             str(Path(share('turtlebot4_description')).parent),
@@ -61,7 +64,8 @@ def setup(context):
         ExecuteProcess(cmd=['python3', str(root / 'scripts/drive_virtual_people.py'), case_id, '--phase', phase], output='screen'),
     ]
     if phase == '3':
-        actions.append(ExecuteProcess(cmd=['python3', str(root / 'scripts/person_depth_node.py')], output='screen'))
+        actions.append(ExecuteProcess(cmd=['python3', str(root / 'scripts/person_depth_node.py'), '--ros-args',
+                                           '-p', f'use_pose:={str(use_pose).lower()}'], output='screen'))
     if track:
         actions.append(ExecuteProcess(cmd=['python3', str(root / 'scripts/person_tracking_node.py'),
                                            '--ros-args', '-p', f'use_depth:={use_depth}'], output='screen'))

@@ -10,8 +10,8 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import String
 from vision_msgs.msg import Detection2DArray
-
 from depth_estimation import estimate_depth
+from pose_planar import POSE_TOPIC, estimate_pose_planar
 
 
 DEPTH_TOPIC = '/oakd/rgb/preview/depth'
@@ -25,9 +25,10 @@ def stamp_ns(header):
     return header.stamp.sec * 1_000_000_000 + header.stamp.nanosec
 
 
-def box_xyxy(bbox):
+def box_xyxy(bbox, *, pose_message=False):
     x, y = bbox.center.position.x, bbox.center.position.y
-    w, h = bbox.size_x / 2, bbox.size_y / 2
+    width, height = (bbox.size.x, bbox.size.y) if pose_message else (bbox.size_x, bbox.size_y)
+    w, h = width / 2, height / 2
     return [x - w, y - h, x + w, y + h]
 
 
@@ -44,8 +45,14 @@ class PersonDepth(Node):
     def __init__(self):
         super().__init__('person_depth_estimator')
         self.bridge = CvBridge()
+        self.use_pose = self.declare_parameter('use_pose', False).value
         self.publisher = self.create_publisher(String, OUTPUT_TOPIC, 10)
-        self.inputs = [Subscriber(self, Detection2DArray, DETECTION_TOPIC, qos_profile=10),
+        if self.use_pose:
+            from yolo_msgs.msg import DetectionArray
+            message_type, topic = DetectionArray, POSE_TOPIC
+        else:
+            message_type, topic = Detection2DArray, DETECTION_TOPIC
+        self.inputs = [Subscriber(self, message_type, topic, qos_profile=10),
                        Subscriber(self, Image, DEPTH_TOPIC, qos_profile=RGBD_QOS),
                        Subscriber(self, CameraInfo, INFO_TOPIC, qos_profile=RGBD_QOS)]
         self.sync = TimeSynchronizer(self.inputs, 20)
@@ -69,8 +76,11 @@ class PersonDepth(Node):
             else:
                 image = self.bridge.imgmsg_to_cv2(depth, desired_encoding='passthrough')
                 for index, detection in enumerate(detections.detections):
-                    box = box_xyxy(detection.bbox)
+                    box = box_xyxy(detection.bbox, pose_message=self.use_pose)
                     estimate = estimate_depth(image, box, intrinsics)
+                    if self.use_pose:
+                        keys = [(p.id, p.point.x, p.point.y, p.score) for p in detection.keypoints.data]
+                        estimate['pose_planar'] = estimate_pose_planar(image, box, keys, intrinsics)
                     frame['estimates'].append(dict(estimate, detection_index=index, bbox=box))
         self.publisher.publish(String(data=json.dumps(frame, allow_nan=False)))
 

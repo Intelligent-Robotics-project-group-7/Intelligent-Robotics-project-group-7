@@ -37,6 +37,7 @@ Wait for `state` to reach `LOCKED` before using the measurement. After `LOST`, s
 | `base_frame_id`, `base_xyz_m` | Frame ID `base_link` and the transformed `[x, y, z]` in metres. Axes point forward, left, and up. TF uses the source image timestamp. |
 | `base_ground_range_m` | Horizontal distance from the base origin, `hypot(x, y)`. |
 | `turn_yaw_rad`, `turn_yaw_deg` | Horizontal bearing `atan2(y, x)` from the base heading. Positive means left and negative means right. |
+| `planar` | Preferred horizontal estimate with `frame_id`, `xy_m`, `ground_range_m`, `turn_yaw_rad`, `turn_yaw_deg`, and `source`. In Pose mode, the source describes the foreground points used. `torso_roi` indicates the torso fallback. |
 
 | `status` | How to interpret `target` |
 | --- | --- |
@@ -47,6 +48,8 @@ Wait for `state` to reach `LOCKED` before using the measurement. After `LOST`, s
 | `bearing_undefined` | The transformed point has no meaningful horizontal displacement from the base origin. The bearing fields are `null`. |
 
 Use the topic for continuous updates. Its `tracks` list provides the camera coordinates for visible people when available. The `target` object carries the fields above for the locked person. Treat a missing message, a `null` target, or a `null` bearing as unavailable input.
+
+Clients that need horizontal approach geometry can use `target.planar.xy_m` and `target.planar.turn_yaw_deg` when the locked target and `planar` are both present. The existing 3D coordinates, angles, and service `success` continue to describe the torso estimate accepted by the tracker. In Pose mode, a torso point accepted by the depth estimator but below the tracker's 45% support gate is labelled `torso_roi_low_support` and includes `roi_support_fraction`. Pose geometry and this labelled fallback may be available in `target.planar` when the service reports `depth_unavailable`. Consume the snapshot's source timestamp when transforming either estimate.
 
 ## Call from Python
 

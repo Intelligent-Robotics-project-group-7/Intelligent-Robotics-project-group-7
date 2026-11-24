@@ -10,6 +10,7 @@ if [ "$#" -gt 0 ]; then
   shift
 fi
 model_path="$(python3 /workspace/scripts/person_models.py path "${model_args[@]}")"
+model_type="$(python3 /workspace/scripts/person_models.py type "${model_args[@]}")"
 exec ros2 run yolo_ros yolo_node --ros-args -r __ns:=/yolo \
   --params-file /workspace/config/person_detection.yaml \
-  -p "detection.model_path:=$model_path" "$@"
+  -p "detection.model_path:=$model_path" -p "detection.model_type:=$model_type" "$@"

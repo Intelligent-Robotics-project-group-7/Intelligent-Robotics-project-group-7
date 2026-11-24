@@ -23,9 +23,22 @@ def model_spec(model_id, root=ROOT):
 def get_model_path(model_id, root=ROOT):
     model = model_spec(model_id, root)
     path = root / 'downloads/phase2/models' / model['file']
+    setup = ('python scripts/export_person_pose.py' if model.get('model_type') == 'Pose'
+             else f'bash scripts/setup_person_models.sh {model_id}')
     if not path.is_file() or path.stat().st_size == 0:
-        raise FileNotFoundError(f'Missing or empty {model_id}. Run bash scripts/setup_person_models.sh {model_id}')
-    verify_model(path, model['sha256'])
+        raise FileNotFoundError(f'Missing or empty {model_id}. Run {setup}')
+    if model.get('model_type') == 'Pose':
+        receipt_path = path.with_suffix('.source.json')
+        try:
+            receipt = json.loads(receipt_path.read_text(encoding='utf-8'))
+            if receipt['source_sha256'] != model['source_sha256']:
+                raise ValueError('Unexpected Pose source checksum')
+            digest = receipt['onnx_sha256']
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            raise ValueError(f'Invalid Pose export receipt {receipt_path}. See the model setup in README.') from error
+    else:
+        digest = model['sha256']
+    verify_model(path, digest)
     return path
 
 
@@ -41,6 +54,8 @@ def download_model(model_id, root=ROOT):
     path = root / 'downloads/phase2/models' / model['file']
     if path.is_file() and path.stat().st_size > 0:
         return get_model_path(model_id, root)
+    if 'url' not in model:
+        raise ValueError(f'{model_id} is exported locally. See the Pose model setup in README.')
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
@@ -60,16 +75,18 @@ def download_model(model_id, root=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['list', 'download', 'path'])
+    parser.add_argument('command', choices=['list', 'download', 'path', 'type'])
     parser.add_argument('models', nargs='*')
     args = parser.parse_args()
     catalog = model_catalog()
-    if args.command == 'path':
+    if args.command in ('path', 'type'):
         if len(args.models) > 1:
-            parser.error('path accepts at most one model name')
-        print(get_model_path(args.models[0] if args.models else catalog['default_model']))
+            parser.error(f'{args.command} accepts at most one model name')
+        model_id = args.models[0] if args.models else catalog['default_model']
+        print(get_model_path(model_id) if args.command == 'path' else model_spec(model_id).get('model_type', 'YOLO'))
         return
-    model_ids = args.models or list(catalog['models'])
+    model_ids = args.models or [name for name, model in catalog['models'].items()
+                                if args.command == 'list' or 'url' in model]
     # Check names before starting any downloads.
     models = [model_spec(model_id) for model_id in model_ids]
     for model in models:

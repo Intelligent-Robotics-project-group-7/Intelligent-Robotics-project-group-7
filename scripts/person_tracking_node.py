@@ -16,6 +16,7 @@ from vision_msgs.msg import Detection2DArray
 
 from person_depth_node import DETECTION_TOPIC, OUTPUT_TOPIC, box_xyxy, stamp_ns
 from person_tracking import ByteTracker, TargetLock, observations_from_frame
+from pose_planar import pose_position_xy
 
 
 TRACK_TOPIC = '/perception/people/tracks'
@@ -113,13 +114,14 @@ class PersonTracking(Node):
         else:
             self.get_logger().warning('Selection rejected. Choose a current, confirmed, unambiguous track.')
 
-    def add_target_geometry(self, target):
+    def add_target_geometry(self, target, observation):
         target.update(camera_depth_m=None, camera_range_m=None, base_frame_id=BASE_FRAME,
-                      base_xyz_m=None, base_ground_range_m=None, turn_yaw_rad=None, turn_yaw_deg=None)
+                      base_xyz_m=None, base_ground_range_m=None, turn_yaw_rad=None, turn_yaw_deg=None, planar=None)
         optical_xyz = target['optical_xyz_m']
-        if optical_xyz is None:
+        if optical_xyz is None and observation.pose_planar is None and observation.torso_fallback is None:
             return
-        target.update(camera_depth_m=optical_xyz[2], camera_range_m=math.hypot(*optical_xyz))
+        if optical_xyz is not None:
+            target.update(camera_depth_m=optical_xyz[2], camera_range_m=math.hypot(*optical_xyz))
         if not self.frame_id or self.last_stamp <= 0:
             return
 
@@ -129,24 +131,50 @@ class PersonTracking(Node):
         except TransformException:
             return
 
-        point = PointStamped()
-        point.header.stamp = stamp.to_msg()
-        point.header.frame_id = self.frame_id
-        point.point.x, point.point.y, point.point.z = optical_xyz
-        base_point = do_transform_point(point, transform).point
-        x, y, z = float(base_point.x), float(base_point.y), float(base_point.z)
-        if not all(math.isfinite(value) for value in (x, y, z)):
-            return
-        ground_range = math.hypot(x, y)
-        target.update(base_xyz_m=[x, y, z], base_ground_range_m=ground_range)
-        if ground_range > 1e-9:
-            yaw = math.atan2(y, x)
-            target.update(turn_yaw_rad=yaw, turn_yaw_deg=math.degrees(yaw))
+        def to_base(xyz):
+            point = PointStamped()
+            point.header.stamp = stamp.to_msg()
+            point.header.frame_id = self.frame_id
+            point.point.x, point.point.y, point.point.z = xyz
+            mapped = do_transform_point(point, transform).point
+            return [float(mapped.x), float(mapped.y), float(mapped.z)]
+
+        if optical_xyz is not None:
+            base_xyz = to_base(optical_xyz)
+            if all(math.isfinite(value) for value in base_xyz):
+                x, y, _ = base_xyz
+                distance = math.hypot(x, y)
+                target.update(base_xyz_m=base_xyz, base_ground_range_m=distance)
+                if distance > 1e-9:
+                    angle = math.atan2(y, x)
+                    target.update(turn_yaw_rad=angle, turn_yaw_deg=math.degrees(angle))
+                    target['planar'] = self.planar_report([x, y], 'torso_roi')
+
+        if observation.pose_planar is not None:
+            xy = pose_position_xy(observation.pose_planar, to_base)
+            if xy is not None:
+                target['planar'] = self.planar_report(xy, observation.pose_planar['source'])
+                return
+
+        if target['planar'] is None and observation.torso_fallback is not None:
+            fallback_xyz, support = observation.torso_fallback
+            x, y, _ = to_base(fallback_xyz)
+            distance = math.hypot(x, y)
+            if math.isfinite(distance) and distance > 1e-9:
+                target['planar'] = self.planar_report([x, y], 'torso_roi_low_support')
+                target['planar']['roi_support_fraction'] = support
+
+    @staticmethod
+    def planar_report(xy, source):
+        yaw = math.atan2(xy[1], xy[0])
+        return {'frame_id': BASE_FRAME, 'xy_m': xy, 'ground_range_m': math.hypot(*xy),
+                'turn_yaw_rad': yaw, 'turn_yaw_deg': math.degrees(yaw), 'source': source}
 
     def target_report(self, visible):
         report = self.lock.report(visible)
-        if report['target'] is not None:
-            self.add_target_geometry(report['target'])
+        target = report['target']
+        if target is not None:
+            self.add_target_geometry(target, visible[target['track_id']].observation)
         return report
 
     def get_target(self, _request, response):

@@ -16,6 +16,12 @@
       "sha256": "8d1c032e6f67670e00e0256fd83390fac2e1f9341e2eb627f94ff4a565b4fcce",
       "url": "https://huggingface.co/unileon-robotics/YOLO26-ONNX/resolve/e046fc5125ee6b579f1801f0b6df68a60b949c42/yolo26m.onnx"
     },
+    "yolo26n-pose": {
+      "file": "yolo26n-pose/model.onnx",
+      "model_type": "Pose",
+      "source_sha256": "eb3bb8268828aeaf515cec23a4bfafd793944a86fe9af94ba7823609c14522a9",
+      "source_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-pose.pt"
+    },
     "yolov8n": {
       "file": "yolov8n.onnx",
       "sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
