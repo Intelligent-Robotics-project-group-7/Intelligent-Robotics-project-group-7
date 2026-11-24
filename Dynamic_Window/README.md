@@ -54,9 +54,19 @@ map → odom → base_link → ... → scan.header.frame_id
 
 Use an Ubuntu 24.04, ROS 2 Jazzy, and Gazebo Harmonic environment that already runs TurtleBot4. The script depends on `rclpy`, `tf2_ros`, ROS message packages, and NumPy. Check the imports in a new terminal.
 
+发布测试topic / Publish the test topic
 ```bash
 source /opt/ros/jazzy/setup.bash
-python3 -c "import rclpy, tf2_ros, numpy; from nav_msgs.msg import Odometry, Path; from sensor_msgs.msg import LaserScan; print('Imports OK')"
+python3 "/home/lucas/Documents/Group7/Rescued_vehicle/Intelligent-Robotics-project-group-7/src/Dynamic_Window/DWA.py" \
+  --ros-args -p use_sim_time:=true
+
+```
+发布底盘topic / Publish chassis topic
+```bash
+python3 "/home/lucas/Documents/Group7/Rescued_vehicle/Intelligent-Robotics-project-group-7/src/Dynamic_Window/DWA.py" \
+  --ros-args \
+  -p use_sim_time:=true \
+  -p cmd_vel_topic:=/cmd_vel
 ```
 
 ### 先运行外部模块 / Run the external modules first
