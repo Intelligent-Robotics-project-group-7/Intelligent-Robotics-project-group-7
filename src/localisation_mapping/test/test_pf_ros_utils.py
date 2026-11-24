@@ -1,0 +1,77 @@
+import math
+from types import SimpleNamespace
+
+import numpy as np
+
+from localisation_mapping.pf_ros_utils import (
+    likelihood_field_from_grid_msg,
+    occupancy_from_grid_msg,
+    odometry_delta,
+    quaternion_from_yaw,
+    scan_to_ranges_angles,
+    yaw_from_quaternion,
+)
+
+
+def test_yaw_quaternion_roundtrip():
+    for yaw in (-2.5, -1.2, 0.0, 0.7, 2.5):
+        qx, qy, qz, qw = quaternion_from_yaw(yaw)
+        recovered = yaw_from_quaternion(qx, qy, qz, qw)
+        assert abs(recovered - yaw) < 1e-9
+
+
+def test_odometry_delta_forward_and_turn():
+    ds, dtheta = odometry_delta((0.0, 0.0, 0.0), (1.0, 0.0, 0.0))
+    assert abs(ds - 1.0) < 1e-9
+    assert abs(dtheta) < 1e-9
+
+    ds, dtheta = odometry_delta((0.0, 0.0, 0.0), (0.0, 0.0, 0.5))
+    assert abs(ds) < 1e-9
+    assert abs(dtheta - 0.5) < 1e-9
+
+
+def test_occupancy_from_grid_msg_unknown_as_free():
+    msg = SimpleNamespace(
+        info=SimpleNamespace(
+            resolution=0.1,
+            width=3,
+            height=2,
+            origin=SimpleNamespace(
+                position=SimpleNamespace(x=-0.5, y=-0.5),
+            ),
+        ),
+        data=[0, 100, -1, 50, 0, -1],
+    )
+
+    grid, resolution, origin_x, origin_y = occupancy_from_grid_msg(msg)
+    assert resolution == 0.1
+    assert origin_x == -0.5
+    assert origin_y == -0.5
+    assert grid.shape == (2, 3)
+    assert grid[0, 1] == 100
+    assert grid[0, 2] == 0  # unknown -> free
+    assert grid[1, 0] == 50
+
+    field = likelihood_field_from_grid_msg(msg)
+    assert field.width == 3
+    assert field.height == 2
+    assert field.distance_at(-0.45, -0.45) >= 0.0
+
+
+def test_scan_to_ranges_angles_marks_invalid():
+    msg = SimpleNamespace(
+        angle_min=-math.pi / 2,
+        angle_increment=math.pi / 2,
+        range_min=0.1,
+        range_max=10.0,
+        ranges=[0.05, 1.0, float('inf'), 12.0],
+    )
+
+    ranges, angles = scan_to_ranges_angles(msg, max_range=10.0)
+    assert ranges.shape == (4,)
+    assert angles.shape == (4,)
+    assert np.isnan(ranges[0])
+    assert ranges[1] == 1.0
+    assert np.isnan(ranges[2])
+    assert np.isnan(ranges[3])
+    assert abs(angles[0] - (-math.pi / 2)) < 1e-9
