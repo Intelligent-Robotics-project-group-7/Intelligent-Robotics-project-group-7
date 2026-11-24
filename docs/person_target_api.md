@@ -43,11 +43,11 @@ Wait for `state` to reach `LOCKED` before using the measurement. After `LOST`, s
 | --- | --- |
 | `ok` | All position and bearing fields are available. |
 | `no_observation`, `stale_observation`, `no_locked_target` | `target` is `null`. This covers startup, stale input, and a cleared, occluded, or lost selection. |
-| `depth_unavailable` | The 2D lock is still present. Position, distance, and bearing fields are `null`. |
+| `depth_unavailable` | The 2D lock is still present. Torso position, distance, and bearing fields are `null`. Check `target.planar` separately. |
 | `tf_unavailable` | Camera position and distances are available. Base position, horizontal distance, and bearing are `null`. |
-| `bearing_undefined` | The transformed point has no meaningful horizontal displacement from the base origin. The bearing fields are `null`. |
+| `bearing_undefined` | The transformed torso point has no meaningful horizontal displacement from the base origin. `target.turn_yaw_rad` and `target.turn_yaw_deg` are `null`. Check `target.planar` separately. |
 
-Use the topic for continuous updates. Its `tracks` list provides the camera coordinates for visible people when available. The `target` object carries the fields above for the locked person. Treat a missing message, a `null` target, or a `null` bearing as unavailable input.
+Use the topic for continuous updates. Decode `msg.data` as JSON and read the lock `state` and `target` from that message. For torso geometry, use `target.base_xyz_m` and the matching `target.turn_yaw_rad` or `target.turn_yaw_deg` when the state is `LOCKED` and the fields are present. If messages stop, expire the last observation based on local receipt time. The tracker's input watchdog is 1.25 s. The `tracks` list provides the camera coordinates for visible people when available.
 
 Clients that need horizontal approach geometry can use `target.planar.xy_m` and `target.planar.turn_yaw_deg` when the locked target and `planar` are both present. The existing 3D coordinates, angles, and service `success` continue to describe the torso estimate accepted by the tracker. In Pose mode, a torso point accepted by the depth estimator but below the tracker's 45% support gate is labelled `torso_roi_low_support` and includes `roi_support_fraction`. Pose geometry and this labelled fallback may be available in `target.planar` when the service reports `depth_unavailable`. Consume the snapshot's source timestamp when transforming either estimate.
 
