@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Shared host-side settings; /workspace is the container mount, not a host path.
-TB4_PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TB4_PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 TB4_IMAGE="${TB4_IMAGE:-turtlebot4-research:jazzy}"
 
 tb4_check_docker() {
@@ -21,14 +21,14 @@ tb4_check_docker() {
 tb4_check_image() {
   tb4_check_docker || return
   if ! docker image inspect "$TB4_IMAGE" >/dev/null 2>&1; then
-    echo "Missing image $TB4_IMAGE. Run: bash scripts/build_env.sh" >&2
+    echo "Missing image $TB4_IMAGE. Run: bash tools/setup/build_env.sh" >&2
     return 1
   fi
 }
 
 tb4_check_perception() {
   if [ ! -f "$TB4_PROJECT_DIR/research_ws/install/setup.bash" ]; then
-    echo 'Perception overlay is missing. Run: bash scripts/setup_perception.sh' >&2
+    echo 'Perception overlay is missing. Run: bash tools/setup/setup_perception.sh' >&2
     return 1
   fi
 }

@@ -1,8 +1,10 @@
 # TurtleBot 4 Person Detection and Following Research
 
-Phases 1 and 2 provide technical research, an isolated simulation environment, sensor checks, and 2D person detection. Depth ranging supports the box-centre baseline and a YOLO26 Pose mode that averages high-confidence nodes after rejecting depth outliers, assuming the robot is at (0, 0, 0) with zero heading. All hardware is virtual. Real robot pose, camera mounting offsets, identity tracking and following are not integrated.
+Phases 1 and 2 provide technical research, an isolated simulation environment, sensor checks, and 2D person detection. Depth ranging supports box-centre sampling and a YOLO26 Pose mode that averages high-confidence nodes after rejecting depth outliers. The optional [head-point mode](#head-point-position-and-bearing) estimates a person's head position and bearing relative to the TurtleBot 4 using a fixed camera mount. Testing so far uses Gazebo simulation.
 
 The original six-scene benchmark contains 360 frames and 322 visible person annotations. Recall was 78.26% overall, 100% for a nearby single person, 68.33% for crossing people, and 40.91% under occlusion. These are measurements of one synthetic human mesh, not evidence of reliable real-world following. See the [Phase 2 report](docs/phase2_detection.md).
+
+The person detection and ranging code lives in [`scripts/`](scripts). Supporting tools are in [`tools/setup`](tools/setup), [`tools/simulation`](tools/simulation), [`tools/checks`](tools/checks), and [`tools/evaluation`](tools/evaluation).
 
 ## Integration status
 
@@ -118,15 +120,15 @@ sudo apt-get update
 sudo apt-get install --no-install-recommends -y git ca-certificates
 
 # Clone the requested branch into a directory you own
-git clone --branch main --single-branch \
+git clone --branch robotcv3 --single-branch \
   https://github.com/Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7.git robot-cv
-cd robot-cv/src/robotcv3
+cd robot-cv
 
 # One-time host setup; automatically selects the account invoking sudo
-sudo bash scripts/bootstrap_host.sh
+sudo bash tools/setup/bootstrap_host.sh
 ```
 
-If your account uses SSH authentication, replace the clone URL above with `git@github.com:Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7.git` and keep `--branch main --single-branch`.
+If your account uses SSH authentication, replace the clone URL above with `git@github.com:Intelligent-Robotics-project-group-7/Intelligent-Robotics-project-group-7.git` and keep `--branch robotcv3 --single-branch`.
 
 Log out and back in, or disconnect and reconnect SSH, to activate docker-group membership. Return to your clone directory, then confirm Docker access:
 
@@ -134,12 +136,12 @@ Log out and back in, or disconnect and reconnect SSH, to activate docker-group m
 docker info
 ```
 
-If running the bootstrap from a root shell rather than through your own sudo session, specify an existing non-root account explicitly: `bash scripts/bootstrap_host.sh --user ACCOUNT`. There is no fixed username, UID, or host project path.
+If running the bootstrap from a root shell rather than through your own sudo session, specify an existing non-root account explicitly: `bash tools/setup/bootstrap_host.sh --user ACCOUNT`. There is no fixed username, UID, or host project path.
 
 Build the simulation image, download and checksum the model/assets, and compile the perception overlay:
 
 ```bash
-bash scripts/install.sh
+bash tools/setup/install.sh
 ```
 
 This runs `build_env.sh` followed by `setup_perception.sh`. Four ONNX detection models total approximately 143MB, the person asset approximately 1MB, and additional source/vendor dependencies are downloaded during compilation. The base image and apt packages account for most network and disk usage. Logs remain visible in the terminal; a successful install prints `Installation complete`.
@@ -151,7 +153,7 @@ Large inputs and build products are generated locally in `downloads/` and `resea
 ## Verify installation and run Phases 1–2
 
 ```bash
-bash scripts/verify_install.sh
+bash tools/checks/verify_install.sh
 ```
 
 This runs four scoring tests, the 45-second stationary RGB-D/lidar/TF check, all six person-detection scenes, HOG comparison, a 120-image ROS round-trip replay without rendering, and result/provenance generation. Allow several minutes after compilation. It stops at the first failed command and prints `PASS` only after the checks complete.
@@ -171,15 +173,15 @@ Individual commands are also available:
 
 ```bash
 # Stationary virtual sensor check only
-bash scripts/run_env.sh bash scripts/run_smoke.sh
+bash tools/setup/run_env.sh bash tools/checks/run_smoke.sh
 
 # Rebuild only perception, then run the complete scene suite and analysis
-bash scripts/setup_perception.sh
-bash scripts/run_person_suite.sh
-bash scripts/analyze_person_suite.sh
+bash tools/setup/setup_perception.sh
+bash tools/evaluation/run_person_suite.sh
+bash tools/evaluation/analyze_person_suite.sh
 
 # Optional interactive shell; the wrapper automatically detects a terminal
-bash scripts/run_env.sh bash
+bash tools/setup/run_env.sh bash
 ```
 
 All runtime wrappers use the caller's numeric UID/GID, a writable temporary home, a dynamically located host checkout, and the constant internal mount `/workspace`. They work without a TTY in SSH/CI. No physical devices are mapped; capabilities are dropped and resources are limited. Scene services move only synthetic person meshes; no robot velocity or navigation goals are sent.
@@ -192,10 +194,60 @@ Existing installations can download the models without rebuilding or installing 
 
 ```bash
 python3 scripts/person_models.py list
-bash scripts/setup_person_models.sh
+bash tools/setup/setup_person_models.sh
 ```
 
 For a manually prepared simulation, select the launch model with `model:=yolo26s` (or another registered ID). For an existing RGB topic, inside the ROS container use `bash scripts/run_person_detector.sh yolo26s`; start `person_detection_adapter.py` separately for the standard person-only output. Standalone detector selection does not start a camera, tracking, navigation, or robot motion.
+
+## Planar person position and bearing
+
+With a Pose model, the default `leg_center` method estimates the ground-plane projection of the person's centre. It uses the midpoint of both knees and both ankles for horizontal range, after checking their optical depths against a consistent hip pair. If any leg point fails, it uses the other hip-consistent body points. If that fails too, it uses a head point only when at least two upper-body keypoints support its depth. The RGB box centre supplies the bearing using the selected foreground depth.
+
+```bash
+ros2 launch /workspace/launch/person_detection_eval.launch.py \
+  case:=single_front model:=yolo26x-pose pose_method:=leg_center
+```
+
+The ROS node publishes the result in `base_link` on `/perception/people/center_poses` and `/perception/people/distances`. In `position_m`, X is forward, Y is left and Z is zero for the planar estimate. `turn_yaw_deg` is the angle from the robot towards that point, positive to the left. The JSON `range_source` and `keypoint_ids` identify the samples used. If all depth checks fail, the JSON marks the detection invalid and the pose array omits it.
+
+The mesh-centre reference and standing-person simulation results are described in the [maze report](evidence/group7_leg_geometry/README.md).
+
+### Camera mount and depth settings
+
+Edit [`config/person_localization.yaml`](config/person_localization.yaml) and restart the distance node. The simulation launch loads this file by default. To use a separate calibration, pass `localization_config:=/path/to/person_localization.yaml`. For a standalone node:
+
+```bash
+python3 scripts/person_distance.py --ros-args \
+  --params-file config/person_localization.yaml -p method:=leg_center
+```
+
+`camera_x_m`, `camera_y_m` and `camera_height_m` locate the camera's optical centre relative to `base_link`. Use metres, with positive X forward, Y left and Z up. Measure the height from the `base_link` origin. If you measured from the floor, subtract the height of that origin above the floor. The rotation parameters are in degrees. Positive pitch tilts the camera down, positive yaw turns it left, and positive roll raises its left side.
+
+The mount settings apply to `leg_center` and `head_point`. Changing the height alone changes the head's Z coordinate. The planar mode projects onto XY, so it uses the horizontal offsets and mounting angles for position and publishes Z as zero. The same file holds the minimum keypoint confidence, depth tolerance and minimum keypoint count. Explicit launch arguments for those thresholds take precedence over the file.
+
+## Head-point position and bearing
+
+This first version measures one head point per detected person. In each frame, it chooses the highest-confidence nose, eye or ear keypoint with a score of at least `0.7` and a finite positive depth at that pixel. The RGB keypoints, aligned depth image and camera intrinsics share the same timestamp. If no head point has usable depth, the person's result is marked invalid for that frame.
+
+The camera intrinsics (`fx`, `fy`, `cx`, `cy`) and aligned optical depth `D` give a point in camera coordinates. The node then applies the configured camera mount to get the point in `base_link`. With the default TurtleBot 4 simulation mount at `(-0.0596, 0, 0.24353)` m and zero mounting angles:
+
+```text
+x = D - 0.0596               forward
+y = (cx - u) * D / fx        left
+z = (cy - v) * D / fy + 0.24353   up
+bearing = atan2(y, x)        positive left, negative right
+```
+
+With the Pose model installed, the simulation assets prepared and the ROS/perception overlay sourced in the same container:
+
+```bash
+ros2 launch /workspace/launch/person_detection_eval.launch.py \
+  case:=single_front model:=yolo26x-pose pose_method:=head_point
+```
+
+`/perception/people/head_poses` publishes valid positions as a `PoseArray` in `base_link`. The pose yaw points from the robot towards the head. `/perception/people/distances` also provides the sampled pixel, head keypoint ID, `position_m`, horizontal distance, and bearing in radians and degrees. Head points are selected independently in each frame, so the selected feature can change as the person turns.
+
+In the Gazebo single-person check, 20 of 21 matched frames had a valid head position. The 20 positions were recomputed from the matching depth images and camera intrinsics and checked against both ROS outputs. One frame gave `(3.45, -0.74, 1.45)` m and a bearing of `-12.17°`. These measurements used the simulated camera mount.
 
 ## Person-centre distance and turn angle
 
@@ -221,8 +273,8 @@ Depth-guided regions remain a proposed direction. Pose-guided ranging now runs t
 The optional `yolo26x-pose` and `yolo26n-pose` entries reuse existing local Ultralytics pose weights. They are not downloaded during the standard four-detector installation. In a Python environment with `ultralytics`, `torch` and `onnx`, export each required checkpoint:
 
 ```bash
-python scripts/export_person_pose.py /path/to/yolo26x-pose.pt --model yolo26x-pose
-python scripts/export_person_pose.py /path/to/yolo26n-pose.pt --model yolo26n-pose
+python tools/setup/export_person_pose.py /path/to/yolo26x-pose.pt --model yolo26x-pose
+python tools/setup/export_person_pose.py /path/to/yolo26n-pose.pt --model yolo26n-pose
 ```
 
 The exporter copies the weights into ignored `downloads/phase2/models`, preserves the originals, and writes ONNX output and a SHA-256 receipt. Export uses raw pose output `[1, 56, 8400]`, 640×640 input and opset 17 for the pinned C++ Pose decoder. PyTorch is needed for export, not for the ROS runtime.
@@ -231,20 +283,20 @@ With the simulation assets prepared and the ROS/perception overlay sourced in th
 
 ```bash
 ros2 launch /workspace/launch/person_detection_eval.launch.py \
-  case:=single_front model:=yolo26x-pose \
+  case:=single_front model:=yolo26x-pose pose_method:=keypoint_mean \
   keypoint_threshold:=0.7 minimum_keypoints:=3 \
   outlier_tolerance_m:=0.5 outlier_mad_scale:=3.0
 ```
 
 For each person independently, the distance node reads `/perception/people/poses2d` and exactly timestamp-matched aligned depth and camera intrinsics. It retains nodes with confidence ≥0.7, in-image coordinates and finite positive depth. It computes the median optical depth and median absolute deviation (MAD), then rejects nodes whose depth differs from the median by more than `max(0.5 m, 3 × 1.4826 × MAD)`. The 0.5 m tolerance and MAD multiplier are configurable. At least three nodes must remain; otherwise the result is invalid, with no box-centre fallback.
 
-In pose mode, `depth_m` is the arithmetic mean of retained optical depths; `distance_m` is the arithmetic mean of retained 3D node ranges; `ground_distance_m` is the mean horizontal node range. `position_m` and `/perception/people/center_poses` contain the nodes' 3D centroid, and the bearing points towards that centroid. `centroid_distance_m` is its range, which can differ from the mean node range. These are camera-relative quantities under the existing origin assumptions, not anatomical centre-of-mass measurements.
+In `keypoint_mean` mode, `depth_m` is the arithmetic mean of retained optical depths; `distance_m` is the arithmetic mean of retained 3D node ranges; `ground_distance_m` is the mean horizontal node range. `position_m` and `/perception/people/center_poses` contain the nodes' 3D centroid, and the bearing points towards that centroid. `centroid_distance_m` is its range, which can differ from the mean node range. These are camera-relative quantities under the existing origin assumptions, not anatomical centre-of-mass measurements.
 
 JSON output includes `method`, `sample_count`, `candidate_count`, `rejected_count`, the accepted `samples`, and `rejected_samples` with pixel, node ID, confidence, depth and rejection reason. COCO node IDs follow the pinned ROS decoder's 1–17 numbering. The external preview displays USED nodes in green and rejected depth samples as red crosses, with per-node confidence/depth/range/status tables. Its pose mode switches between x and n; the original detector mode keeps the four box-detector choices. Local test scripts and accuracy reports remain in the sibling `treerobot-CVothers` directory.
 
 ### Body-part-neutral node averaging
 
-The experimental eye/head-first anatomical preference has been removed at the user's request. There is no head/torso/limb priority or launch control for it. All nodes that pass the original confidence, aligned-depth, global outlier and minimum-count checks contribute equally. Qualified eye/head nodes can still contribute normally; they receive no preference. `selection_policy=all_valid` remains as a compatibility value in the data interface; the retired value is rejected explicitly.
+In `keypoint_mean`, all nodes that pass the confidence, aligned-depth, global outlier and minimum-count checks contribute equally. `selection_policy=all_valid` remains as a compatibility value in the data interface. Use the separate `head_point` mode to publish a single head keypoint in `base_link`.
 
 The source and measurements of the removed experiment are retained only in the external test archive. Camera-height experiments, including a rig matching the robot's nominal approximately 25 cm mount and a matched-optics 90 cm control, are reported below; raw records remain in the external development archive. The existing robot simulation and depth-unit/coordinate conventions are preserved.
 
@@ -496,10 +548,10 @@ The point is ahead and to the right, at a horizontal distance of about 3.57 metr
 From the Ubuntu project directory, enter the container and run the remaining commands in that same container terminal:
 
 ```bash
-bash scripts/run_env.sh bash
+bash tools/setup/run_env.sh bash
 source /opt/ros/jazzy/setup.bash
 source /workspace/research_ws/install/setup.bash
-python3 scripts/prepare_person_world.py single_front
+python3 tools/simulation/prepare_person_world.py single_front
 xvfb-run -a ros2 launch /workspace/launch/person_detection_eval.launch.py \
   case:=single_front model:=yolov8n > /tmp/person_detection.log 2>&1 &
 ros2 topic echo /perception/people/distances
@@ -539,17 +591,17 @@ The current output is for inspecting distance and bearing data. It sends no base
 
 ```bash
 # Rebuild without application-layer cache and refresh the pinned base manifest
-bash scripts/install.sh --no-cache --pull
+bash tools/setup/install.sh --no-cache --pull
 
 # Optional: use a separate image tag for an independent checkout
 export TB4_IMAGE=turtlebot4-research:my-test
-bash scripts/install.sh
-bash scripts/verify_install.sh
+bash tools/setup/install.sh
+bash tools/checks/verify_install.sh
 ```
 
 - **Docker unavailable/permission denied:** finish the host bootstrap, reconnect your session, and retry `docker info` without sudo. If Docker is installed but the daemon is stopped, start it with `sudo systemctl start docker` on a systemd host.
 - **Download or registry failure:** check the installation endpoints listed above and retry installation. Asset downloads use temporary files and retries; cached immutable files are checked against committed hashes. A hash mismatch is an error: do not disable verification. Remove only the named corrupt input from your own clone before retrying.
-- **Overlay missing:** run `bash scripts/setup_perception.sh` and inspect the compiler output before starting evaluation. All five upstream packages must build successfully.
+- **Overlay missing:** run `bash tools/setup/setup_perception.sh` and inspect the compiler output before starting evaluation. All five upstream packages must build successfully.
 - **Insufficient disk/memory or slow rendering:** inspect `df -h`, `free -h`, and Docker resource usage, then allocate the recommended VM resources. Do not interpret simulation-time FPS as wall-clock performance. Case-specific logs are in `evidence/phase2/CASE/simulation.log` and `evidence/phase2/CASE_console.log`.
 - **Switching directories after compiling:** CMake/colcon outputs may contain absolute paths. Clone/build in the intended location; rebuild the overlay after moving it. Keep the same `TB4_IMAGE` for installation and execution.
 

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 def command(args):
     result = subprocess.run(args, capture_output=True, text=True, check=True)
     return result.stdout.strip()
@@ -20,7 +20,7 @@ report = {
     'assets': json.loads((ROOT / 'config/phase2_assets.lock.json').read_text()),
     'project_files': {},
 }
-for directory in ('config','launch','scripts'):
+for directory in ('config', 'launch', 'scripts', 'tools'):
     for path in sorted((ROOT / directory).rglob('*')):
         if path.is_file() and '__pycache__' not in path.parts:
             report['project_files'][path.relative_to(ROOT).as_posix()] = hashlib.file_digest(path.open('rb'),'sha256').hexdigest()

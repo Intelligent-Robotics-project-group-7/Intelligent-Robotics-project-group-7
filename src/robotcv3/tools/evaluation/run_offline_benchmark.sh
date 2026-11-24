@@ -12,4 +12,4 @@ python3 /workspace/scripts/person_detection_adapter.py \
   > /workspace/evidence/phase2/offline_adapter.log 2>&1 &
 adapter_pid=$!
 trap 'kill -INT "$detector_pid" "$adapter_pid" 2>/dev/null || true' EXIT
-python3 /workspace/scripts/benchmark_person_pipeline.py
+python3 /workspace/tools/evaluation/benchmark_person_pipeline.py

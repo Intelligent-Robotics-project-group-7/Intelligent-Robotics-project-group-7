@@ -20,7 +20,7 @@ Compressed layers of the official `ros:jazzy-ros-base-noble` linux/amd64 image t
 
 Executed in the base image: `apt-get update`, then `apt-get --assume-no install --no-install-recommends ...` for the Dockerfile package list.
 
-Dependency resolution succeeded: 1 package upgrade, 1068 new packages, and no removals. The download budget was 652MB and additional installed disk space was 3269MB. `--assume-no` returned 1 and cancelled installation as expected; this was not a build failure. The reviewed official simulation dependencies were then installed through `bash scripts/build_env.sh`.
+Dependency resolution succeeded: 1 package upgrade, 1068 new packages, and no removals. The download budget was 652MB and additional installed disk space was 3269MB. `--assume-no` returned 1 and cancelled installation as expected; this was not a build failure. The reviewed official simulation dependencies were then installed through `bash tools/setup/build_env.sh`.
 
 Build result: PASS. Image `turtlebot4-research:jazzy` has ID `sha256:40ff6b2de422b7c143d393aef97b4ec5c2b4eaccd1ac50f5d37fb9fcb4f6d11a`. The installed package inventory is saved in `../evidence/packages.lock.tsv`.
 
@@ -41,7 +41,7 @@ docker run --rm --init --name tb4-step1-smoke --network none --cap-drop ALL \
   --security-opt no-new-privileges --pids-limit 1024 --memory 4g --cpus 4 \
   --shm-size 512m \
   --mount type=bind,src=/home/john/projects/turtlebot4_person_following,dst=/workspace \
-  turtlebot4-research:jazzy bash scripts/run_smoke.sh
+  turtlebot4-research:jazzy bash tools/checks/run_smoke.sh
 ```
 
 Raw records: `../evidence/sensor_smoke.json`, `simulation.log`, `smoke_console.log`, and `renderer.txt`. Rates below use the first-to-last reception interval, excluding startup before the first message. They are not detector inference FPS.
@@ -87,7 +87,7 @@ Physical OAK stereo accuracy, VPU performance, IR/low-light behaviour, and physi
 
 PASS: pinned-download verification, five ROS package builds, complete capture/scoring for six scenes, standard vision_msgs output, graph checks for ground-truth isolation, 120 images in a ROS round-trip test without rendering (zero timeouts), a 360-frame HOG comparison, and four scoring unit tests.
 
-Executed entry points and raw records: `scripts/build_perception.sh` → `evidence/phase2/build.log`; `scripts/run_person_case.sh` and `scripts/run_person_suite.sh` → case logs, `frames.json`, and `summary.json`; `scripts/compare_hog_baseline.py` → `hog_baseline.json`; `scripts/run_offline_benchmark.sh` → `offline_roundtrip.json`; `pytest -q tests/test_detection_metrics.py` → `metric_tests.log`.
+Executed entry points and raw records: `tools/setup/build_perception.sh` → `evidence/phase2/build.log`; `tools/simulation/run_person_case.sh` and `tools/evaluation/run_person_suite.sh` → case logs, `frames.json`, and `summary.json`; `tools/evaluation/compare_hog_baseline.py` → `hog_baseline.json`; `tools/evaluation/run_offline_benchmark.sh` → `offline_roundtrip.json`; `pytest -q tests/test_detection_metrics.py` → `metric_tests.log`.
 
 Across 360 frames and 322 visible person annotations: TP=252, FN=70, FP=0, observed recall=78.26%. Recall was 100% for a nearby single person, 96.67% at a farther distance/different orientation, 68.33% for two crossing people, 40.91% under occlusion, and 89.47% for leaving and re-entering view. These results use one human mesh and simple backgrounds; they do not establish generalisation to real people.
 

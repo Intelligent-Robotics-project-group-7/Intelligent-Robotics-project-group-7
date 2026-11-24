@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 from detection_metrics import match_frame, summarize
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 cv2.setNumThreads(2)
 detector = cv2.HOGDescriptor()
 detector.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())

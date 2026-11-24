@@ -1,4 +1,4 @@
-"""Measure each person's box centre or confident pose nodes from an assumed origin."""
+"""根据检测框或人体关键点定位。"""
 import json
 import math
 
@@ -7,6 +7,7 @@ import numpy as np
 import rclpy
 from cv_bridge import CvBridge, CvBridgeError
 from geometry_msgs.msg import Pose, PoseArray
+from rcl_interfaces.msg import ParameterDescriptor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
@@ -14,7 +15,8 @@ from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import String
 from vision_msgs.msg import Detection2DArray
 from yolo_msgs.msg import DetectionArray
-from keypoint_distance import SELECTION_POLICIES, measure_keypoints
+from keypoint_distance import (SELECTION_POLICIES, TURTLEBOT4_CAMERA_OFFSET_M, CameraMount,
+                               measure_head, measure_keypoints, measure_leg_center)
 
 
 def measure_center(depth_m, u, v, k):
@@ -52,39 +54,52 @@ class PersonDistance(Node):
         self.outlier_tolerance = self.declare_parameter('outlier_tolerance_m', .5).value
         self.outlier_mad_scale = self.declare_parameter('outlier_mad_scale', 3.).value
         self.selection_policy = self.declare_parameter('selection_policy', 'all_valid').value
-        if self.method not in ('box_center', 'keypoint_mean'):
-            raise ValueError('method must be box_center or keypoint_mean')
+        if self.method not in ('box_center', 'keypoint_mean', 'head_point', 'leg_center'):
+            raise ValueError('method must be box_center, keypoint_mean, head_point or leg_center')
         if self.selection_policy not in SELECTION_POLICIES:
             raise ValueError('invalid_selection_policy')
         if not math.isfinite(self.threshold) or not 0 <= self.threshold <= 1 or self.min_points < 1:
             raise ValueError('invalid_keypoint_parameters')
         if not all(math.isfinite(v) and v > 0 for v in (self.outlier_tolerance, self.outlier_mad_scale)):
             raise ValueError('invalid_depth_outlier_parameters')
+
+        offset_names = ('camera_x_m', 'camera_y_m', 'camera_height_m')
+        offset_m = [self.declare_parameter(name, default, ParameterDescriptor(read_only=True)).value
+                    for name, default in zip(offset_names, TURTLEBOT4_CAMERA_OFFSET_M)]
+        rpy_deg = [self.declare_parameter(f'camera_{axis}_deg', 0.0, ParameterDescriptor(read_only=True)).value
+                   for axis in ('roll', 'pitch', 'yaw')]
+        self.camera = CameraMount(offset_m, rpy_deg)
+
         self.distances = self.create_publisher(String, '/perception/people/distances', 10)
-        self.poses = self.create_publisher(PoseArray, '/perception/people/center_poses', 10)
+        pose_topic = 'head_poses' if self.method == 'head_point' else 'center_poses'
+        self.poses = self.create_publisher(PoseArray, '/perception/people/' + pose_topic, 10)
+        pose_mode = self.method != 'box_center'
         self.detections = message_filters.Subscriber(
-            self, DetectionArray if self.method == 'keypoint_mean' else Detection2DArray,
-            '/perception/people/poses2d' if self.method == 'keypoint_mean' else '/perception/people/detections2d',
+            self, DetectionArray if pose_mode else Detection2DArray,
+            '/perception/people/poses2d' if pose_mode else '/perception/people/detections2d',
             qos_profile=10)
         self.depth = message_filters.Subscriber(
             self, Image, '/oakd/rgb/preview/depth', qos_profile=qos_profile_sensor_data)
         self.info = message_filters.Subscriber(
             self, CameraInfo, '/oakd/rgb/preview/camera_info', qos_profile=qos_profile_sensor_data)
-        # Require the same source frame; never combine a box with a newer depth image.
+        # 检测、深度和内参按同一时间戳配对。
         self.sync = message_filters.TimeSynchronizer([self.detections, self.depth, self.info], 20)
         self.sync.registerCallback(self.receive)
 
     def receive(self, detections, depth, info):
+        pose_mode = self.method != 'box_center'
+        base_frame = self.method in ('head_point', 'leg_center')
+        frame_id = 'base_link' if base_frame else 'assumed_robot'
         output = {'stamp': {'sec': detections.header.stamp.sec, 'nanosec': detections.header.stamp.nanosec},
-                  'frame_id': 'assumed_robot',
-                  'robot_position_m': {'x': 0.0, 'y': 0.0, 'z': 0.0},
-                  'robot_yaw_rad': 0.0, 'people': []}
-        output['method'] = self.method
+                  'frame_id': frame_id, 'method': self.method, 'people': []}
+        if not base_frame:
+            output['robot_position_m'] = {'x': 0.0, 'y': 0.0, 'z': 0.0}
+            output['robot_yaw_rad'] = 0.0
         if self.method == 'keypoint_mean':
             output['selection_policy'] = self.selection_policy
         poses = PoseArray()
         poses.header.stamp = detections.header.stamp
-        poses.header.frame_id = 'assumed_robot'
+        poses.header.frame_id = frame_id
         image = None
         error = None
         try:
@@ -100,7 +115,6 @@ class PersonDistance(Node):
         except (ValueError, CvBridgeError) as exc:
             error = str(exc)
         for index, detection in enumerate(detections.detections):
-            pose_mode = self.method == 'keypoint_mean'
             if not pose_mode and (not detection.results or detection.results[0].hypothesis.class_id != 'person'):
                 continue
             u = float(detection.bbox.center.position.x)
@@ -115,9 +129,16 @@ class PersonDistance(Node):
                     raise ValueError(error)
                 if pose_mode:
                     nodes = [(p.id, p.point.x, p.point.y, p.score) for p in detection.keypoints.data]
-                    person.update(measure_keypoints(image, nodes, info.k, self.threshold, self.min_points,
-                                                    self.outlier_tolerance, self.outlier_mad_scale,
-                                                    self.selection_policy))
+                    if self.method == 'head_point':
+                        person.update(measure_head(image, nodes, info.k, self.threshold, camera=self.camera))
+                    elif self.method == 'leg_center':
+                        person.update(measure_leg_center(image, nodes, info.k, u, v, self.threshold,
+                                                         self.min_points, self.outlier_tolerance,
+                                                         camera=self.camera))
+                    else:
+                        person.update(measure_keypoints(image, nodes, info.k, self.threshold, self.min_points,
+                                                        self.outlier_tolerance, self.outlier_mad_scale,
+                                                        self.selection_policy))
                 else:
                     person.update(measure_center(image, u, v, info.k))
                     person['valid'] = True
@@ -127,7 +148,7 @@ class PersonDistance(Node):
                 pose = Pose()
                 point = person['position_m']
                 pose.position.x, pose.position.y, pose.position.z = point['x'], point['y'], point['z']
-                # Orientation is the heading towards the point, not the person's facing direction.
+                # 朝向表示小车转向目标的角度。
                 pose.orientation.z = math.sin(person['turn_yaw_rad'] / 2)
                 pose.orientation.w = math.cos(person['turn_yaw_rad'] / 2)
                 poses.poses.append(pose)
