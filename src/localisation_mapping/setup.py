@@ -19,11 +19,11 @@ setup(
         ),
         (
             'share/' + package_name + '/launch',
-            ['launch/slam_mapping.launch.py']
+            ['launch/slam_mapping.launch.py', 'launch/particle_filter.launch.py']
         ),
         (
             'share/' + package_name + '/config',
-            ['config/slam_params.yaml']
+            ['config/slam_params.yaml', 'config/pf_params.yaml']
         ),
     ],
 
@@ -51,6 +51,8 @@ setup(
         'console_scripts': [
             'occupancy_grid_mapper = '
             'localisation_mapping.occupancy_grid_mapper:main',
+            'particle_filter_node = '
+            'localisation_mapping.particle_filter_node:main',
         ],
     },
 )
