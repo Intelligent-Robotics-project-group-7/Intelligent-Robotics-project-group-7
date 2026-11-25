@@ -7,10 +7,13 @@ import rclpy
 from geometry_msgs.msg import Pose, PoseArray, PoseWithCovarianceStamped
 from nav_msgs.msg import OccupancyGrid, Odometry
 from rcl_interfaces.msg import ParameterDescriptor
+from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.qos import qos_profile_sensor_data
+from rclpy.time import Time
 from sensor_msgs.msg import LaserScan
+from tf2_ros import Buffer, TransformException, TransformListener
 
 from localisation_mapping.pf_core import (
     LikelihoodField,
@@ -20,8 +23,11 @@ from localisation_mapping.pf_core import (
     make_box_occupancy,
 )
 from localisation_mapping.pf_ros_utils import (
+    accumulate_odometry,
     likelihood_field_from_grid_msg,
+    motion_above_threshold,
     odometry_delta,
+    planar_pose_from_transform,
     pose_from_odometry_msg,
     quaternion_from_yaw,
     scan_to_ranges_angles,
@@ -44,6 +50,7 @@ class ParticleFilterNode(Node):
         declare('particle_topic', '/particle_cloud')
         declare('map_frame', 'map')
         declare('base_frame', 'base_link')
+        declare('tf_timeout', 0.2)
 
         declare('num_particles', 500)
         declare('beam_stride', 4)
@@ -83,6 +90,7 @@ class ParticleFilterNode(Node):
 
         self.map_frame = str(param('map_frame'))
         self.base_frame = str(param('base_frame'))
+        self.tf_timeout = Duration(seconds=float(param('tf_timeout')))
         self.num_particles = max(1, int(param('num_particles')))
         self.beam_stride = max(1, int(param('beam_stride')))
         self.sigma_s = float(param('sigma_s'))
@@ -114,7 +122,13 @@ class ParticleFilterNode(Node):
         self.field = None
         self.filter = None
         self.last_odom_pose = None
+        self.pending_ds = 0.0
+        self.pending_dtheta = 0.0
         self.map_stamp = None
+
+        self.tf_buffer = Buffer()
+        self.tf_listener = TransformListener(
+            self.tf_buffer, self, spin_thread=True)
 
         map_qos = QoSProfile(
             depth=1,
@@ -173,6 +187,8 @@ class ParticleFilterNode(Node):
             rng=self.rng,
         )
         self.last_odom_pose = None
+        self.pending_ds = 0.0
+        self.pending_dtheta = 0.0
         self.get_logger().info(
             f'Particle filter ready with {self.filter.n} particles')
 
@@ -237,17 +253,53 @@ class ParticleFilterNode(Node):
 
         ds, dtheta = odometry_delta(self.last_odom_pose, pose)
         self.last_odom_pose = pose
-        if abs(ds) < self.min_motion_ds and abs(dtheta) < self.min_motion_dtheta:
+        self.pending_ds, self.pending_dtheta = accumulate_odometry(
+            self.pending_ds, self.pending_dtheta, ds, dtheta)
+
+        if not motion_above_threshold(
+                self.pending_ds, self.pending_dtheta,
+                self.min_motion_ds, self.min_motion_dtheta):
             return
 
-        self.filter.predict(ds, dtheta)
+        self.filter.predict(self.pending_ds, self.pending_dtheta)
+        self.pending_ds = 0.0
+        self.pending_dtheta = 0.0
+
+    def _lookup_sensor_in_base(self, scan):
+        #LiDAR pose in base_link at the scan stamp (rotation + translation)
+        frame_id = str(scan.header.frame_id)
+        if not frame_id or frame_id.lstrip('/') == self.base_frame.lstrip('/'):
+            return 0.0, 0.0, 0.0
+
+        stamp = Time.from_msg(scan.header.stamp)
+        try:
+            transform = self.tf_buffer.lookup_transform(
+                self.base_frame,
+                frame_id,
+                stamp,
+                timeout=self.tf_timeout,
+            )
+        except TransformException as exc:
+            self.get_logger().warn(
+                f'No TF {self.base_frame} <- {frame_id} at scan time: {exc}',
+                throttle_duration_sec=5.0,
+            )
+            return None
+        return planar_pose_from_transform(transform)
 
     def scan_callback(self, msg):
         if self.filter is None:
             return
 
+        sensor_pose = self._lookup_sensor_in_base(msg)
+        if sensor_pose is None:
+            return
+        sensor_x, sensor_y, sensor_yaw = sensor_pose
+
         ranges, angles = scan_to_ranges_angles(msg, max_range=self.max_range)
-        self.filter.update(ranges, angles)
+        self.filter.update(
+            ranges, angles,
+            sensor_x=sensor_x, sensor_y=sensor_y, sensor_yaw=sensor_yaw)
         mean, cov = self.filter.estimate()
         stamp = msg.header.stamp
         self._publish_pose(mean, cov, stamp)

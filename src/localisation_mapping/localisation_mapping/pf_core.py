@@ -186,8 +186,9 @@ def make_box_occupancy(width_m, height_m, resolution, wall_thickness_m=None):
     return grid
 
 
-def beam_endpoints(poses, ranges, angles):
-    #World (x, y) hit points for each particle and beam
+def beam_endpoints(poses, ranges, angles, sensor_x=0.0, sensor_y=0.0,
+                   sensor_yaw=0.0):
+    #World (x, y) hit points; sensor_* is the LiDAR pose in base_link
     poses = np.asarray(poses, dtype=float)
     ranges = np.asarray(ranges, dtype=float)
     angles = np.asarray(angles, dtype=float)
@@ -196,15 +197,26 @@ def beam_endpoints(poses, ranges, angles):
     if ranges.shape != angles.shape:
         raise ValueError('ranges and angles must have the same shape')
 
-    heading = poses[:, 2][:, None] + angles[None, :]
-    x = poses[:, 0][:, None] + ranges[None, :] * np.cos(heading)
-    y = poses[:, 1][:, None] + ranges[None, :] * np.sin(heading)
+    cos_yaw = np.cos(poses[:, 2])
+    sin_yaw = np.sin(poses[:, 2])
+    origin_x = (
+        poses[:, 0]
+        + float(sensor_x) * cos_yaw
+        - float(sensor_y) * sin_yaw)
+    origin_y = (
+        poses[:, 1]
+        + float(sensor_x) * sin_yaw
+        + float(sensor_y) * cos_yaw)
+    heading = poses[:, 2][:, None] + float(sensor_yaw) + angles[None, :]
+    x = origin_x[:, None] + ranges[None, :] * np.cos(heading)
+    y = origin_y[:, None] + ranges[None, :] * np.sin(heading)
     return x, y
 
 
 def measurement_log_likelihood(
         poses, ranges, angles, field, sigma=0.2, z_hit=0.95, z_rand=0.05,
-        max_range=12.0, beam_stride=1):
+        max_range=12.0, beam_stride=1, sensor_x=0.0, sensor_y=0.0,
+        sensor_yaw=0.0):
     #S4 weight step: log p(z|x) via likelihood-field beam endpoints
     poses = np.asarray(poses, dtype=float)
     ranges = np.asarray(ranges, dtype=float)
@@ -226,7 +238,9 @@ def measurement_log_likelihood(
 
     ranges = ranges[valid]
     angles = angles[valid]
-    x_end, y_end = beam_endpoints(poses, ranges, angles)
+    x_end, y_end = beam_endpoints(
+        poses, ranges, angles,
+        sensor_x=sensor_x, sensor_y=sensor_y, sensor_yaw=sensor_yaw)
     dist = field.distance_at(x_end, y_end)
 
     #Mixture: Gaussian hit on nearest obstacle + small uniform random term
@@ -238,11 +252,13 @@ def measurement_log_likelihood(
 
 def weight_particles_from_scan(
         poses, ranges, angles, field, sigma=0.2, z_hit=0.95, z_rand=0.05,
-        max_range=12.0, beam_stride=1):
+        max_range=12.0, beam_stride=1, sensor_x=0.0, sensor_y=0.0,
+        sensor_yaw=0.0):
     #Scan likelihoods, or None if no valid returns
     log_w = measurement_log_likelihood(
         poses, ranges, angles, field, sigma=sigma, z_hit=z_hit, z_rand=z_rand,
-        max_range=max_range, beam_stride=beam_stride)
+        max_range=max_range, beam_stride=beam_stride,
+        sensor_x=sensor_x, sensor_y=sensor_y, sensor_yaw=sensor_yaw)
     if log_w is None:
         return None
     log_w = log_w - np.max(log_w)
@@ -317,12 +333,14 @@ class ParticleFilter:
             sigma_s=self.sigma_s, sigma_theta=self.sigma_theta, rng=self.rng)
         self.last_resampled = False
 
-    def update(self, ranges, angles):
+    def update(self, ranges, angles, sensor_x=0.0, sensor_y=0.0, sensor_yaw=0.0):
         #No valid returns: keep prior weights. Otherwise: prior * likelihood
+        #sensor_* = LiDAR pose in base_link (from TF)
         likelihood = weight_particles_from_scan(
             self.poses, ranges, angles, self.field, sigma=self.sigma_z,
             z_hit=self.z_hit, z_rand=self.z_rand, max_range=self.max_range,
-            beam_stride=self.beam_stride)
+            beam_stride=self.beam_stride,
+            sensor_x=sensor_x, sensor_y=sensor_y, sensor_yaw=sensor_yaw)
         self.last_resampled = False
         if likelihood is None:
             return effective_sample_size(self.weights)

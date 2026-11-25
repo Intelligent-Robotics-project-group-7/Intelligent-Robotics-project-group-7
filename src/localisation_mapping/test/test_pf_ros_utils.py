@@ -2,9 +2,12 @@ import math
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 
 from localisation_mapping.pf_ros_utils import (
+    accumulate_odometry,
     likelihood_field_from_grid_msg,
+    motion_above_threshold,
     occupancy_from_grid_msg,
     odometry_delta,
     quaternion_from_yaw,
@@ -28,6 +31,19 @@ def test_odometry_delta_forward_and_turn():
     ds, dtheta = odometry_delta((0.0, 0.0, 0.0), (0.0, 0.0, 0.5))
     assert abs(ds) < 1e-9
     assert abs(dtheta - 0.5) < 1e-9
+
+
+def test_small_odometry_steps_accumulate_past_threshold():
+    pending_ds = 0.0
+    pending_dtheta = 0.0
+    min_ds = 0.01
+    for _ in range(40):
+        pending_ds, pending_dtheta = accumulate_odometry(
+            pending_ds, pending_dtheta, 0.005, 0.0)
+        if motion_above_threshold(pending_ds, pending_dtheta, min_ds, 0.01):
+            break
+    assert pending_ds == pytest.approx(0.01, abs=1e-9)
+    assert motion_above_threshold(pending_ds, pending_dtheta, min_ds, 0.01)
 
 
 def test_occupancy_from_grid_msg_unknown_as_free():

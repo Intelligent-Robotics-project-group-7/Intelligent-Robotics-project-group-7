@@ -9,6 +9,7 @@ particle_filter_node:
     particle_topic: /particle_cloud
     map_frame: map
     base_frame: base_link
+    tf_timeout: 0.2
 
     num_particles: 500
     beam_stride: 4

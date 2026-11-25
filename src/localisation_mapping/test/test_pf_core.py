@@ -14,6 +14,7 @@ if str(PACKAGE_ROOT) not in sys.path:
 from localisation_mapping.pf_core import (
     LikelihoodField,
     ParticleFilter,
+    beam_endpoints,
     create_particles,
     create_uniform_particles,
     effective_sample_size,
@@ -219,6 +220,18 @@ def test_likelihood_field_zero_on_wall_positive_inside():
     field = LikelihoodField(grid, resolution=0.1, origin_x=0.0, origin_y=0.0)
     assert field.distance_at(0.05, 2.5) == pytest.approx(0.0, abs=1e-9)
     assert field.distance_at(2.5, 2.5) > 1.0
+
+
+def test_beam_endpoints_include_sensor_yaw_and_translation():
+    #TB4-style: LiDAR rotated 90 deg and offset in base_link
+    poses = np.array([[1.0, 2.0, 0.0]])
+    ranges = np.array([1.0])
+    angles = np.array([0.0])
+    x, y = beam_endpoints(
+        poses, ranges, angles,
+        sensor_x=0.1, sensor_y=-0.2, sensor_yaw=math.pi / 2)
+    assert x[0, 0] == pytest.approx(1.1, abs=1e-9)
+    assert y[0, 0] == pytest.approx(2.8, abs=1e-9)
 
 
 def test_measurement_true_pose_beats_offset_pose():

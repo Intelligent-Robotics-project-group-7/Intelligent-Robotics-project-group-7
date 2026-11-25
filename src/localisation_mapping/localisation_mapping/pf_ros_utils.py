@@ -40,6 +40,29 @@ def odometry_delta(prev_pose, curr_pose):
     return ds, dtheta
 
 
+def accumulate_odometry(pending_ds, pending_dtheta, ds, dtheta):
+    #Add one odom step into a pending motion that may be below the threshold
+    return (
+        float(pending_ds) + float(ds),
+        float(wrap_angle(float(pending_dtheta) + float(dtheta))),
+    )
+
+
+def motion_above_threshold(ds, dtheta, min_ds, min_dtheta):
+    return abs(float(ds)) >= float(min_ds) or abs(float(dtheta)) >= float(min_dtheta)
+
+
+def planar_pose_from_transform(transform):
+    #Extract (x, y, yaw) from a geometry_msgs/TransformStamped
+    t = transform.transform.translation
+    q = transform.transform.rotation
+    return (
+        float(t.x),
+        float(t.y),
+        yaw_from_quaternion(q.x, q.y, q.z, q.w),
+    )
+
+
 def occupancy_from_grid_msg(msg, unknown_as_free=True):
     #nav_msgs/OccupancyGrid -> (2D int8 grid, resolution, origin_x, origin_y)
     width = int(msg.info.width)
@@ -70,6 +93,7 @@ def likelihood_field_from_grid_msg(msg, occupied_threshold=50, unknown_as_free=T
 
 def scan_to_ranges_angles(msg, max_range=None):
     #LaserScan -> (ranges, angles) arrays; invalid returns become NaN
+    #Angles remain in the scan frame; apply sensor_yaw separately in update()
     ranges = np.asarray(msg.ranges, dtype=float)
     n = ranges.size
     if n == 0:
