@@ -1,18 +1,49 @@
-# turtlebot4
-Turtlebot4 common packages.
+# Group 7 · TurtleBot4 人形目标测试场景 / Human-Target Test Scene
 
-Visit the [TurtleBot 4 User Manual](https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_common.html) for details.
+本目录提供 Group 7 的 Gazebo 迷宫 `group7_test` 和一个站立人形救援目标，供组员使用 TurtleBot4 Standard 的 RGB、深度和雷达数据开展检测、测距与导航测试。本文对应单个人形目标版本，世界文件需同步采用下面约定的目标配置。
 
-# Group 7 · TurtleBot4 视觉测试 / TurtleBot4 Vision Test
-
-本目录提供 Group 7 的 Gazebo 迷宫 `group7_test` 和三个站立人形，供队友用 TurtleBot4 Standard 的 RGB 相机测试检测算法。
-
-This directory provides the Group 7 Gazebo maze `group7_test` and three standing human actors for testing detection algorithms with the TurtleBot4 Standard RGB camera.
+This directory provides the Group 7 Gazebo maze `group7_test` and one standing human rescue target for detection, ranging and navigation tests using TurtleBot4 Standard RGB, depth and LiDAR data. This guide describes the single-human-target version; the world file must use the target configuration below.
 
 | 文件 / File | 用途 / Purpose |
 | --- | --- |
-| `group7_test.sdf` | 墙体、障碍物及三个测试目标 / Walls, obstacles, and three test targets |
-| `people_assets/stand.dae` | 三个人形共用的本地模型 / Local mesh shared by the three actors |
+| `group7_test.sdf` | 墙体、障碍物及一个人形救援目标 / Walls, obstacles and one human rescue target |
+| `people_assets/stand.dae` | 站立人形的本地网格与动画资源 / Local standing-human mesh and animation resource |
+
+## 场景布局与入口约定 / Scene layout and entrance convention
+
+| 项目 / Item | 配置 / Configuration |
+| --- | --- |
+| 世界名称 / World name | `group7_test` |
+| 场地范围 / Arena extent | 约 20 m × 20 m / Approximately 20 m × 20 m |
+| 初始位置 / Initial position | 世界坐标 `(x, y, z) = (-9.0, 0.0, 0.0)` / World coordinates |
+| 初始朝向 / Initial heading | `yaw = pi` rad，即面向世界 `-x`，朝室内 / Facing world `-x`, into the arena |
+| 可见人形实体 / Visible human entity | `rescue_person`，世界位姿 `8 6 0 0 0 3.14159` / World pose |
+| 原目标碰撞体 / Retained target collider | `rescue_marker`，世界位姿 `8 6 0.425 0 0 0` / World pose |
+| 碰撞体尺寸 / Collider size | `0.4 × 0.4 × 0.85` m，仅保留原来的简化碰撞框 / Original simplified collision box |
+
+起点位于东侧边界内侧正中，表示机器人已经从入口进入室内。当前约定保留封闭外墙，未添加实际可通行的门洞或开门动画。这样不会把外部大面积空地引入探索范围。若需要真实穿门演示，可另加封闭入口前室后再调整出生点。
+
+The robot starts just inside the middle of the east boundary, representing a robot that has already entered the building. This convention retains the closed outer wall; it does not add a traversable doorway or door-opening animation. This keeps the external open ground out of the exploration area. A later doorway demonstration can add an enclosed entrance vestibule and adjust the spawn point.
+
+`rescue_person` 使用 `people_assets/stand.dae` 显示人形；`rescue_marker` 只保留碰撞定义，不应再包含红色方块的 `<visual>`。Actor 本身不参与物理碰撞，因此两个实体共同组成视觉目标和简化物理占位。碰撞框并不表示完整的人体轮廓。[Gazebo actor 说明](https://gazebosim.org/docs/harmonic/actors/)
+
+`rescue_person` uses `people_assets/stand.dae` for its visible appearance. `rescue_marker` retains collision geometry only and must not retain the red block's `<visual>`. Actors do not participate in physical collisions, so these two entities provide the visual target and its simplified physical occupancy. The box does not represent the full human outline. [Gazebo actor documentation](https://gazebosim.org/docs/harmonic/actors/)
+
+所有上述位置均属于 Gazebo 世界坐标，不能直接当作 SLAM 的 `map` 坐标。改变出生位置和朝向后，建图坐标原点和方向可能与世界不同。视觉组应通过带测量时间戳的 TF 将相机测量转换到 `map`，表中的世界真值仅用于场景摆放和评估。
+
+All positions above are Gazebo world coordinates, not automatically SLAM `map` coordinates. Changing the spawn pose can change the relationship between world and mapping frames. The perception pipeline should transform camera measurements into `map` using TF at the measurement timestamp. World ground truth in this table is for scene placement and evaluation.
+
+世界文件与人形资源保持同级关系：
+
+Keep the world file beside the human asset directory:
+
+```text
+turtlebot4_scene/
+├── README.md
+├── group7_test.sdf
+└── people_assets/
+    └── stand.dae
+```
 
 ## 1. 安装 / Install
 
@@ -40,12 +71,22 @@ cd src/turtlebot4_scene
 source /opt/ros/jazzy/setup.bash
 LIBGL_ALWAYS_SOFTWARE=1 ros2 launch turtlebot4_gz_bringup turtlebot4_gz.launch.py \
   world:=group7_test model:=standard \
+  x:=0.0 y:=-9.0 z:=0.0 yaw:=3.141592653589793 \
   slam:=false localization:=false nav2:=false rviz:=false
 ```
 
-`LIBGL_ALWAYS_SOFTWARE=1` 沿用 VMware 下的软件渲染设置。有可用的硬件渲染时，可以省去这个前缀。场景改名时，请同步修改 SDF 内的 `<world name="...">` 和 `world:=...`，以便桥接找到对应世界的传感器话题。
+`LIBGL_ALWAYS_SOFTWARE=1` 沿用当前 VMware 测试环境的软件渲染设置。该环境在取消软件渲染后出现过闪屏或卡死，先使用已知可启动的配置；其他机器可在验证图形渲染稳定后选择是否保留前缀。软件渲染可能明显降低仿真速度。场景改名时，请同步修改 SDF 内的 `<world name="...">` 和 `world:=...`。
 
-`LIBGL_ALWAYS_SOFTWARE=1` uses software rendering, as in the VMware setup. You can omit the prefix if hardware rendering works on your machine. If you rename the scene, update the SDF's `<world name="...">` and `world:=...` together so the bridges resolve the sensor topics for that world.
+`LIBGL_ALWAYS_SOFTWARE=1` retains software rendering for the current VMware test setup. Flickering or freezing was observed without it, so use the configuration known to launch in that environment. Other machines may omit it after checking rendering stability. Software rendering can substantially slow simulation. If you rename the scene, update the SDF's `<world name="...">` and `world:=...` together.
+
+
+`x`、`y`、`z` 和 `yaw` 是官方启动文件提供的世界出生位姿参数。本世界文件本身不生成 TurtleBot4；机器人由官方启动文件另行生成。默认充电座也会随出生位置和朝向一起放置，机器人最初仍处于充电座上。运动测试前先离座；若运行组内任务节点，则由其离座流程处理。
+
+`x`, `y`, `z` and `yaw` are world-frame spawn arguments provided by the upstream launch file. The world itself does not spawn TurtleBot4; the upstream launcher creates it separately. The default dock follows the spawn position and heading, and the robot initially starts docked. Undock before motion tests, or use the team mission node's undocking workflow.
+
+修改世界或出生位置后，先结束上一轮仿真及相关 SLAM、定位和导航节点，再一起重新启动，以免仿真时钟重置后沿用旧 TF 或地图状态。
+
+After changing the world or spawn pose, stop the previous simulation and associated SLAM, localisation and navigation nodes, then restart them together so old TF and map state are not reused after a simulation-clock reset.
 
 [TurtleBot4 Jazzy 仿真启动文件 / TurtleBot4 Jazzy simulation launch](https://github.com/turtlebot/turtlebot4_simulator/blob/jazzy/turtlebot4_gz_bringup/launch/sim.launch.py)
 
@@ -62,9 +103,9 @@ source /opt/ros/jazzy/setup.bash
 ros2 topic echo /oakd/rgb/preview/image_raw --once --no-arr --qos-reliability best_effort
 ```
 
-看到 `header`、`width`、`height` 和 `encoding` 表示 ROS 收到了图像。安装了 `rqt_image_view` 的组员可以运行 `ros2 run rqt_image_view rqt_image_view`，选择同一个话题，检查起点前方约 2 m 的人形是否进入镜头。
+看到 `header`、`width`、`height` 和 `encoding` 表示 ROS 收到了图像。安装了 `rqt_image_view` 的组员可以运行 `ros2 run rqt_image_view rqt_image_view`，选择同一个话题。让机器人到达能观察目标的室内位置并面向人形，检查图像中的目标外观与检测结果。目标位于世界坐标 `(8, 6)`，不再是起点前方约 2 m 的检查点；收到图像消息本身不代表检测算法已识别出人形。
 
-Seeing `header`, `width`, `height`, and `encoding` confirms ROS received an image. If `rqt_image_view` is installed, run `ros2 run rqt_image_view rqt_image_view`, select the same topic, and check whether the actor about 2 m ahead of the spawn point is in view.
+Seeing `header`, `width`, `height`, and `encoding` confirms ROS received an image. If `rqt_image_view` is installed, run `ros2 run rqt_image_view rqt_image_view` and select the same topic. Navigate to an indoor viewpoint facing the actor and inspect its appearance and detection results. The target is at world coordinates `(8, 6)`, rather than a checkpoint about 2 m in front of the spawn point. Receiving an image does not by itself verify person detection.
 
 ### 深度图、标定和点云 / Depth image, calibration, and point cloud
 
@@ -122,8 +163,8 @@ If an `echo` command keeps waiting, press Ctrl+C and run `ros2 topic info /scan 
 
 ## 人形资源来源 / Actor credit
 
-`stand.dae` 是 Mingfei 的 `actor_stand` v1 原始网格，采用 CC BY 4.0 许可。场景内的三个实例使用各自的位置和朝向。
+`stand.dae` 是 Mingfei 的 `actor_stand` v1 原始网格，采用 CC BY 4.0 许可。本场景复用一个站立人形实例，保留原资源来源与许可说明。
 
-`stand.dae` is the unmodified mesh from Mingfei's `actor_stand` v1, licensed under CC BY 4.0. The world places three instances at different positions and orientations.
+`stand.dae` is the unmodified mesh from Mingfei's `actor_stand` v1, licensed under CC BY 4.0. This scene reuses one standing actor instance and retains the original attribution and licence information.
 
 [Gazebo Fuel 模型 / Gazebo Fuel asset](https://app.gazebosim.org/Mingfei/fuel/models/actor_stand) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
