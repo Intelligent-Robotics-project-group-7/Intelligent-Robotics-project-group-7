@@ -1,0 +1,534 @@
+# Localisation Mapping – SLAM Toolbox
+
+## Overview
+
+This package implements 2D occupancy-grid mapping for the Group 7
+autonomous search-and-rescue robotics project using ROS 2 Jazzy,
+Gazebo and SLAM Toolbox.
+
+The TurtleBot4 uses LiDAR scans, odometry and scan matching to build
+a map of an initially unknown indoor environment.
+
+The generated occupancy grid supports autonomous navigation,
+frontier-based exploration and subsequent particle filter
+localisation.
+
+## Features
+
+- SLAM Toolbox integration using asynchronous online mapping.
+- Real-time 2D occupancy-grid map generation.
+- LiDAR-based environmental mapping.
+- Odometry and scan matching.
+- Simulation time support.
+- Configurable SLAM parameters.
+- Integration with autonomous frontier-based exploration.
+- Optional RViz visualisation.
+- Saved occupancy grid for localisation and navigation testing.
+- Custom occupancy-grid mapper for experimental comparison.
+
+## Simulation Environment
+
+The Gazebo environment is defined in:
+
+`src/turtlebot4_scene/group7_test.sdf`
+
+The environment represents a 20 m × 20 m indoor search-and-rescue
+scenario containing:
+
+- Multiple rooms and interconnected corridors.
+- Internal walls and partitions.
+- Furniture and structural obstacles.
+- Debris, pillars and barrels.
+- A stationary red rescue marker.
+
+Obstacle positions and corridor layouts have been refined to
+improve robot accessibility and autonomous navigation.
+
+The environment is initially unknown to the robot during SLAM
+mapping.
+
+## Requirements
+
+- ROS 2 Jazzy
+- Gazebo simulation
+- TurtleBot4 simulation
+- SLAM Toolbox
+- ROS-Gazebo bridge
+- Nav2
+- Nav2 map server
+- Team navigation package (`meg_navigation`)
+- RViz2 (optional)
+
+## Package Structure
+
+```text
+localisation_mapping/
+├── config/
+│   └── slam_params.yaml
+├── launch/
+│   └── slam_mapping.launch.py
+├── localisation_mapping/
+│   ├── __init__.py
+│   ├── occupancy_grid_mapper.py
+│   └── pf_core.py
+├── maps/
+│   ├── group7_final.pgm
+│   └── group7_final.yaml
+├── resource/
+├── test/
+├── package.xml
+├── setup.cfg
+├── setup.py
+└── README.md
+```
+
+## Building the Package
+
+From the ROS 2 workspace:
+
+```bash
+cd ~/ros2_ws
+source /opt/ros/jazzy/setup.bash
+
+colcon build --symlink-install \
+  --packages-select localisation_mapping
+
+source install/setup.bash
+```
+
+Source the ROS 2 workspace in each new terminal before running
+ROS 2 commands.
+
+## Running the Simulation
+
+### 1. Launch the Gazebo Environment
+
+In Terminal 1:
+
+```bash
+cd ~/ros2_ws/src/Intelligent-Robotics-project-group-7/src/turtlebot4_scene
+
+export GZ_SIM_RESOURCE_PATH="$PWD:$GZ_SIM_RESOURCE_PATH"
+
+LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=xcb \
+gz sim -r --render-engine ogre -v 4 "$PWD/group7_test.sdf"
+```
+
+Software rendering is used for compatibility with virtual
+machine environments.
+
+### 2. Spawn the TurtleBot4
+
+In Terminal 2:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+
+LIBGL_ALWAYS_SOFTWARE=1 \
+ros2 launch turtlebot4_gz_bringup turtlebot4_spawn.launch.py \
+  world:=group7_test \
+  model:=standard \
+  robot_name:=turtlebot4 \
+  x:=0.0 \
+  y:=0.0 \
+  z:=0.1 \
+  yaw:=1.5708 \
+  gazebo:=ignition \
+  visualize_rays:=false \
+  rviz:=false \
+  slam:=false \
+  nav2:=false \
+  localization:=false
+```
+
+The robot is spawned at the centre of the environment.
+
+SLAM and Nav2 are launched separately to avoid duplicate
+instances.
+
+### 3. Configure Simulation Time
+
+Check whether the ROS 2 simulation clock is available:
+
+```bash
+ros2 topic info /clock
+```
+
+If no publisher is available, start the clock bridge in
+Terminal 3:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+
+ros2 run ros_gz_bridge parameter_bridge \
+  '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'
+```
+
+Keep the bridge running throughout the simulation.
+
+## Launching SLAM Mapping
+
+In Terminal 4:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+
+ros2 launch localisation_mapping slam_mapping.launch.py \
+  rviz:=false
+```
+
+SLAM Toolbox receives LiDAR scans and odometry to incrementally
+construct the occupancy grid.
+
+RViz is disabled in the recommended launch command to reduce
+computational overhead, particularly when running Gazebo inside
+a virtual machine.
+
+Optional visualisation can be enabled using:
+
+```bash
+ros2 launch localisation_mapping slam_mapping.launch.py \
+  rviz:=true
+```
+
+Only one SLAM Toolbox instance should be running at a time.
+
+## Autonomous Exploration
+
+The mapping package integrates with the team's `meg_navigation`
+package for autonomous frontier-based exploration.
+
+Build the navigation package if required:
+
+```bash
+cd ~/ros2_ws
+source /opt/ros/jazzy/setup.bash
+
+colcon build --symlink-install \
+  --packages-select meg_navigation
+
+source install/setup.bash
+```
+
+In Terminal 5:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+
+ros2 launch meg_navigation navigation.launch.py \
+  use_sim_time:=true \
+  start_mission:=true \
+  require_recording_ack:=false
+```
+
+The navigation package selects exploration goals using the
+generated occupancy grid and sends navigation requests to Nav2.
+
+As the robot explores new areas, SLAM Toolbox continuously
+updates the map.
+
+The recording acknowledgement requirement is disabled here
+for mapping-only testing. Full search-and-rescue mission
+testing should use the appropriate recording configuration.
+
+### Slow Simulation Environments
+
+When running inside a virtual machine, the simulation may
+operate significantly slower than real time.
+
+The following optional runtime adjustments extend navigation
+timeouts to accommodate slower simulation:
+
+```bash
+ros2 param set /meg_rescue_mission goal_timeout_s 1200.0
+
+ros2 param set /meg_rescue_mission mission_timeout_s 7200.0
+
+ros2 param set /meg_rescue_mission frontier_wait_s 600.0
+```
+
+These adjustments are intended for slow simulation environments
+rather than standard mission performance evaluation.
+
+## Manual Mapping
+
+Manual exploration can also be performed using keyboard
+teleoperation instead of autonomous navigation.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard \
+  --ros-args \
+  -p stamped:=true \
+  -p use_sim_time:=true
+```
+
+The robot can be manually driven through the rooms and corridors
+while SLAM Toolbox generates the occupancy grid.
+
+Manual teleoperation and autonomous navigation should not
+control the robot simultaneously.
+
+## ROS 2 Interfaces
+
+| Interface | Type | Purpose |
+|---|---|---|
+| `/scan` | LaserScan | LiDAR input |
+| `/odom` | Odometry | Robot odometry |
+| `/map` | OccupancyGrid | Generated 2D map |
+| `/tf` | TFMessage | Dynamic coordinate transforms |
+| `/tf_static` | TFMessage | Static coordinate transforms |
+| `/clock` | Clock | Simulation time |
+| `/cmd_vel` | TwistStamped | Robot velocity commands |
+
+### Coordinate Frames
+
+The mapping pipeline uses the following TF hierarchy:
+
+```text
+map
+ └── odom
+      └── base_link
+           └── Robot sensor frames
+```
+
+SLAM Toolbox publishes the `map → odom` transform to account
+for corrections to the robot's estimated pose during mapping.
+
+Robot odometry provides the `odom → base_link` transform.
+
+## SLAM Configuration
+
+The mapping parameters are defined in:
+
+`config/slam_params.yaml`
+
+| Parameter | Value |
+|---|---|
+| `use_sim_time` | `true` |
+| `mode` | `mapping` |
+| `map_frame` | `map` |
+| `odom_frame` | `odom` |
+| `base_frame` | `base_link` |
+| `scan_topic` | `/scan` |
+| `resolution` | `0.05` |
+| `map_update_interval` | `2.0` |
+| `minimum_travel_distance` | `0.1` |
+| `minimum_travel_heading` | `0.1` |
+| `minimum_time_interval` | `0.2` |
+| `max_laser_range` | `12.0` |
+| `use_scan_matching` | `true` |
+| `scan_buffer_size` | `10` |
+| `do_loop_closing` | `false` |
+| `min_pass_through` | `1` |
+| `occupancy_threshold` | `0.1` |
+
+The occupancy grid uses a spatial resolution of 0.05 m per cell.
+
+Scan matching is enabled to improve alignment between successive
+LiDAR observations.
+
+Loop closure is disabled in the current configuration to reduce
+the risk of incorrect loop associations observed during earlier
+mapping experiments. This may allow accumulated pose drift to
+remain in the generated map.
+
+The occupancy parameters were adjusted experimentally to improve
+wall representation and reduce sparse obstacle observations.
+
+## Saving the Map
+
+Once a satisfactory map has been generated, create a directory
+for the map files:
+
+```bash
+mkdir -p ~/ros2_ws/maps
+```
+
+Save the occupancy grid:
+
+```bash
+ros2 run nav2_map_server map_saver_cli \
+  -f ~/ros2_ws/maps/group7_final \
+  --ros-args \
+  -p use_sim_time:=true \
+  -p save_map_timeout:=60.0 \
+  -p map_subscribe_transient_local:=true
+```
+
+The increased timeout accommodates slower simulation environments.
+
+This generates:
+
+```text
+group7_final.pgm
+group7_final.yaml
+```
+
+The PGM file contains the occupancy-grid image, while the YAML
+file contains its metadata.
+
+The saved map can be viewed without running RViz:
+
+```bash
+xdg-open ~/ros2_ws/maps/group7_final.pgm
+```
+
+## Final Generated Map
+
+The final occupancy grid is included in the repository:
+
+```text
+src/localisation_mapping/maps/group7_final.pgm
+src/localisation_mapping/maps/group7_final.yaml
+```
+
+![Final Occupancy Grid](maps/group7_final.pgm)
+
+### Map Metadata
+
+| Property | Value |
+|---|---|
+| Environment size | 20 m × 20 m |
+| Map resolution | 0.05 m/pixel |
+| Origin X | -10.208 m |
+| Origin Y | -10.163 m |
+| Origin yaw | 0 rad |
+| Map mode | Trinary |
+| Occupied threshold | 0.65 |
+| Free threshold | 0.196 |
+
+The occupancy grid represents three categories:
+
+- White: observed free space.
+- Black: occupied space.
+- Grey: unknown or unobserved space.
+
+The final map was generated using LiDAR-based SLAM and
+autonomous frontier-based exploration.
+
+The major rooms, corridors and structural obstacles are
+represented in the generated occupancy grid.
+
+Some unknown regions remain behind obstacles and in occluded
+areas due to LiDAR visibility limitations.
+
+The map is retained as a common reference for subsequent
+localisation experiments.
+
+## Custom Occupancy-Grid Mapper
+
+The package also includes:
+
+`localisation_mapping/occupancy_grid_mapper.py`
+
+This experimental mapper implements occupancy-grid updates
+using LiDAR measurements, ray tracing and log-odds occupancy
+updates.
+
+It publishes a separate occupancy grid on `/custom_map`.
+
+The custom mapper is not used as the primary SLAM mapping
+component. SLAM Toolbox is responsible for generating the
+main `/map` used during autonomous exploration.
+
+## Particle Filter Localisation Integration
+
+The saved occupancy grid provides a reference map for the
+team's particle filter localisation implementation.
+
+The particle filter is intended to estimate the robot's pose
+using:
+
+- Odometry-based motion updates.
+- LiDAR measurements.
+- Occupancy-grid information.
+- Particle weighting and resampling.
+
+Subsequent experiments will compare particle filter localisation
+against odometry-only localisation.
+
+The same reference map should be used across comparable
+localisation experiments.
+
+SLAM-based pose corrections should not interfere with controlled
+odometry-only and particle filter comparisons.
+
+Only one component should publish the `map → odom` transform
+during each localisation experiment.
+
+## Troubleshooting
+
+### Package Not Found
+
+Ensure the ROS 2 workspace has been built and sourced:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+```
+
+### Map Not Updating
+
+Check the LiDAR and simulation clock:
+
+```bash
+ros2 topic hz /scan
+ros2 topic info /clock
+```
+
+Check that SLAM Toolbox is active:
+
+```bash
+ros2 lifecycle get /slam_toolbox
+```
+
+### Duplicate SLAM Instances
+
+Check the number of map publishers:
+
+```bash
+ros2 topic info /map
+```
+
+During SLAM mapping, there should be one active map publisher.
+
+Multiple SLAM instances may produce conflicting maps and
+coordinate transforms.
+
+### Map Saving Timeout
+
+Use the extended map-saving timeout:
+
+```bash
+-p save_map_timeout:=60.0
+```
+
+### Slow Simulation
+
+When running inside a virtual machine:
+
+- Disable RViz when visualisation is unnecessary.
+- Avoid launching duplicate ROS 2 nodes.
+- Allow additional time for autonomous exploration.
+- Increase navigation timeouts where appropriate.
+
+## Implementation Status
+
+- [x] Gazebo indoor environment refinement.
+- [x] Rescue marker integration into the environment.
+- [x] TurtleBot4 simulation setup.
+- [x] LiDAR and odometry integration.
+- [x] SLAM Toolbox configuration.
+- [x] Manual mapping testing.
+- [x] Autonomous exploration integration.
+- [x] Final occupancy-grid generation.
+- [x] Saving and storing the final map.
+- [ ] Integration of the final map with particle filter localisation.
+- [ ] Quantitative localisation performance evaluation.
+- [ ] Full autonomous search-and-rescue mission evaluation.

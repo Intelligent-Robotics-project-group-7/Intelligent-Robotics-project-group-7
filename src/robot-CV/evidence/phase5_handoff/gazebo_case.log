@@ -1,0 +1,4 @@
+/workspace/downloads/phase2/models/yolo26s.onnx
+/workspace/downloads/phase3/generated/torso_occlusion
+{"frames": 60, "truth_instances": 60, "confirmed_track_boxes": 60, "identity_switches": 0, "idf1_at_iou_50": 1.0, "first_selection_ns": 2400000000, "states": {"LOCKED": 58}, "reasons": {"observed": 58}, "target_outcomes": {"correct_person": 58}, "wrong_or_unverified_outputs": [], "completed_withhold_periods_s": [], "recovery_from_last_correct_s": [], "still_withheld_at_end": false}
+PASS: received 10 timestamped /rescue_target map points from live Gazebo.

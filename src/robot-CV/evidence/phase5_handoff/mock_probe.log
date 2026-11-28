@@ -1,0 +1,5 @@
+.............                                                            [100%]
+13 passed in 1.28s
+PASS: stamped map point uses the earlier TF, not the latest transform.
+PASS: repeated and out-of-order stamps did not refresh the target. Expired after 0.510 s; mock goal canceled in 0.004 s.
+PASS: missing timestamped TF, missing depth, and occlusion published no map point. No cmd_vel topics.
