@@ -15,7 +15,7 @@ This directory provides the Group 7 Gazebo maze `group7_test` and one standing h
 | --- | --- |
 | 世界名称 / World name | `group7_test` |
 | 场地范围 / Arena extent | 约 20 m × 20 m / Approximately 20 m × 20 m |
-| 初始位置 / Initial position | 世界坐标 `(x, y, z) = (9.0, 0.0, 0.0)` / World coordinates |
+| 初始位置 / Initial position | 世界坐标 `(x, y, z) = (-9.0, 0.0, 0.0)` / World coordinates |
 | 初始朝向 / Initial heading | `yaw = pi` rad，即面向世界 `-x`，朝室内 / Facing world `-x`, into the arena |
 | 可见人形实体 / Visible human entity | `rescue_person`，世界位姿 `8 6 0 0 0 3.14159` / World pose |
 | 原目标碰撞体 / Retained target collider | `rescue_marker`，世界位姿 `8 6 0.425 0 0 0` / World pose |
