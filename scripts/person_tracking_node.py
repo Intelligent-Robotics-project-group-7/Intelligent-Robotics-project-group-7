@@ -31,6 +31,8 @@ class PersonTracking(Node):
     def __init__(self):
         super().__init__('person_tracking')
         self.use_depth = self.declare_parameter('use_depth', True).value
+        self.depth_wait_s = self.declare_parameter('depth_wait_s', DEPTH_WAIT_S).value
+        self.input_timeout_s = self.declare_parameter('input_timeout_s', INPUT_TIMEOUT_S).value
         self.tracker = ByteTracker(self.use_depth)
         self.lock = TargetLock(self.use_depth)
         self.pending, self.depth = OrderedDict(), OrderedDict()
@@ -75,7 +77,8 @@ class PersonTracking(Node):
                 self.pending.pop(stamp)
                 continue
             received, frame_id, boxes = self.pending[stamp]
-            if self.use_depth and stamp not in self.depth and boxes and time.monotonic() - received < DEPTH_WAIT_S:
+            if (self.use_depth and stamp not in self.depth and boxes
+                    and time.monotonic() - received < self.depth_wait_s):
                 break
             self.pending.pop(stamp)
             depth = self.depth.pop(stamp, None)
@@ -90,7 +93,7 @@ class PersonTracking(Node):
 
     def tick(self):
         self.drain()
-        if self.last_frame_wall is not None and time.monotonic() - self.last_frame_wall > INPUT_TIMEOUT_S:
+        if self.last_frame_wall is not None and time.monotonic() - self.last_frame_wall > self.input_timeout_s:
             prior = self.lock.state
             self.lock.expire()
             self.visible, self.observations = {}, []
@@ -107,7 +110,7 @@ class PersonTracking(Node):
         if request.get('track_id') is None and 'track_id' in request:
             self.lock.clear()
             self.publish('selection')
-        elif (self.last_frame_wall is not None and time.monotonic() - self.last_frame_wall <= INPUT_TIMEOUT_S
+        elif (self.last_frame_wall is not None and time.monotonic() - self.last_frame_wall <= self.input_timeout_s
               and self.lock.select(request['session_id'], request.get('track_id'), self.visible,
                                    self.last_stamp, self.observations)):
             self.publish('selection')
@@ -179,7 +182,7 @@ class PersonTracking(Node):
 
     def get_target(self, _request, response):
         age_s = None if self.last_frame_wall is None else time.monotonic() - self.last_frame_wall
-        fresh = age_s is not None and age_s <= INPUT_TIMEOUT_S
+        fresh = age_s is not None and age_s <= self.input_timeout_s
         report = self.target_report(self.visible if fresh else {})
         target = report['target']
         if age_s is None:

@@ -1,0 +1,16 @@
+{
+  "primary_run": {
+    "pass": true,
+    "stop_reason": "target_lost",
+    "moving_commands": 1281,
+    "zero_commands_after_stop": 1266,
+    "distinct_target_updates": 73
+  },
+  "repeat_run": {
+    "pass": true,
+    "stop_reason": "target_lost",
+    "moving_commands": 1299,
+    "zero_commands_after_stop": 81,
+    "distinct_target_updates": 73
+  }
+}

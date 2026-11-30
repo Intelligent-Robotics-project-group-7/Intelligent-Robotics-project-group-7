@@ -183,6 +183,17 @@ For 3D position and bearing, use a service response with `success: true`. For pl
 
 Base-frame geometry uses TF at the image timestamp. The bearing describes where the person is relative to the robot and is published as telemetry. See the [Person Target API](docs/person_target_api.md) for track selection, a Python client, and all response statuses.
 
+## Run Phase 6 low-speed following in Gazebo
+
+After installing the perception environment, download YOLO26s and run the isolated motion test.
+
+```bash
+bash scripts/setup_person_models.sh yolo26s
+bash scripts/run_phase6_follow.sh
+```
+
+The test follows one virtual person at up to 0.10 m/s and cancels the Nav2 goal when the person leaves view. It checks the robot's actual Gazebo displacement before and after target loss. See the [Phase 6 report](docs/phase6_follow.md) for the test and control limits.
+
 ## Rebuild and troubleshooting
 
 ```bash
