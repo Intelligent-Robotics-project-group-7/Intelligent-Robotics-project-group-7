@@ -5,9 +5,9 @@
         <!-- PHYSICS AND PLUGINS -->
 
         <physics name='1ms' type='ignored'>
-            <max_step_size>0.003</max_step_size>
+            <max_step_size>0.1</max_step_size>
             <real_time_factor>1</real_time_factor>
-            <real_time_update_rate>1000</real_time_update_rate>
+            <!-- <real_time_update_rate>1000</real_time_update_rate> -->
         </physics>
 
         <plugin name="gz::sim::systems::Physics"
@@ -902,7 +902,7 @@
 
         </model>
 
-        <!-- HIDDEN RED RESCUE TARGET -->
+        <!-- HIDDEN RED RESCUE TARGET
 
         <model name='rescue_marker'>
             <static>true</static>
@@ -927,7 +927,48 @@
                     </material>
                 </visual>
             </link>
+        </model> -->
+        <!-- ZH: 保留原目标的碰撞框，不再绘制红色方块。 -->
+        <!-- EN: Retain the original target collision box without rendering the red block. -->
+        <model name="rescue_marker">
+            <static>true</static>
+            <pose>8 6 0.425 0 0 0</pose>
+
+            <link name="marker">
+                <collision name="collision">
+                    <geometry>
+                        <box>
+                            <size>0.4 0.4 0.85</size>
+                        </box>
+                    </geometry>
+                </collision>
+            </link>
         </model>
+
+        <!-- ZH: 使用站立人形作为救援目标的可见外观。 -->
+        <!-- EN: Use the standing human mesh as the visible rescue target. -->
+        <actor name="rescue_person">
+            <!-- ZH: 保持目标平面位置为 (8, 6)，沿用旧人形的地面高度。 -->
+            <!-- EN: Keep the target at (8, 6), using the previous actor's ground height. -->
+            <pose>8 6 0 0 0 3.14159</pose>
+
+            <skin>
+                <filename>people_assets/stand.dae</filename>
+                <scale>1.0</scale>
+            </skin>
+
+            <animation name="stand">
+                <filename>people_assets/stand.dae</filename>
+                <scale>1.0</scale>
+                <interpolate_x>true</interpolate_x>
+            </animation>
+
+            <script>
+                <loop>true</loop>
+                <delay_start>0.0</delay_start>
+                <auto_start>true</auto_start>
+            </script>
+        </actor>
 
     </world>
 </sdf>

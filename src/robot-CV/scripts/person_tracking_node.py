@@ -179,6 +179,8 @@ class PersonTracking(Node):
         tracks = [{'track_id': track.id, 'bbox': list(track.observation.box), 'score': track.observation.score,
                    'detection_index': track.observation.index, 'confirmed': track.hits >= 2,
                    'optical_xyz_m': track.observation.optical_xyz} for track in self.visible.values()]
+        for track in tracks:
+            self.add_target_geometry(track)
         frame = {'stamp_ns': self.last_stamp, 'image_frame_id': self.frame_id, 'event': event,
                  'use_depth': self.use_depth, 'depth_paired': self.depth_paired, 'tracks': tracks,
                  **self.target_report(self.visible)}

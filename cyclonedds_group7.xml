@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <Discovery>
+      <!-- ZH: 自动选择参与者索引，避免各进程固定占用同一个索引。 -->
+      <!-- EN: Select participant indices automatically rather than fixing every process to one index. -->
+      <ParticipantIndex>auto</ParticipantIndex>
+      <!-- ZH: 扩大索引与发现范围，以容纳仿真、桥接、SLAM 和导航进程。 -->
+      <!-- EN: Extend the index/discovery range for simulator, bridge, SLAM, and navigation processes. -->
+      <MaxAutoParticipantIndex>99</MaxAutoParticipantIndex>
+    </Discovery>
+  </Domain>
+</CycloneDDS>
