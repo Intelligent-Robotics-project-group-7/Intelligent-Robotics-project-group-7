@@ -1,0 +1,50 @@
+{
+  "primary_run": {
+    "pass": true,
+    "linear_limit_m_s": 0.1,
+    "stand_off_m": 1.5,
+    "moving_person_displacement_m": 0.8174375,
+    "robot_displacement_m": 1.1079698302324295,
+    "stand_off_at_loss_m": 1.7068900847536528,
+    "stand_off_rmse_m": 0.289549768994582,
+    "nav2_plans": 48,
+    "peak_command_m_s": 0.1,
+    "stop_reason": "target_lost",
+    "stop_after_injection_wall_s": 0.5762791649904102,
+    "stop_after_invalid_status_wall_s": 0.002579178981250152,
+    "post_loss_displacement_m": 0.019220623583451547,
+    "nav2_goal_canceled": true
+  },
+  "repeat_run": {
+    "pass": true,
+    "linear_limit_m_s": 0.1,
+    "stand_off_m": 1.5,
+    "moving_person_displacement_m": 0.8174375,
+    "robot_displacement_m": 1.1038571663709633,
+    "stand_off_at_loss_m": 1.7244091012651457,
+    "stand_off_rmse_m": 0.29144241843072394,
+    "nav2_plans": 46,
+    "peak_command_m_s": 0.1,
+    "stop_reason": "target_lost",
+    "stop_after_injection_wall_s": 0.5971419509733096,
+    "stop_after_invalid_status_wall_s": 0.0008533229993190616,
+    "post_loss_displacement_m": 0.010048583910170073,
+    "nav2_goal_canceled": true
+  },
+  "main_integration_run": {
+    "pass": true,
+    "linear_limit_m_s": 0.1,
+    "stand_off_m": 1.5,
+    "moving_person_displacement_m": 0.8174375,
+    "robot_displacement_m": 1.1097220496517954,
+    "stand_off_at_loss_m": 1.7196540839990468,
+    "stand_off_rmse_m": 0.2907746768401289,
+    "nav2_plans": 40,
+    "peak_command_m_s": 0.1,
+    "stop_reason": "target_lost",
+    "stop_after_injection_wall_s": 0.47932106599910185,
+    "stop_after_invalid_status_wall_s": 0.005032138986280188,
+    "post_loss_displacement_m": 0.01552369019916763,
+    "nav2_goal_canceled": true
+  }
+}

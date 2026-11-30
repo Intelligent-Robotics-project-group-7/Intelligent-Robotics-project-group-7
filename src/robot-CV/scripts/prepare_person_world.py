@@ -39,10 +39,11 @@ def add_box(world, name, pose, size, color):
     return model
 
 
-def generate(case_id, phase=2):
+def generate(case_id, phase=2, *, dest=None, semantic_truth=True):
     config = load_settings(phase)
     case = next(c for c in config['cases'] if c['id'] == case_id)
-    dest = ROOT / f'downloads/phase{phase}/generated' / case_id
+    if dest is None:
+        dest = ROOT / f'downloads/phase{phase}/generated' / case_id
     dest.mkdir(parents=True, exist_ok=True)
     desc = Path(get_package_share_directory('turtlebot4_description'))
     xml = subprocess.check_output(['xacro', str(desc / 'urdf/standard/turtlebot4.urdf.xacro'),
@@ -50,15 +51,16 @@ def generate(case_id, phase=2):
     robot = ET.fromstring(xml)
     native = robot.find(".//sensor[@name='rgbd_camera']")
     native.find('update_rate').text = str(config['sensor_hz'])
-    # Co-located optical rendering reference. Labels never enter the detector.
-    parent = next(g for g in robot.findall('gazebo') if native in list(g))
-    truth = ET.SubElement(parent, 'sensor', {'name': 'ground_truth_camera', 'type': 'segmentation'})
-    camera = copy.deepcopy(native.find('camera'))
-    ET.SubElement(camera, 'segmentation_type').text = 'semantic'
-    truth.append(camera)
-    ET.SubElement(truth, 'always_on').text = '1'
-    ET.SubElement(truth, 'update_rate').text = str(config['sensor_hz'])
-    ET.SubElement(truth, 'topic').text = '/evaluation/semantic'
+    if semantic_truth:
+        # Co-located optical rendering reference. Labels never enter the detector.
+        parent = next(g for g in robot.findall('gazebo') if native in list(g))
+        truth = ET.SubElement(parent, 'sensor', {'name': 'ground_truth_camera', 'type': 'segmentation'})
+        camera = copy.deepcopy(native.find('camera'))
+        ET.SubElement(camera, 'segmentation_type').text = 'semantic'
+        truth.append(camera)
+        ET.SubElement(truth, 'always_on').text = '1'
+        ET.SubElement(truth, 'update_rate').text = str(config['sensor_hz'])
+        ET.SubElement(truth, 'topic').text = '/evaluation/semantic'
     ET.ElementTree(robot).write(dest / 'robot.urdf', encoding='unicode', xml_declaration=True)
 
     sdf = ET.parse(ROOT / 'worlds/camera_smoke.sdf')
