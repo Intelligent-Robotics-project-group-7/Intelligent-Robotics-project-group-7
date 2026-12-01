@@ -19,8 +19,9 @@ def load(path):
         return dict(archive)
 
 
-def write_training_partition(path, data, xy, extra=()):
+def write_training_partition(path, data, xy, extra=(), excluded_groups=()):
     train = data["split"] == "train"
+    train &= ~np.isin(data["split_group"], excluded_groups)
     values = {key: data[key][train] for key in (*COMMON_COLUMNS, *extra)}
     values.update(
         ground_truth_xy=xy[train],
@@ -63,9 +64,13 @@ def export(clear_path, synthetic_path, gazebo_path, output):
         output / "synthetic_occlusion.npz", synthetic, synthetic["ground_truth_xy"],
         ("source_id", "body_yaw_deg", "severity", "status", "visible_area_ratio"),
     )
+    # Hold out whole dynamic pose groups, including related static observations.
+    # 按位姿组留出动态片段，包括同组的静态观测。
+    dynamic_groups = np.unique(gazebo["split_group"][gazebo["series"] == "dynamic_results"])
     write_training_partition(
         output / "gazebo_occlusion.npz", gazebo, gazebo["ground_truth_xy"],
         ("series", "status", "visible_area_ratio"),
+        excluded_groups=dynamic_groups,
     )
 
 
