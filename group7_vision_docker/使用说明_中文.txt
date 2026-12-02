@@ -1,0 +1,130 @@
+Group 7：精简 Docker 视觉环境连接现有 TurtleBot4 仿真
+
+本工具包用于 Ubuntu 24.04 x86_64 虚拟机。Gazebo、SLAM 和 Nav2 继续在该 Ubuntu 中原生运行，容器只运行 robot-CV 的检测、测距和可选跟踪。
+本包依据用户提供的 robot-CV 源码、README 和 Person Target API 整理。构建镜像只保留视觉与 ROS 依赖；Bash 和 Python 已通过语法检查，尚未执行 Docker 镜像构建或 Ubuntu ROS 联调。
+
+一、为什么需要这几个适配
+
+1. 队友 README 描述的是独立容器基准：默认 --network none、ROS_DOMAIN_ID=84。
+   接入当前 Ubuntu 的 ROS 系统需要 --network host，并与已有系统使用同一域号 42、CycloneDDS 和公共 XML 配置。
+2. Docker 中也会运行相同的 ONNX Runtime 下载规则。原来得到 Not Found 的地址并不会因 Docker 而保证恢复。
+   本包附带从微软官方 NuGet 1.20.0 提取的 Linux x64 CPU SDK，通过 ONNXRUNTIME_ROOT 使用本地目录。
+   运行库、头文件和许可证保留原字节内容，包身份、架构、API 版本、CRC 和归档内容哈希已检查；详情见 sdk_provenance.json。
+3. 原生 research_ws/build 和 install 含宿主机绝对路径；不能直接在 /workspace 下复用。
+   容器从现有 research_ws/src 读取源码，编译输出保存在独立 research_ws_docker/；不删除原生构建产物。
+4. 原 README 的至少 16 GB 指磁盘空余空间建议，并非镜像一定占用 16 GB，也不是运行内存要求。
+   精简版直接使用固定 ROS 基础镜像，不先构建包含 TurtleBot4/Gazebo 的完整环境。
+   只准备 YOLO26n 和固定 yolo_ros 源码；不额外下载基准人形或其他 YOLO 模型。
+   OpenCV、C++ 编译依赖、构建产物和 Docker 缓存仍需要磁盘空间；未实测最终大小及构建峰值，不能保证任意小的剩余空间均可构建。
+
+二、放置位置
+
+将 zip 解压到 Ubuntu 的仓库根目录，保留 group7_vision_docker 文件夹：
+
+Intelligent-Robotics-project-group-7/
+  src/robot-CV/
+  cyclonedds_group7.xml
+  group7_vision_docker/
+    group7_vision_docker.sh
+    Dockerfile.group7_vision
+    perception_only.launch.py
+    prepare_live_assets.py
+    .dockerignore
+    onnxruntime-linux-x64-1.20.0-group7.tgz
+    sdk_provenance.json
+    使用说明_中文.txt
+
+XML 使用当前已经跑通仿真/导航的那份配置。若路径不同，运行时可通过 GROUP7_CYCLONE_XML 指定其绝对路径。
+不要用工具包参考配置覆盖正在使用的自定义配置。
+
+三、一次性 Docker 安装（与队友 README 相同）
+
+export GROUP7_WS="$HOME/Documents/Group7/Rescued_vehicle/Intelligent-Robotics-project-group-7"
+cd "$GROUP7_WS/src/robot-CV"
+sudo bash scripts/bootstrap_host.sh
+
+若刚加入 docker 用户组，退出 Ubuntu 登录后重新登录，或断开并重连 SSH，再确认：
+
+docker info
+
+已有正常 Docker 权限时可跳过 bootstrap。
+
+四、构建视觉容器环境
+
+先正常停止仿真和导航再编译，避免当前约 4 GB 内存的 VM 同时承担编译与仿真。
+重新设置变量并进入仓库根目录：
+
+export GROUP7_WS="$HOME/Documents/Group7/Rescued_vehicle/Intelligent-Robotics-project-group-7"
+cd "$GROUP7_WS"
+bash group7_vision_docker/group7_vision_docker.sh build
+
+执行内容：
+- 校验并解压随附 SDK 到 robot-CV/downloads/group7_onnxruntime/。
+- 直接构建 group7-vision-lite:jazzy，包含 CPU 视觉、ROS 消息、CycloneDDS 和编译依赖。
+- 不调用原 scripts/build_env.sh，不安装容器中的 TurtleBot4 仿真、Gazebo、RViz 或虚拟显示组件。
+- 在容器中运行 prepare_live_assets.py，复用原模型工具与源码锁文件，只准备 YOLO26n 和固定源码。
+- 在容器中串行编译至 research_ws_docker/，通过本地 SDK 跳过 ONNX Runtime GitHub 下载。
+- 验证 yolo_ros、yolo_msgs、Python 导入及 YOLO26n 模型路径。
+
+构建仍需要联网获取 Docker 基础镜像、apt 软件和其他 vendor 依赖；并非完全离线安装。
+成功时最后输出 Docker perception build succeeded。若失败，先保存具体错误，勿执行运行步骤。
+本工具没有自动删除现有镜像、缓存或原生构建目录。可先用 df -h / 和 docker system df 判断当前可用空间。
+已下载的完整镜像或缓存不会因为换成精简版立即释放；需要先查看占用再决定清理对象。
+
+五、恢复现有仿真、SLAM、Nav2 和探索任务
+
+沿用当前已成功的原生启动命令、域号 42 和超时设置。
+不额外运行 person_detection_eval.launch.py 或 run_person_suite.sh；这些用于另一套测试场景。
+
+六、启动视觉
+
+cd "$GROUP7_WS"
+ROS_DOMAIN_ID=42 bash group7_vision_docker/group7_vision_docker.sh run tracking:=true max_fps:=3 threads:=2
+
+该终端保留运行。程序只使用已有相机、深度图和 TF，不发布速度或 /rescue_target。
+若想先只做检测和测距，使用 tracking:=false；接口 get_target 和 tracks 需要 tracking:=true。
+默认容器上限为 2 CPU、2 GB 内存，上限不等于预分配；可通过 GROUP7_VISION_CPUS / GROUP7_VISION_MEMORY 调整。
+
+七、检查接口
+
+另开 Ubuntu 终端进入同一个正在运行的视觉容器：
+
+export GROUP7_WS="$HOME/Documents/Group7/Rescued_vehicle/Intelligent-Robotics-project-group-7"
+cd "$GROUP7_WS"
+bash group7_vision_docker/group7_vision_docker.sh shell
+
+下面命令在容器内执行：
+
+ros2 topic echo /oakd/rgb/preview/image_raw --field header --once --qos-reliability best_effort
+ros2 topic echo /perception/people/detections2d --once
+ros2 topic echo /perception/people/depth_estimates --once
+ros2 topic echo /perception/people/tracks --once
+
+先确认相机消息可见，再在画面确有人员时确认非空检测、valid 深度以及 confirmed 跟踪。
+当前地图 stand.dae 与队友基准 Scrubs 网格不同，实际检测精度须重新观察。
+
+八、按接口文档选择目标
+
+从 tracks 读取当前 session_id 和 confirmed:true 的 track_id。替换下列占位符，不能直接照抄占位符：
+
+ros2 topic pub --once /perception/people/select_target std_msgs/msg/String '{data: "{\"session_id\":\"YOUR_SESSION_ID\",\"track_id\":1}"}'
+ros2 service call /perception/people/get_target std_srvs/srv/Trigger '{}'
+
+只有状态 LOCKED、响应 success:true、status:ok 且几何字段有效时，才能使用目标位置。
+未选择时 no_locked_target 是正常行为。跟踪输入超过 1.25 秒真实时间未更新会变 stale/LOST，需结合真实帧率排查。
+
+九、接口如何接入救援导航
+
+tracks 是 std_msgs/String 中的 JSON；get_target 是 std_srvs/Trigger，message 中也是 JSON。
+target.base_xyz_m 单位米，坐标系 base_link；target.turn_yaw_rad 是相对车头的水平角；stamp_ns 是源图像的 ROS 时间。
+当前 mission 需要 /rescue_target，消息 geometry_msgs/PointStamped，frame_id=map。
+正式交接还需：确认目标 -> 按 stamp_ns 查询 map<-base_link TF -> 转换位置 -> 发布 /rescue_target。
+接口文档的 get_target 调用不会自动完成上述转换，也不会自动控制机器人。
+完整任务还需真实照片/位置记录节点发布 /rescue_recorded，不能用模拟确认代替正式记录。
+
+十、停止
+
+在视觉主终端 Ctrl+C，或在 Ubuntu 主机执行：
+bash group7_vision_docker/group7_vision_docker.sh stop
+
+此操作只停止视觉容器。原生 Gazebo、SLAM 和 Nav2 保持各自运行状态。

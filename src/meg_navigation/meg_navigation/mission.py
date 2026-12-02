@@ -130,6 +130,12 @@ class RescueMission(Node):
         self.retries = {'approach': 0, 'return': 0}
         self.started = time.monotonic()
         self.state = 'WAIT_READY'
+
+        # ZH: 分别记录搜索开始的仿真时间和真实时间。
+        # EN: Record simulation and wall-clock search start times separately.
+        self.search_start_sim_ns = None
+        self.search_start_wall_s = None
+
         self.state_since = self.started
         self.last_status = None
         self.timer = self.create_timer(0.5, self.tick)
@@ -215,6 +221,38 @@ class RescueMission(Node):
         self.target = (message.point.x, message.point.y)
         self.target_message = copy.deepcopy(message)
         self.target_received_at = time.monotonic()
+
+        # ZH: 首次接受有效目标时结束搜索计时。
+        # EN: Finish search timing when the first valid target is accepted.
+        found_sim_ns = self.get_clock().now().nanoseconds
+        if (
+            self.search_start_sim_ns is not None
+            and self.search_start_sim_ns > 0
+            and found_sim_ns >= self.search_start_sim_ns
+        ):
+            search_sim_s = (
+                found_sim_ns - self.search_start_sim_ns
+            ) / 1_000_000_000
+
+            search_wall_s = (
+                self.target_received_at - self.search_start_wall_s
+            )
+
+            self.get_logger().info(
+                f'SEARCH_RESULT: '
+                f'search_sim_s={search_sim_s:.3f}, '
+                f'search_wall_s={search_wall_s:.3f}, '
+                f'target_x={message.point.x:.3f}, '
+                f'target_y={message.point.y:.3f}'
+            )
+        else:
+            # ZH: 未开始探索或仿真时钟异常时，不生成有效耗时。
+            # EN: Do not report valid timing before exploration or after an invalid clock.
+            self.get_logger().warn(
+                'SEARCH_RESULT: timing unavailable; '
+                'check exploration start and simulation clock'
+            )
+            
         self.approach_checked_revision = -1
         self.get_logger().info(f'Rescue target received at {self.target}')
         if self.state == 'EXPLORING':
@@ -542,6 +580,11 @@ class RescueMission(Node):
             if self.target is not None:
                 self.begin_target_stop()
             else:
+                # ZH: 完成初始化，开始探索时启动搜索计时。
+                # EN: Start search timing after initialization, when exploration begins.
+                self.search_start_sim_ns = self.get_clock().now().nanoseconds
+                self.search_start_wall_s = time.monotonic()
+
                 self.set_state('EXPLORING', 'Starting frontier exploration')
             return
 

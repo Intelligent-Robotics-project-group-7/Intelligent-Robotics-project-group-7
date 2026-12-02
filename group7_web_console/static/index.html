@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11282e">
+  <title>Group 7 · Rescue Monitor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <!-- ZH: 页面只展示数据，不发送机器人控制。 EN: Display only; no robot-control actions. -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">G<span>7</span></span><div><strong data-i18n="title">搜救任务监控</strong><span class="brand-sub">GROUP 7 / RESCUE MONITOR</span></div></div>
+    <div class="header-right"><span id="demo-badge" class="badge demo" hidden data-i18n="demo">合成演示 · 非实时机器人</span><span id="connection" class="connection" role="status">连接中</span><button id="language" class="language" type="button" aria-label="Switch language">EN</button></div>
+  </header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow" data-i18n="eyebrow">局域网监控台 / LOCAL OPERATIONS</p><h1 data-i18n="heading">现场态势</h1></div><div class="scope"><span class="scope-mark"></span><span data-i18n="readonly">只读监控</span><span class="scope-divider">/</span><span id="frame-label">map</span></div></div>
+    <div id="banner" class="banner" role="status" hidden></div>
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="panel mission-panel"><div class="panel-head"><h2 data-i18n="mission">任务状态</h2><span class="tiny-label">MISSION</span></div><div id="mission-state" class="state-label">UNKNOWN</div><p id="mission-detail" class="mission-detail" data-i18n="waitingMission">等待任务管理器消息</p><div class="checks"><div><span data-i18n="stopConfirmed">停车已确认</span><strong id="stop-confirmed">—</strong></div><div><span data-i18n="recordConfirmed">记录已确认</span><strong id="record-confirmed">—</strong></div></div><p class="quiet" data-i18n="holdNote">发现并停车不等于搜救任务全部完成。</p></section>
+        <section class="panel target-panel"><div class="panel-head"><h2 data-i18n="target">救援目标</h2><span id="target-badge" class="badge neutral" data-i18n="notFound">未报告</span></div><div class="coordinate-title"><span data-i18n="targetCoords">目标地图坐标</span><span id="target-frame" class="mono">map / m</span></div><div class="coordinates target-coordinates"><div><span>X</span><strong id="target-x">—</strong></div><div><span>Y</span><strong id="target-y">—</strong></div><div><span>Z</span><strong id="target-z">—</strong></div></div><p class="coordinate-note" data-i18n="frameNote">map 是 SLAM 坐标系，并非 Gazebo 世界真值；Z 是视觉测量位置的高度。</p><dl class="details"><div><dt data-i18n="confirmedAt">确认时刻 / ROS s</dt><dd id="target-stamp">—</dd></div><div><dt data-i18n="observationAge">确认距今 / ROS s</dt><dd id="target-age">—</dd></div></dl><button id="copy-target" type="button" class="button full" disabled data-i18n="copy">复制坐标</button><button id="export" type="button" class="text-button full" disabled data-i18n="export">导出当前报告 JSON</button><span id="copy-status" class="quiet" role="status"></span></section>
+        <section class="panel robot-panel"><div class="panel-head"><h2 data-i18n="robot">机器人位姿</h2><span id="pose-health" class="badge neutral">TF</span></div><div class="robot-coordinates"><div><span>X / m</span><strong id="robot-x">—</strong></div><div><span>Y / m</span><strong id="robot-y">—</strong></div><div><span data-i18n="headingAngle">朝向 / °</span><strong id="robot-yaw">—</strong></div></div><div class="velocity"><span><span data-i18n="linear">线速度</span><strong id="linear-v">—</strong><small>m/s</small></span><span><span data-i18n="angular">角速度</span><strong id="angular-v">—</strong><small>rad/s</small></span></div></section>
+      </aside>
+      <div class="workspace">
+        <section class="panel map-panel"><div class="map-heading"><div><h2 data-i18n="mapTitle">实时地图</h2><p id="map-info" class="quiet" data-i18n="waitingMap">等待 /map</p></div><div class="map-controls"><button id="fit" class="button" type="button" data-i18n="fit">适配地图</button><button id="follow" class="button" type="button" aria-pressed="false" data-i18n="follow">跟随小车</button><button id="grid" class="button active" type="button" aria-pressed="true" data-i18n="grid">网格</button><button id="path-toggle" class="button active" type="button" aria-pressed="true" data-i18n="path">路径</button></div></div><div class="map-stage" id="stage"><canvas id="map-canvas" aria-label="SLAM map, robot and rescue target" tabindex="0"></canvas><div id="map-empty" class="empty-state"><span class="empty-symbol">⌖</span><strong data-i18n="waitingMap">等待 /map</strong><span data-i18n="emptyHint">启动 Gazebo、SLAM 和网页服务后，地图会在这里显示。</span></div><div class="map-legend"><span><i class="legend-robot"></i><span data-i18n="robot">机器人位姿</span></span><span><i class="legend-target"></i><span data-i18n="target">救援目标</span></span><span><i class="legend-path"></i><span data-i18n="plan">规划路径</span></span></div><div class="map-bottom"><span id="cursor-position">map / m</span><span id="scale">—</span></div></div><div class="map-foot"><span data-i18n="mapHelp">拖动平移 · 滚轮缩放 · 北方朝上</span><span id="map-revision">REV —</span></div></section>
+        <div class="telemetry"><div><span data-i18n="clock">仿真时钟 / s</span><strong id="ros-clock">—</strong></div><div><span data-i18n="mapResolution">地图分辨率</span><strong id="resolution">—</strong></div><div><span data-i18n="poseAge">TF 数据年龄 / ROS s</span><strong id="tf-age">—</strong></div><div><span data-i18n="httpAge">网页刷新 / 真实秒</span><strong id="http-age">—</strong></div></div>
+        <section class="panel events-panel"><div class="panel-head"><h2 data-i18n="events">最近事件</h2><span class="tiny-label" data-i18n="sessionOnly">仅当前服务会话</span></div><ol id="events"><li class="no-events" data-i18n="noEvents">等待任务事件</li></ol></section>
+      </div>
+    </div>
+    <footer><span>GROUP 7 · TurtleBot4 Standard</span><span data-i18n="footer">Ubuntu 提供 ROS 数据 · Windows / macOS / Linux 浏览器访问</span></footer>
+  </main>
+</body>
+</html>
