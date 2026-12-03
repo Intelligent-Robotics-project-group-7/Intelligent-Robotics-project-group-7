@@ -71,7 +71,7 @@ cd src/turtlebot4_scene
 source /opt/ros/jazzy/setup.bash
 LIBGL_ALWAYS_SOFTWARE=1 ros2 launch turtlebot4_gz_bringup turtlebot4_gz.launch.py \
   world:=group7_test model:=standard \
-  x:=0.0 y:=-9.0 z:=0.0 yaw:=3.141592653589793 \
+  x:=0.0 y:=0.0 z:=0.0 yaw:=3.141592653589793 \
   slam:=false localization:=false nav2:=false rviz:=false
 ```
 

@@ -1,0 +1,4 @@
+# ZH: 构建只需要 Dockerfile；模型与源码在运行时挂载。
+# EN: Only the Dockerfile is needed during build; models/source are bind mounted.
+*
+!Dockerfile.group7_vision
