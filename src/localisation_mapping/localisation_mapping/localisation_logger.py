@@ -10,10 +10,8 @@ import os
 from geometry_msgs.msg import PoseWithCovarianceStamped
 from localisation_mapping.pf_ros_utils import (
     planar_pose_from_transform,
-    pose_from_odometry_msg,
     yaw_from_quaternion,
 )
-from nav_msgs.msg import Odometry
 from rcl_interfaces.msg import ParameterDescriptor
 import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -33,6 +31,13 @@ def stamp_to_seconds(stamp):
     return float(stamp.sec) + float(stamp.nanosec) * 1e-9
 
 
+def pose_from_stamped(msg):
+    # geometry_msgs/PoseWithCovarianceStamped -> (x, y, yaw)
+    p = msg.pose.pose.position
+    q = msg.pose.pose.orientation
+    return p.x, p.y, yaw_from_quaternion(q.x, q.y, q.z, q.w)
+
+
 def default_output_path():
     # One timestamped file per run under ~/group7_logs
     folder = os.path.expanduser('~/group7_logs')
@@ -50,7 +55,7 @@ class LocalisationLogger(Node):
                 name, default, ParameterDescriptor(dynamic_typing=True))
 
         declare('pf_topic', '/pose_pf')
-        declare('odom_topic', '/odom')
+        declare('odom_topic', '/pose_odom')
         declare('ground_truth_topic', '/sim_ground_truth_pose')
         # Name of the entity inside the TFMessage (child_frame_id); confirm on live sim
         declare('ground_truth_child_frame', 'turtlebot4')
@@ -75,7 +80,7 @@ class LocalisationLogger(Node):
             self.pf_callback,
             qos_profile_sensor_data)
         self.create_subscription(
-            Odometry,
+            PoseWithCovarianceStamped,
             str(self.get_parameter('odom_topic').value),
             self.odom_callback,
             qos_profile_sensor_data)
@@ -96,13 +101,10 @@ class LocalisationLogger(Node):
         self.csv_file.flush()
 
     def pf_callback(self, msg):
-        p = msg.pose.pose.position
-        q = msg.pose.pose.orientation
-        yaw = yaw_from_quaternion(q.x, q.y, q.z, q.w)
-        self._write_row(msg.header.stamp, SOURCE_PF, (p.x, p.y, yaw))
+        self._write_row(msg.header.stamp, SOURCE_PF, pose_from_stamped(msg))
 
     def odom_callback(self, msg):
-        self._write_row(msg.header.stamp, SOURCE_ODOM, pose_from_odometry_msg(msg))
+        self._write_row(msg.header.stamp, SOURCE_ODOM, pose_from_stamped(msg))
 
     def ground_truth_callback(self, msg):
         names = [t.child_frame_id for t in msg.transforms]
