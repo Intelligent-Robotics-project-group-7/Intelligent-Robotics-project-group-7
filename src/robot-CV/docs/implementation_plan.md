@@ -11,7 +11,7 @@ Date: 2026-11-10. Phases 1–3 have been evaluated using virtual hardware. See t
 | 3 | Robust depth localisation and synchronisation, with TF planned for downstream use | Pass position-error, invalid-depth, and timestamp-mismatch tests | Camera-frame benchmark complete. The 10 cm position goal remains open |
 | 4 | ByteTrack-style baseline, depth gating and explicit target lock | No incorrect target takeover in crossings, occlusion, and reappearance tests | Four simulator runs and ten controlled crossing replays complete. Long occlusions require reselection. [Tracking report](phase4_tracking.md) |
 | 5 | Mock Navigation, Lifecycle, fault recovery | Timeouts, cancellation, restart, and backward clock jumps reliably withdraw tasks | No base motion output |
-| 6 | rosbag replay, Nav2 logic, simulated low-speed following | Pass protection-chain, path, and stopping-response tests | Enter as a separate motion-testing phase |
+| 6 | rosbag replay, Nav2 logic, simulated low-speed following | Pass protection-chain, path, and stopping-response tests | Controlled single-person Gazebo follow and target-loss stop passed. [Phase 6 report](phase6_follow.md) |
 | 7 | If physical hardware is introduced: version/calibration audit and DepthAI A/B tests | Accessible hardware and explicit authorisation | Currently NOT VERIFIED; no hardware purchase |
 
 ## Phase 1 environment
