@@ -53,6 +53,18 @@ setup(
             'localisation_mapping.occupancy_grid_mapper:main',
             'particle_filter_node = '
             'localisation_mapping.particle_filter_node:main',
+            'pose_odom_node = '
+            'localisation_mapping.pose_odom_node:main',
+            'localisation_logger = '
+            'localisation_mapping.localisation_logger:main',
+            'match_logs = '
+            'localisation_mapping.match_logs:main',
+            'start_check = '
+            'localisation_mapping.start_check:main',
+            'metrics = '
+            'localisation_mapping.metrics:main',
+            'localisation_plots = '
+            'localisation_mapping.plots:main',
         ],
     },
 )
