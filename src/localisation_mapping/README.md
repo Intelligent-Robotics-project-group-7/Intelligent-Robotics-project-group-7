@@ -545,6 +545,53 @@ baseline are both running.
 exit codes are 0 for pass, 1 for a start offset over the limits,
 and 2 for missing data or no ground truth.
 
+## Closed-Loop Navigation Mode
+
+By default the particle filter only publishes `/pose_pf`, so
+Nav2 navigates on whatever pose SLAM Toolbox provides. For
+closed-loop runs the PF can instead supply the `map → odom`
+transform, so Nav2 drives the robot on the PF's pose.
+
+Exactly one node may publish `map → odom` in a run:
+
+| Run | Publisher of `map → odom` | How |
+|---|---|---|
+| Mapping / SLAM-driven | SLAM Toolbox | default, nothing to set |
+| PF-driven | `particle_filter_node` | `publish_map_to_odom:=true`, SLAM Toolbox **off** |
+| Odometry-only | `pose_odom_node` | `publish_map_to_odom:=true`, SLAM Toolbox and the PF's option **off** |
+
+PF-driven run, with the saved map served on `/map`:
+
+```bash
+ros2 launch localisation_mapping particle_filter.launch.py \
+  publish_map_to_odom:=true
+```
+
+Set `initial_pose_x/y/yaw` in `config/pf_params.yaml` (or in a
+copy passed with `params_file:=<path>`) to the robot's real spawn
+pose in the map. The PF can only correct drift from a start it
+roughly knows.
+
+Odometry-only run (a fixed `map → odom` at the start pose):
+
+```bash
+python3 -m localisation_mapping.pose_odom_node --ros-args \
+  -p publish_map_to_odom:=true \
+  -p initial_pose_x:=<x> -p initial_pose_y:=<y> -p initial_pose_yaw:=<yaw>
+```
+
+The PF-driven transform is republished at `map_to_odom_rate_hz`
+(default 20 Hz) so Nav2 always has a recent transform between
+PF updates. The odometry-only transform is static. Check which
+publisher is active with:
+
+```bash
+ros2 run tf2_ros tf2_echo map odom
+```
+
+If the transform jumps or flickers, a second publisher (usually
+SLAM Toolbox) is still running.
+
 ## Troubleshooting
 
 ### Package Not Found

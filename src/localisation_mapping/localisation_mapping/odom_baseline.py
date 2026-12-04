@@ -31,3 +31,18 @@ def odom_to_start_frame(start, odom_origin, odom):
     map_y = sy + ss * rel_x + cs * rel_y
     map_yaw = wrap_angle(sth + rel_yaw)
     return map_x, map_y, map_yaw
+
+
+def map_to_odom(map_base, odom_base):
+    # map_base: base_link pose in the map frame, odom_base: base_link pose in the odom frame
+    # Returns the odom frame's pose in the map frame as (x, y, yaw), which is the
+    # map -> odom transform that makes the robot appear at map_base in the map
+    mx, my, mth = (float(v) for v in map_base)
+    ox, oy, oth = (float(v) for v in odom_base)
+
+    yaw = float(wrap_angle(mth - oth))
+    c = math.cos(yaw)
+    s = math.sin(yaw)
+    x = mx - (c * ox - s * oy)
+    y = my - (s * ox + c * oy)
+    return x, y, yaw
