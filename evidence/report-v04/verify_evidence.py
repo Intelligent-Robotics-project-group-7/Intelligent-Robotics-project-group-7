@@ -1,5 +1,4 @@
 """Verify report evidence packages and rederive selected paired replay metrics."""
-from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -54,6 +53,23 @@ with ZipFile(here / manifest["archives"]["oakd-paired-replays"]["zip"]) as z:
     assert len(stock) == 96
     assert round(mean(r["cpu_ns"] for r in stock) / 1e6, 1) == 1615.7
     assert round(median(r["detector_ns"] for r in stock) / 1e6, 2) == 821.69
+
+if "occlusion-holdout-and-mode2-checks" in manifest["archives"]:
+    archive = manifest["archives"]["occlusion-holdout-and-mode2-checks"]["zip"]
+    with ZipFile(here / archive) as z:
+        stereo = json.loads(z.read("robotcv3-localization-experiments/mlp119/learned_occlusion_v1/evaluation/metrics.json"))["datasets"]
+        dynamic = stereo["dynamic"]["box_reference_occluded_19"]["paired"]
+        wide = stereo["wide"]["wide_all"]["paired"]
+        for report, expected in ((dynamic, [21.07, 11.02]), (wide, [4.90, 6.13])):
+            assert [round(report[k]["average"]["xy_mean_cm"], 2)
+                    for k in ("raw_clear", "learned_raw")] == expected
+        resolution = json.loads(z.read("runs/main_oakd_119_all640_20261203/all640_test_metrics.json"))
+        outcomes = resolution["metrics"]["overall"]["models"]
+        assert [round(outcomes[k]["xy_mean_cm"],2)
+                for k in ("native119_dense_selected320","native119_all640")] == [7.58, 5.75]
+        handoff = json.loads(z.read("runs/main_mlp_fresh_stock_20261204/fresh_stock_frame00.parity.json"))
+        assert [round(x,3) for x in handoff["online_track_base_xyz_m"][:2]] == [2.966, .537]
+        assert handoff["maximum_online_vs_pytorch_offset_m"] < 1e-6
 
 print("Checked source digests, frame archives, CV2/CV3/MLP paired scores and Pose replay timings.")
 

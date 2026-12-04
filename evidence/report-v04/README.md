@@ -19,6 +19,7 @@ This directory accompanies **RGB-D Person Ranging and Localisation**. It contain
 | 4.3, 6.3, 7.1–7.2, 8 | [Stereo occlusion experiments](stereo-occlusion.zip) | Synthetic and scene-occlusion records, conditional masking results, reconstructed training inputs, final fit records and three-seed held-out evaluation. |
 | 9.1–9.2 | [Native OAK-D training and holdout](oakd-training-and-holdout.zip) | Balanced-grid targets and pose records, validation selection, close-range variants, same-frame stereo-transfer metrics and full-range held-out predictions. |
 | 9.3–9.6 | [Native OAK-D paired replays](oakd-paired-replays.zip) | Four-position results, arm-bend tests, ROS 2 throughput, Pose detector timing, and the frame-level geometric baseline and closest-range comparisons. |
+| 8.1, 9.3–9.4 | [Held-out predictions and integration checks](occlusion-holdout-and-mode2-checks.zip) | Per-seed stereo predictions, the 640 × 480 validation capture and matched-resolution metrics, and the saved ROS 2 versus PyTorch result and tracker handoff. |
 | 3–9 | [Archived collection, training and evaluation scripts](sources/) | Script snapshots supporting the above analyses. Filenames and relative source paths are kept for traceability. |
 
 ## RGB-D capture archives
