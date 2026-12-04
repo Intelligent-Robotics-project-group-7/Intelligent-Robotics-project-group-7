@@ -55,7 +55,7 @@ This runs `build_env.sh` followed by `setup_perception.sh`. The model is approxi
 
 The base image is pinned by digest in [Dockerfile](Dockerfile). Model/asset hashes and the yolo_ros source commit are pinned in [the input lock](config/phase2_assets.lock.json). ONNX Runtime is fixed to CPU version 1.20.0. The upstream CMake build fetches its vendor dependencies online, including huggingface-hub-cpp tag 1.1.5; the resolved commit is recorded in the generated provenance. apt repositories and upstream tags are not historical snapshots, so a later rebuild is not guaranteed to be byte-identical.
 
-Large inputs and build products are generated locally in `downloads/` and `research_ws/` and are excluded from Git. Installation does not require any archive, model cache, or compiled workspace from the original server. The committed input lock is preserved; actual downloaded metadata is recorded in `downloads/phase2/assets.actual.json`.
+The optional [MLP localization mode](docs/oakd_mlp_mode.md) stores its YOLO26x-Pose model in Git LFS. Other large inputs and build products are generated locally in `downloads/` and `research_ws/` and are excluded from Git. Installation does not require any archive, model cache, or compiled workspace from the original server. The committed input lock is preserved; actual downloaded metadata is recorded in `downloads/phase2/assets.actual.json`.
 
 ## Verify installation and run Phases 1–2
 

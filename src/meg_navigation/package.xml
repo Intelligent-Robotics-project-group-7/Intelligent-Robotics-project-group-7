@@ -21,5 +21,7 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <test_depend>python3-pytest</test_depend>
+  <!-- ZH: 告警等待后的任务指令。 EN: Mission commands after alert hold. -->
+  <exec_depend>std_srvs</exec_depend>
   <export><build_type>ament_python</build_type></export>
 </package>
