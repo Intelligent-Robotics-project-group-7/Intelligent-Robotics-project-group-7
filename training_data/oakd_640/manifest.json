@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "acquisition": "Gazebo native registered OAK-D RGB-D, 640 x 480, depth in metres",
+  "position_reference": "Full-body mesh AABB midpoint in the base_link XY plane, in metres",
+  "pose_model": {
+    "name": "YOLO26x-Pose ONNX",
+    "sha256": "29d044a63d4d6dd4742e67b4467168fad3a5ad66a36dad3ab14b6d512ea88a1d"
+  },
+  "feature_contract": {
+    "dtype": "float32",
+    "width": 119,
+    "joint_axis": "COCO-17",
+    "channels": [
+      "u",
+      "v",
+      "confidence",
+      "depth_m",
+      "robot_x_m",
+      "robot_y_m",
+      "depth_valid"
+    ],
+    "coordinates": "Image u and v are fractions of native width and height. Depth and robot-relative XY are raw metres.",
+    "normalization": "Fit on usable training rows only. Normalize observed u/v and robot-relative XY using their valid entries. Depth remains unscaled in metres, confidence remains unscaled, invalid standardized slots are zero."
+  },
+  "archive_selection": {
+    "balanced_source_total_rows": 23040,
+    "balanced_test_rows_outside_export": 2880,
+    "near_raw_headings": 360,
+    "near_usable_headings": 344,
+    "balanced_source_plan_sha256": "291612efbeb43eaf5011eb7f16dc2ca1462e5a92526a46e2cb9b6a35258d8005",
+    "near_capped_raw_manifest_sha256": "d507a46ddd025b0d4f26eb549f4cb1da2b3c67fe3db923db7d2d1b390b8628af"
+  },
+  "archives": [
+    {
+      "file": "balanced_train.npz",
+      "rows": 17664,
+      "usable_rows": 17621,
+      "recorded_status_counts": {
+        "ambiguous_person_boxes": 33,
+        "matched": 17621,
+        "no_person_box": 10
+      },
+      "size_bytes": 7110610,
+      "sha256": "fff87c73ec9172e14afbb3f49058931fbf96f28e483bcc009dc5fdc97eea4187",
+      "source_name": "balanced360_features_640.npz",
+      "source_sha256": "93c23bb03a4c0636d115aa941f3da7274a1042051a0c247452d980461432815e",
+      "split": "train"
+    },
+    {
+      "file": "balanced_validation.npz",
+      "rows": 2496,
+      "usable_rows": 2488,
+      "recorded_status_counts": {
+        "ambiguous_person_boxes": 5,
+        "matched": 2488,
+        "no_person_box": 3
+      },
+      "size_bytes": 1014227,
+      "sha256": "569c72416e0680d76698f9567bd34a3f0ee17aafb23b56a8827399044b68ab97",
+      "source_name": "balanced360_features_640.npz",
+      "source_sha256": "93c23bb03a4c0636d115aa941f3da7274a1042051a0c247452d980461432815e",
+      "split": "validation"
+    },
+    {
+      "file": "near_under_1p3m_train.npz",
+      "rows": 973,
+      "usable_rows": 837,
+      "recorded_status_counts": {
+        "matched": 837,
+        "no_person_box": 32,
+        "ambiguous_person_boxes": 104
+      },
+      "size_bytes": 433535,
+      "sha256": "d49324da61057c7e2ee0f3107edb2653e7616bb6c82f991c9fa527c6b356a08c",
+      "source_name": "near_features_640.npz",
+      "source_sha256": "a1c759ce5cbc81708ab6f79012596fd2b6e26b0cd91d0fcc76e77473ab268ae7",
+      "split": "train"
+    }
+  ],
+  "training_provenance": {
+    "balanced_fit_report_sha256": "d7748ef54c199daa0fbcd1213393f39f659518cf2d17e8c569e707c9f6aba482",
+    "near_fit_report_sha256": "8c5029abd80d2a51eb861c8ebeb6ef3caf1f98fe999bcf02167f4974726b8338",
+    "balanced_initialization_seed": 44,
+    "balanced_uniform_checkpoint_sha256": "94f951ea2e43243beaf0e28963e841c5832f5550d36bc1ca2c8c210def320894",
+    "balanced_near_weighted_checkpoint_sha256": "b0022a8d695259b4de1cc1bdb8e920405cf1d062880641972099d4b1a1d28927",
+    "supplement_initialization_seed": 44,
+    "supplement_usable_train_rows": 18458,
+    "supplement_validation_rows": 2488,
+    "supplement_variants": {
+      "CV4-N01": {
+        "checkpoint_sha256": "9f13f8dc88e8c7cf02b311e4b57ea9163b09437f3c8bda852c939f7b8fd8c383",
+        "epoch_draws_wide_mid_near": [
+          16273,
+          4428,
+          872
+        ]
+      },
+      "CV4-N02": {
+        "checkpoint_sha256": "08e15f08631076f267b1d0dfa0529513e1980b02dada75448e164409cd2b3d38",
+        "epoch_draws_wide_mid_near": [
+          16273,
+          3700,
+          1600
+        ]
+      }
+    },
+    "supplement_selected_by_validation": "CV4-N01"
+  }
+}
