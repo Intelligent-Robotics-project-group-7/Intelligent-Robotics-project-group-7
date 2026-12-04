@@ -1,0 +1,166 @@
+{
+  "observation_counts": {
+    "stereo-pilot": 744,
+    "stereo-clear": 20160,
+    "stereo-edge": 3600,
+    "stereo-near": 2160,
+    "stereo-spatial": 1440,
+    "stereo-scene-occlusion": 1312,
+    "stereo-composited-occlusion": 20160,
+    "oakd-grid": 23040,
+    "oakd-close": 973,
+    "oakd-standing-and-arm-bend": 192,
+    "cv2-camera-inputs": 360
+  },
+  "archives": [
+    {
+      "dataset": "cv2-camera-inputs",
+      "zip": "cv2-camera-inputs-01.zip",
+      "sha256": "ec7b6916aafb7ca51de45905689975b8089f2eb1a0523fabf75977cf409c8497",
+      "bytes": 1938498,
+      "files": 360
+    },
+    {
+      "dataset": "oakd-close",
+      "zip": "oakd-close-01.zip",
+      "sha256": "f25c1f07ca763d8e9c525fbb1f293f864aa4f7de3497875ab083ee31aa5d2416",
+      "bytes": 252083739,
+      "files": 1910
+    },
+    {
+      "dataset": "oakd-close",
+      "zip": "oakd-close-02.zip",
+      "sha256": "49e17b5fddd2b6eddc209bedefcf0fd5e499518f0ddb3e2b168b5c051ddfb79e",
+      "bytes": 4326882,
+      "files": 37
+    },
+    {
+      "dataset": "oakd-grid",
+      "zip": "oakd-grid-01.zip",
+      "sha256": "d130812d78c97e489faa4cffda1cf6d74ee8412310376372be3175ab0bdd28e1",
+      "bytes": 252612605,
+      "files": 3743
+    },
+    {
+      "dataset": "oakd-grid",
+      "zip": "oakd-grid-02.zip",
+      "sha256": "4c01f5f61a4db2e66595f6ecda1ea34cf795e702e10147db4ed449286381916f",
+      "bytes": 253221826,
+      "files": 6138
+    },
+    {
+      "dataset": "oakd-grid",
+      "zip": "oakd-grid-03.zip",
+      "sha256": "d1f929084e5adf181fc1aa4715a75ef28b49094c3da9dbe4abd28dce4a1b196c",
+      "bytes": 253936003,
+      "files": 8866
+    },
+    {
+      "dataset": "oakd-grid",
+      "zip": "oakd-grid-04.zip",
+      "sha256": "9155ebd0b09ef19c4d34ac4776d19b4766691eefd5d6b7ec68eea8f44794123b",
+      "bytes": 254680945,
+      "files": 11673
+    },
+    {
+      "dataset": "oakd-grid",
+      "zip": "oakd-grid-05.zip",
+      "sha256": "8659a8f1918acf41965095bc3f36bcc8803f9d00a94640386319f8acb3b0484d",
+      "bytes": 255313925,
+      "files": 14070
+    },
+    {
+      "dataset": "oakd-grid",
+      "zip": "oakd-grid-06.zip",
+      "sha256": "588d88486fbaaf8e7a6866b5978c6f1f084aaa868e6d463bd56555250db173a4",
+      "bytes": 38282582,
+      "files": 1596
+    },
+    {
+      "dataset": "oakd-standing-and-arm-bend",
+      "zip": "oakd-standing-and-arm-bend-01.zip",
+      "sha256": "112ddd448a266af0d3a0853649d916bc1a552e81388629ca1ff982d7d1dba88d",
+      "bytes": 51433152,
+      "files": 778
+    },
+    {
+      "dataset": "stereo-clear",
+      "zip": "stereo-clear-01.zip",
+      "sha256": "a5255259d8881e03f7a539b54710661c7c5daa1234bbe01f78c6e1484824670f",
+      "bytes": 204223975,
+      "files": 15144
+    },
+    {
+      "dataset": "stereo-clear",
+      "zip": "stereo-clear-02.zip",
+      "sha256": "02fb947c18bcda3086e8a03c800a3adddd7dc4f80589798f671d1b3f921c5b57",
+      "bytes": 201690804,
+      "files": 14864
+    },
+    {
+      "dataset": "stereo-clear",
+      "zip": "stereo-clear-03.zip",
+      "sha256": "1b1431d8b3fb1ece0a972f64217a8fe790cfa7ca1d31fbb22221f7e3b5b9f526",
+      "bytes": 148098421,
+      "files": 10984
+    },
+    {
+      "dataset": "stereo-composited-occlusion",
+      "zip": "stereo-composited-occlusion-01.zip",
+      "sha256": "9ced00dd041cb3b02fad5d852905cf854d225ddbef225eeeaad59282bd7974f8",
+      "bytes": 244351796,
+      "files": 17276
+    },
+    {
+      "dataset": "stereo-composited-occlusion",
+      "zip": "stereo-composited-occlusion-02.zip",
+      "sha256": "0278ab1915753637d01767416f8f87c92c8dea4f69cb5883dbc4b1c42c191e32",
+      "bytes": 243707606,
+      "files": 17157
+    },
+    {
+      "dataset": "stereo-composited-occlusion",
+      "zip": "stereo-composited-occlusion-03.zip",
+      "sha256": "d6635f84e71ac633eb47fc1136107002d49f544f1ba84ca348dfc18cf3af703e",
+      "bytes": 85485503,
+      "files": 6055
+    },
+    {
+      "dataset": "stereo-edge",
+      "zip": "stereo-edge-01.zip",
+      "sha256": "032cb33a95e9500dcdf419224ee30876c1409ba91693198343b3eef06d509acf",
+      "bytes": 83428323,
+      "files": 7320
+    },
+    {
+      "dataset": "stereo-near",
+      "zip": "stereo-near-01.zip",
+      "sha256": "238ffdf42a8aa5c1fbb88448579ab97f311bd6dbc007a13758ef5c148ca8b9fd",
+      "bytes": 157694239,
+      "files": 4374
+    },
+    {
+      "dataset": "stereo-pilot",
+      "zip": "stereo-pilot-01.zip",
+      "sha256": "f5bfb84c3b4739f8f98ddfd613fe796f5753c164df8f5a177619354d6962d45e",
+      "bytes": 22218130,
+      "files": 1512
+    },
+    {
+      "dataset": "stereo-scene-occlusion",
+      "zip": "stereo-scene-occlusion-01.zip",
+      "sha256": "9c5106c43fb7465dbf00fd38279601bcd719c53919aa25c7f9c8121af8032f5e",
+      "bytes": 37140682,
+      "files": 2638
+    },
+    {
+      "dataset": "stereo-spatial",
+      "zip": "stereo-spatial-01.zip",
+      "sha256": "091182d56d21db86d954d3f6aeab6a7d9014bc6fac9d28ba28fbe398a930dcf6",
+      "bytes": 47888427,
+      "files": 2916
+    }
+  ],
+  "files": 149411,
+  "total_bytes": 3093758063
+}

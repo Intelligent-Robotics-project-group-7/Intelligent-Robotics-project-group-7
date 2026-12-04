@@ -13,12 +13,17 @@ This directory accompanies **RGB-D Person Ranging and Localisation**. It contain
 
 | Report section | Evidence archive | What to inspect |
 | --- | --- | --- |
+| 2.1 | [CV2 four-detector comparison](cv2-detector-comparison.zip) | Per-frame detections, truth and matching records for the same 360 images, plus each model's aggregate scores. |
 | 3.1–3.3 | [CV2 and CV3 replay records](cv2-cv3-replay.zip) | Six static configurations and the far-range comparison, the 48-configuration same-frame study, both camera heights, and live front/side localisation records. |
 | 4.1–4.2, 5.2, 6.1–6.2 | [Stereo training experiments](stereo-training-experiments.zip) | The 744-frame pilot split and architecture comparison, the 20,160-frame sampling plan, edge and hip on-frame comparisons, near-range split and spatial rebalancing across seeds. |
 | 4.3, 6.3, 7.1–7.2, 8 | [Stereo occlusion experiments](stereo-occlusion.zip) | Synthetic and scene-occlusion records, conditional masking results, reconstructed training inputs, final fit records and three-seed held-out evaluation. |
 | 9.1–9.2 | [Native OAK-D training and holdout](oakd-training-and-holdout.zip) | Balanced-grid targets and pose records, validation selection, close-range variants, same-frame stereo-transfer metrics and full-range held-out predictions. |
 | 9.3–9.6 | [Native OAK-D paired replays](oakd-paired-replays.zip) | Four-position results, arm-bend tests, ROS 2 throughput, Pose detector timing, and the frame-level geometric baseline and closest-range comparisons. |
 | 3–9 | [Archived collection, training and evaluation scripts](sources/) | Script snapshots supporting the above analyses. Filenames and relative source paths are kept for traceability. |
+
+## RGB-D capture archives
+
+The [raw data index](raw/README.md) links to the archived Gazebo images, depth packets and capture records, as well as the separate derived occlusion composite dataset. The [raw manifest](raw/manifest.json) includes the size and SHA-256 digest of every volume.
 
 The [checksum manifest](checksums.json) identifies every supplemental source and archive entry and points to byte-identical evidence already in this branch. Archived runs retain original settings and may reference the original Windows workspace or ROS 2 environment. Use the linked project documentation for the production setup. Raw captures, where provided separately, should be extracted alongside the archived records, maintaining the relative paths.
 

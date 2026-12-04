@@ -1,7 +1,7 @@
 {
   "remote_before": "34cf76fe4b5d64edb60a26da08bf664501d5312f",
-  "code_files": 125,
-  "code_bytes": 1001634,
+  "code_files": 127,
+  "code_bytes": 1015930,
   "source_entries": {
     "robotcv3-localization-experiments/capture_direct.py": {
       "sha256": "9bf5acee77505bea3a8bbcf5286cc62a52028f34a951d3146796b0e856985094",
@@ -502,6 +502,14 @@
     "scripts/summarize_pose_accuracy.py": {
       "sha256": "933917d136012c97ea330795a76bf19ac6bb107340ded4df61cbd873d1567a96",
       "bytes": 5409
+    },
+    "scripts/compare_person_models.py": {
+      "sha256": "f310c733b48e553edd138920d276b7d05e1e6cc78e292f3ff8042e23f26d83e9",
+      "bytes": 13194
+    },
+    "scripts/run_model_comparison.sh": {
+      "sha256": "9285902cef83fd0c415a54c03ef93679b26070f2542e8ed9d751bac52f22de49",
+      "bytes": 1102
     }
   },
   "archives": {
@@ -3959,6 +3967,439 @@
         "robotcv3-localization-experiments/mlp119/spatial_balance_v1/training_comparison.png": {
           "sha256": "4b0d213a4d675cd69970e8c49ff266b045369887443ac4e0cc9093ecf83d3099",
           "bytes": 67856
+        }
+      }
+    },
+    "cv2-detector-comparison": {
+      "zip": "cv2-detector-comparison.zip",
+      "size": 592637,
+      "sha256": "b553cf7189a05de2725859d598d04b385a0181d9c63d34c49a3e8a4ef3ae5010",
+      "files": 106,
+      "raw_bytes": 1965768,
+      "entries": {
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/comparison.json": {
+          "sha256": "c44c9fe9cc8d8125aca85fb48f94c64f40316bcdb220456d2dd331cf22ba1c29",
+          "bytes": 15118
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/image.json": {
+          "sha256": "6219ca4374643a960dce934c47e4555719cfa5f44469fe197be3ebbcfafcd8c8",
+          "bytes": 2968
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/empty_000.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/empty_020.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/empty_040.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/empty_059.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/exit_return_300.png": {
+          "sha256": "8c7e461eebb0b59c9c5d0d7ea5638bc77c2b8ce6e1dab6057eb6c1153da93434",
+          "bytes": 7554
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/exit_return_320.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/exit_return_340.png": {
+          "sha256": "3620a074d2f0767cfc862e94c17ede4938d7bcdd9334c314cc7d9b433f89ad8f",
+          "bytes": 6355
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/exit_return_359.png": {
+          "sha256": "6ff1ed89d45d24284d5472ea3924c6c3d7b88f041b881e5cb3f503702e55e27d",
+          "bytes": 6925
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/frames.json": {
+          "sha256": "eff304ae0eba4d49bf13e3b94f0b1432958a951078c7e5eb3a6250c23b33358b",
+          "bytes": 337570
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/partial_occlusion_240.png": {
+          "sha256": "7f6766f75c0abd909fde73e3b8e96eb2c7bee7eb05c6ed17c63c28eeb9dbf2f8",
+          "bytes": 7036
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/partial_occlusion_260.png": {
+          "sha256": "0a5537befe069aaa45fbf6793851e2addd44e66895b0824b52c58e0dc11ad749",
+          "bytes": 3492
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/partial_occlusion_280.png": {
+          "sha256": "92428675979cc3c4de49ae07791157365176249df18750083cf26f7629d9d853",
+          "bytes": 5530
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/partial_occlusion_299.png": {
+          "sha256": "8f996ba40899be77c08a2b0aadc7e863911d46940e0681195b4875a9d8b5e90a",
+          "bytes": 7466
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/single_far_back_120.png": {
+          "sha256": "982b3bd287b6618afe87ba2d40ede7b675b0e668516ad83e368a87074ba0723c",
+          "bytes": 5647
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/single_far_back_140.png": {
+          "sha256": "19ba1a7f37bbca993f340393598479aa4e07c51e83ce077bf94b20368c769f60",
+          "bytes": 5578
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/single_far_back_160.png": {
+          "sha256": "2d142fd955d6b2cf3a9f377362b56665d097df438e7f8940ad1f285baa8268a1",
+          "bytes": 5388
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/single_far_back_179.png": {
+          "sha256": "75aff6bb654ad13b210bc142d2399d9816cef1cbe6ead6c15620f75a71ac157b",
+          "bytes": 5310
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/single_front_060.png": {
+          "sha256": "44a208aed8281e11056a96d132a5a99b031b273f040751be22d1873c1ff68cce",
+          "bytes": 7831
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/single_front_080.png": {
+          "sha256": "2f5050bd353c83464d8bb76130aa69cf7eb0baa90ee7e7255623d304e82ebec3",
+          "bytes": 7846
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/single_front_100.png": {
+          "sha256": "a93b299dc54327e491d816cae0880701a00b0ed9bae8b47cc3549151321da839",
+          "bytes": 7851
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/single_front_119.png": {
+          "sha256": "db9fb1ade7aee4fce3c748ed2892400c4a068a77a63eff013e45f4c27d4ab929",
+          "bytes": 7933
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/summary.json": {
+          "sha256": "2862aa54d1240f3ed222decc0e2c0a46dd77ac358b1af93cf9be80df4ebb5226",
+          "bytes": 2631
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/two_crossing_180.png": {
+          "sha256": "7284a6c667c2ee7044d38af2b9afdc47b0428becbc0af54f57747721e2fbe306",
+          "bytes": 9610
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/two_crossing_200.png": {
+          "sha256": "5d8e701d8bacca01805b695243c9600ceeefefb6b473a3685e2bf39d1765a0a4",
+          "bytes": 9131
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/two_crossing_220.png": {
+          "sha256": "a5b6ea0e63bfd091ebdfb783119f9396ce6cc8dd3df7b05b41bd83dd0cb69e9a",
+          "bytes": 10065
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26m/two_crossing_239.png": {
+          "sha256": "7d7b811295416527976b1e33a862d0619fe40b20fede718135ddcd9c5ddfd74a",
+          "bytes": 10083
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/empty_000.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/empty_020.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/empty_040.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/empty_059.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/exit_return_300.png": {
+          "sha256": "8c7e461eebb0b59c9c5d0d7ea5638bc77c2b8ce6e1dab6057eb6c1153da93434",
+          "bytes": 7554
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/exit_return_320.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/exit_return_340.png": {
+          "sha256": "24ab6efbeb95a184dd5c2433d03fb4af95baa13f8e4e46c73fcf1595afaded5b",
+          "bytes": 6233
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/exit_return_359.png": {
+          "sha256": "fe8b85835f3d972317bc94444b14e5e13d742bab3691d3c0a22fabb71aeb445e",
+          "bytes": 6963
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/frames.json": {
+          "sha256": "40e478741e8f3fdc95cc9b9e00649caff796e43b33e9d9e1315b7b0528933c03",
+          "bytes": 321016
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/partial_occlusion_240.png": {
+          "sha256": "078c3c84ffecb71b36560517d971bd727582a50cb87c453ca01356c2b79ec38f",
+          "bytes": 7250
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/partial_occlusion_260.png": {
+          "sha256": "0a5537befe069aaa45fbf6793851e2addd44e66895b0824b52c58e0dc11ad749",
+          "bytes": 3492
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/partial_occlusion_280.png": {
+          "sha256": "b09c4d7ec37639bf75fdd078c3149382fc5aafbb968fd4f654e4c17df041a6a5",
+          "bytes": 5530
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/partial_occlusion_299.png": {
+          "sha256": "8d33cf85c846f5b79618cc8a149b93530aa59cf9bb0ab6f4e42047d13802bf20",
+          "bytes": 7643
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/single_far_back_120.png": {
+          "sha256": "b006d882b48687c21320072b55d49b369911df5605d44301f42498b88f308fe5",
+          "bytes": 5773
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/single_far_back_140.png": {
+          "sha256": "3d807d97a8bb69c75fa0aaf37903c5a4aa35159303414821c72ad61c071d022d",
+          "bytes": 5588
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/single_far_back_160.png": {
+          "sha256": "6cdbc6bcfe25916dbb93242b33e453e53d7a7982fe87e66c5764723c1c5348c1",
+          "bytes": 5496
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/single_far_back_179.png": {
+          "sha256": "75aff6bb654ad13b210bc142d2399d9816cef1cbe6ead6c15620f75a71ac157b",
+          "bytes": 5310
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/single_front_060.png": {
+          "sha256": "d20ad95cee522f12e66a6355938ac62d75dc5b1fcff6b886dca1ec2ffd31958c",
+          "bytes": 8010
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/single_front_080.png": {
+          "sha256": "2f5050bd353c83464d8bb76130aa69cf7eb0baa90ee7e7255623d304e82ebec3",
+          "bytes": 7846
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/single_front_100.png": {
+          "sha256": "9205f367285d0eaf0b432ab52259aa045321a6d2be52a48bf90af3d100554aab",
+          "bytes": 7823
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/single_front_119.png": {
+          "sha256": "db9fb1ade7aee4fce3c748ed2892400c4a068a77a63eff013e45f4c27d4ab929",
+          "bytes": 7933
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/summary.json": {
+          "sha256": "cb1e613cfe6604e3683e5a69f78442c696f659f9b3a7ae3ed3414c22127fe057",
+          "bytes": 2635
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/two_crossing_180.png": {
+          "sha256": "b8abfc2e33c8240d4c9691bd8f9f00fc67120c3a306f33afb7fffa43f04ba80e",
+          "bytes": 9799
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/two_crossing_200.png": {
+          "sha256": "5ba1b81e1915f7757fcdff0a89fe2bdf4dc6ba544491858fea196415612d68e8",
+          "bytes": 9169
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/two_crossing_220.png": {
+          "sha256": "7655f8b0f4bbff1b56170ddb9ae4ba09794ad6b549cd07aba2ee626472238b69",
+          "bytes": 10190
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26n/two_crossing_239.png": {
+          "sha256": "a7050bffb5bd3964ab4c34cb2e7a2288b1fecfd181f39bfd369ef270a497cecd",
+          "bytes": 10770
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/empty_000.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/empty_020.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/empty_040.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/empty_059.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/exit_return_300.png": {
+          "sha256": "8c7e461eebb0b59c9c5d0d7ea5638bc77c2b8ce6e1dab6057eb6c1153da93434",
+          "bytes": 7554
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/exit_return_320.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/exit_return_340.png": {
+          "sha256": "24ab6efbeb95a184dd5c2433d03fb4af95baa13f8e4e46c73fcf1595afaded5b",
+          "bytes": 6233
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/exit_return_359.png": {
+          "sha256": "19a314f340c4edc8ed4beeb09ee9253000c14c7d754d64ab87f5dec293438844",
+          "bytes": 6949
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/frames.json": {
+          "sha256": "61334e2dd41048242d0d239521d02cbb0cb4aebdae010b990cd680c83d6a5092",
+          "bytes": 337654
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/partial_occlusion_240.png": {
+          "sha256": "c6848b950e3fc590ffd92c085d7542178535f1d5b7c63f49ec84d443df76b266",
+          "bytes": 7046
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/partial_occlusion_260.png": {
+          "sha256": "0a5537befe069aaa45fbf6793851e2addd44e66895b0824b52c58e0dc11ad749",
+          "bytes": 3492
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/partial_occlusion_280.png": {
+          "sha256": "a039929773a1a744ba1274199e3e9647f4ec4e283bd7fe064e444134bc1788d7",
+          "bytes": 5519
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/partial_occlusion_299.png": {
+          "sha256": "8f996ba40899be77c08a2b0aadc7e863911d46940e0681195b4875a9d8b5e90a",
+          "bytes": 7466
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/single_far_back_120.png": {
+          "sha256": "75a2757a9f527a407a424ad80e0c28902fb53c4738eaf6c219170661f274cf88",
+          "bytes": 5662
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/single_far_back_140.png": {
+          "sha256": "6b5662b2d3d1647eca63f934d0e2862d70115ded8a905963591dbeef3eabd31d",
+          "bytes": 5596
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/single_far_back_160.png": {
+          "sha256": "2d142fd955d6b2cf3a9f377362b56665d097df438e7f8940ad1f285baa8268a1",
+          "bytes": 5388
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/single_far_back_179.png": {
+          "sha256": "75aff6bb654ad13b210bc142d2399d9816cef1cbe6ead6c15620f75a71ac157b",
+          "bytes": 5310
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/single_front_060.png": {
+          "sha256": "44a208aed8281e11056a96d132a5a99b031b273f040751be22d1873c1ff68cce",
+          "bytes": 7831
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/single_front_080.png": {
+          "sha256": "2f5050bd353c83464d8bb76130aa69cf7eb0baa90ee7e7255623d304e82ebec3",
+          "bytes": 7846
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/single_front_100.png": {
+          "sha256": "a93b299dc54327e491d816cae0880701a00b0ed9bae8b47cc3549151321da839",
+          "bytes": 7851
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/single_front_119.png": {
+          "sha256": "db9fb1ade7aee4fce3c748ed2892400c4a068a77a63eff013e45f4c27d4ab929",
+          "bytes": 7933
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/summary.json": {
+          "sha256": "35d222a4d4c4b4f8fc00c8b5e16ff10c86986863052320ef01ee93adb078145b",
+          "bytes": 2657
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/two_crossing_180.png": {
+          "sha256": "1aa3b46121ac5b949cfd6e0517243171d7f927820c50007e88f6f30ef7ff84c2",
+          "bytes": 9628
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/two_crossing_200.png": {
+          "sha256": "5d8e701d8bacca01805b695243c9600ceeefefb6b473a3685e2bf39d1765a0a4",
+          "bytes": 9131
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/two_crossing_220.png": {
+          "sha256": "88890a4b13506a4c814fbef6855cbcce5a3187063d414e0f3eb477c7c2d0d89a",
+          "bytes": 9832
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolo26s/two_crossing_239.png": {
+          "sha256": "77f6b2f5c5b247d637c61f2df16b52c1a6b63b0e48c62a4f4c9e6d0bd30cc3fa",
+          "bytes": 10095
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/empty_000.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/empty_020.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/empty_040.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/empty_059.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/exit_return_300.png": {
+          "sha256": "ed39d6cc678f9c637dedab191c841cc1f72a180fb0082b8aad80b01e4a80d9af",
+          "bytes": 7864
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/exit_return_320.png": {
+          "sha256": "8ff4aef01b84026e05ffd918e9a4f1a026a60858b57ab03f47af9ce614344b88",
+          "bytes": 2585
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/exit_return_340.png": {
+          "sha256": "a51bff26f2860cd9e0907093dc22b6691e8984e8a355ac0390b64160e7ffc798",
+          "bytes": 6397
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/exit_return_359.png": {
+          "sha256": "36c1b2b57bbbeecb08e3b93ae88a792365c15933d7a635975b16e74e227a1610",
+          "bytes": 7420
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/frames.json": {
+          "sha256": "b1891c8f597130d60580377202d51db3bb80208345f50a9a7c6b4cf26a180581",
+          "bytes": 335527
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/partial_occlusion_240.png": {
+          "sha256": "1fec1c34f131328e5ea9279dc2c6018996ecb832376b17c3d76e513b1e851690",
+          "bytes": 7607
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/partial_occlusion_260.png": {
+          "sha256": "0a5537befe069aaa45fbf6793851e2addd44e66895b0824b52c58e0dc11ad749",
+          "bytes": 3492
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/partial_occlusion_280.png": {
+          "sha256": "0015dff3bc6b379b8251bd339510a67ff8aecb08f8494f860eb36186ef38d2c4",
+          "bytes": 5685
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/partial_occlusion_299.png": {
+          "sha256": "7c2296c849001a5ebf1fe1f38add50fc2df37399dbf1f0c5938b1cf76c60937c",
+          "bytes": 8130
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/single_far_back_120.png": {
+          "sha256": "b006d882b48687c21320072b55d49b369911df5605d44301f42498b88f308fe5",
+          "bytes": 5773
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/single_far_back_140.png": {
+          "sha256": "80fb85ced20baa401fd7a1dbd786512d5469f9593f92957f89981a66845c6352",
+          "bytes": 5469
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/single_far_back_160.png": {
+          "sha256": "2d142fd955d6b2cf3a9f377362b56665d097df438e7f8940ad1f285baa8268a1",
+          "bytes": 5388
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/single_far_back_179.png": {
+          "sha256": "73e6238ee1f46488f06fd3c06dbc31bde93e5cea537a4c92e85d44a20a87ec9a",
+          "bytes": 5340
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/single_front_060.png": {
+          "sha256": "66a34b02ab8f2401ad307cead220657bc1f3d576ede76e22a19e7a2a11348e52",
+          "bytes": 8033
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/single_front_080.png": {
+          "sha256": "c53640cf9f04a7991b194de8640e38fc11e02fb599c656326307fc9606902f69",
+          "bytes": 8042
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/single_front_100.png": {
+          "sha256": "8b047fa7b6c5d0cf940830fc2acc78c6ed5e0ccd725a58fd71c14d1c59ede909",
+          "bytes": 8153
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/single_front_119.png": {
+          "sha256": "daf9220cedaddfd373f4b19e37871a7ac5a15894430120e46e31994a9f407e4e",
+          "bytes": 8087
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/summary.json": {
+          "sha256": "cd45fb15e636beea7e4d6f75a84255ff3e59e5a87900374793bffadfe746bc22",
+          "bytes": 2630
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/two_crossing_180.png": {
+          "sha256": "c044ef3355a723091b331ffb5d491d0dbce3e7f1beb046e61d842478b6d99bfb",
+          "bytes": 10251
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/two_crossing_200.png": {
+          "sha256": "b83df48779e0d9703f6d0293b6e6633c6d4464d463e56711264358f25dd05d59",
+          "bytes": 9798
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/two_crossing_220.png": {
+          "sha256": "6dcdec1b49e3a24f0b91bc8dff3c97ab21fdd63f5f30f2ff7a279a0d867f16fc",
+          "bytes": 10755
+        },
+        "runs/model_comparison_20261111T200005Z_Yp6VBn/yolov8n/two_crossing_239.png": {
+          "sha256": "0999e23093d6cdf6e1002dead50956b62fd936706ab6c7e058f1370a98159dc0",
+          "bytes": 10613
         }
       }
     }
