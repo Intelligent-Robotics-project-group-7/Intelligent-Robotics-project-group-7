@@ -29,7 +29,7 @@ def start(context):
     perception = IncludeLaunchDescription(
         PythonLaunchDescriptionSource('/group7_vision_tools/perception_only.launch.py'),
         launch_arguments={**{name: LaunchConfiguration(name) for name in
-                             ('cv_dir', 'max_fps', 'threads')},
+                             ('cv_dir', 'max_fps', 'threads', 'vision_mode')},
                           'tracking': 'true', 'model': 'yolo26n'}.items())
     automatic = ExecuteProcess(
         cmd=[sys.executable, '/group7_vision_tools/auto_rescue_target.py',
@@ -43,5 +43,6 @@ def generate_launch_description():
         DeclareLaunchArgument('cv_dir', default_value='/workspace'),
         DeclareLaunchArgument('max_fps', default_value='3'),
         DeclareLaunchArgument('threads', default_value='2'),
+        DeclareLaunchArgument('vision_mode', default_value='depth', choices=['depth', 'mlp']),
         OpaqueFunction(function=start),
     ])

@@ -36,7 +36,7 @@ def positive_integer(value):
     return number
 
 
-def build_run(options, environment, cid_file, token):
+def build_run(options, environment, cid_file, token, *, vision_mode='depth'):
     """ZH: 用参数列表构造 Docker 命令，挂载现有模型与只读启动工具。
     EN: Construct an argv command mounting existing models and read-only launch tools.
     """
@@ -79,7 +79,7 @@ def build_run(options, environment, cid_file, token):
         '--mount', f'type=bind,src={(share / "launch/vision_inside.launch.py").resolve()},dst=/group7_bringup/vision_inside.launch.py,readonly',
         '--mount', f'type=bind,src={dds},dst=/group7_cyclonedds.xml,readonly',
         options.image, 'bash', '-c', shell, 'group7-vision',
-        f'max_fps:={options.max_fps}', f'threads:={options.threads}',
+        f'max_fps:={options.max_fps}', f'threads:={options.threads}', f'vision_mode:={vision_mode}',
     ]
 
 
@@ -105,6 +105,7 @@ def main(args=None):
     parser.add_argument('--container', default=os.environ.get('GROUP7_VISION_CONTAINER', 'group7-vision'))
     parser.add_argument('--max-fps', type=positive_integer, default=3)
     parser.add_argument('--threads', type=positive_integer, default=2)
+    parser.add_argument('--vision-mode', choices=('depth', 'mlp'), default='depth')
     options = parser.parse_args(args)
     if os.name != 'posix':
         raise RuntimeError('Run Docker perception inside the Ubuntu VM')
@@ -128,7 +129,7 @@ def main(args=None):
     try:
         with tempfile.TemporaryDirectory(prefix='group7_vision_') as directory:
             cid_file = Path(directory) / 'container.id'
-            arguments = build_run(options, os.environ, cid_file, token)
+            arguments = build_run(options, os.environ, cid_file, token, vision_mode=options.vision_mode)
             process = subprocess.Popen(arguments, start_new_session=True)
             try:
                 while process.poll() is None and not stopping:

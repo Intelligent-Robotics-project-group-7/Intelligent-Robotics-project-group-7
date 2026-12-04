@@ -37,7 +37,7 @@ DEFAULTS = {
     'world_file': '', 'gui': 'true', 'rviz': 'false', 'software_render': 'true',
     'lidar_fallback': 'auto', 'startup_timeout_s': '600.0',
     'x': '0.0', 'y': '0.0', 'z': '0.0', 'yaw': '0.0',
-    'max_fps': '3', 'threads': '2', 'target_response': 'hold',
+    'max_fps': '3', 'threads': '2', 'vision_mode': 'depth', 'target_response': 'hold',
     'require_recording_ack': 'true', 'goal_timeout_s': '600.0',
     'mission_timeout_s': '3600.0', 'require_vision': 'true',
     'start_platform': 'true', 'start_vision': 'true', 'start_mission': 'true',
@@ -45,7 +45,7 @@ DEFAULTS = {
 OPTIONS = {
     'platform': ('world_file', 'gui', 'rviz', 'software_render', 'lidar_fallback',
                  'startup_timeout_s', 'x', 'y', 'z', 'yaw'),
-    'vision': ('max_fps', 'threads'),
+    'vision': ('max_fps', 'threads', 'vision_mode'),
     'mission': ('startup_timeout_s', 'target_response', 'require_recording_ack',
                 'goal_timeout_s', 'mission_timeout_s', 'require_vision'),
 }
@@ -219,7 +219,8 @@ def start_vision(context):
     process = ExecuteProcess(
         cmd=[sys.executable, '-m', 'group7_bringup.docker_vision',
              '--workspace', str(root), '--share', str(share('group7_bringup')),
-             '--max-fps', str(fps), '--threads', str(threads)],
+             '--max-fps', str(fps), '--threads', str(threads),
+             '--vision-mode', value(context, 'vision_mode')],
         output='screen', sigterm_timeout='40', sigkill_timeout='5')
     # ZH: Docker 监管程序不是 ROS 节点，不向它注入 ROS 专用参数。
     # EN: The Docker supervisor is not a ROS node and must not receive ROS-only arguments.
@@ -267,7 +268,9 @@ def description(mode):
         names = list(DEFAULTS)
     else:
         names = ['workspace', *OPTIONS[mode]]
-    declarations = [DeclareLaunchArgument(name, default_value=DEFAULTS[name]) for name in names]
+    declarations = [DeclareLaunchArgument(name, default_value=DEFAULTS[name],
+                                          choices=['depth', 'mlp'] if name == 'vision_mode' else None)
+                    for name in names]
     function = {'platform': start_platform, 'vision': start_vision,
                 'mission': start_mission, 'rescue': start_rescue}[mode]
     return LaunchDescription([*declarations, OpaqueFunction(function=function)])
