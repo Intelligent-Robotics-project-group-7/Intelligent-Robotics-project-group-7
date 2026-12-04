@@ -14,6 +14,7 @@ def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time')
     params_file = LaunchConfiguration('params_file')
     use_synthetic_map = LaunchConfiguration('use_synthetic_map')
+    publish_map_to_odom = LaunchConfiguration('publish_map_to_odom')
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -31,6 +32,11 @@ def generate_launch_description():
             default_value='false',
             description='If true, use a built-in box map instead of /map',
         ),
+        DeclareLaunchArgument(
+            'publish_map_to_odom',
+            default_value='false',
+            description='If true, publish map -> odom from the PF pose (SLAM must be off)',
+        ),
         Node(
             package='localisation_mapping',
             executable='particle_filter_node',
@@ -41,6 +47,7 @@ def generate_launch_description():
                 {
                     'use_sim_time': use_sim_time,
                     'use_synthetic_map': use_synthetic_map,
+                    'publish_map_to_odom': publish_map_to_odom,
                 },
             ],
         ),

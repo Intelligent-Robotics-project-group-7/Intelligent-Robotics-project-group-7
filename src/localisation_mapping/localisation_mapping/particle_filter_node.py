@@ -2,26 +2,15 @@
 
 from __future__ import annotations
 
-import numpy as np
-import rclpy
-from geometry_msgs.msg import Pose, PoseArray, PoseWithCovarianceStamped
-from nav_msgs.msg import OccupancyGrid, Odometry
-from rcl_interfaces.msg import ParameterDescriptor
-from rclpy.duration import Duration
-from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
-from rclpy.node import Node
-from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
-from rclpy.qos import qos_profile_sensor_data
-from rclpy.time import Time
-from sensor_msgs.msg import LaserScan
-from tf2_ros import Buffer, TransformException, TransformListener
-
+from geometry_msgs.msg import (
+    Pose, PoseArray, PoseWithCovarianceStamped, TransformStamped)
+from localisation_mapping.odom_baseline import map_to_odom
 from localisation_mapping.pf_core import (
-    LikelihoodField,
-    ParticleFilter,
     create_particles,
     create_uniform_particles,
+    LikelihoodField,
     make_box_occupancy,
+    ParticleFilter,
 )
 from localisation_mapping.pf_ros_utils import (
     accumulate_odometry,
@@ -33,6 +22,19 @@ from localisation_mapping.pf_ros_utils import (
     quaternion_from_yaw,
     scan_to_ranges_angles,
 )
+from nav_msgs.msg import OccupancyGrid, Odometry
+import numpy as np
+from rcl_interfaces.msg import ParameterDescriptor
+import rclpy
+from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
+from rclpy.duration import Duration
+from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.qos import qos_profile_sensor_data
+from rclpy.time import Time
+from sensor_msgs.msg import LaserScan
+from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
 
 
 class ParticleFilterNode(Node):
@@ -86,6 +88,12 @@ class ParticleFilterNode(Node):
         declare('publish_particles', True)
         declare('rng_seed', -1)
 
+        # Closed-loop mode: publish map -> odom from the PF pose so Nav2 uses it
+        # Only one node may publish map -> odom, so SLAM Toolbox must be off
+        declare('publish_map_to_odom', False)
+        declare('odom_frame', 'odom')
+        declare('map_to_odom_rate_hz', 20.0)
+
         def param(name):
             return self.get_parameter(name).value
 
@@ -117,6 +125,8 @@ class ParticleFilterNode(Node):
         )
         self.use_synthetic_map = bool(param('use_synthetic_map'))
         self.publish_particles = bool(param('publish_particles'))
+        self.publish_map_to_odom = bool(param('publish_map_to_odom'))
+        self.odom_frame = str(param('odom_frame'))
         seed = int(param('rng_seed'))
         self.rng = np.random.default_rng(None if seed < 0 else seed)
 
@@ -149,6 +159,19 @@ class ParticleFilterNode(Node):
             qos_profile_sensor_data)
         self.create_subscription(
             OccupancyGrid, str(param('map_topic')), self.map_callback, map_qos)
+
+        # Latest map -> odom as (x, y, yaw); republished by a timer for Nav2
+        self.map_to_odom_pose = None
+        if self.publish_map_to_odom:
+            rate = max(1.0, float(param('map_to_odom_rate_hz')))
+            self.tf_broadcaster = TransformBroadcaster(self)
+            self.map_to_odom_group = MutuallyExclusiveCallbackGroup()
+            self.create_timer(
+                1.0 / rate, self._publish_map_to_odom,
+                callback_group=self.map_to_odom_group)
+            self.get_logger().info(
+                f'Publishing {self.map_frame} -> {self.odom_frame} from the '
+                'particle filter; SLAM Toolbox must not publish it')
 
         if self.use_synthetic_map:
             self._init_synthetic_map(
@@ -307,8 +330,47 @@ class ParticleFilterNode(Node):
         mean, cov = self.filter.estimate()
         stamp = msg.header.stamp
         self._publish_pose(mean, cov, stamp)
+        if self.publish_map_to_odom:
+            self._update_map_to_odom(mean, stamp)
         if self.publish_particles:
             self._publish_particles(stamp)
+
+    def _update_map_to_odom(self, mean, stamp):
+        # map -> odom = (PF pose of base_link in map) * inverse(base_link in odom)
+        # Both poses are taken at the scan time so they describe the same instant
+        base_frame = self.base_frame.lstrip('/')
+        odom_frame = self.odom_frame.lstrip('/')
+        try:
+            transform = self.tf_buffer.lookup_transform(
+                odom_frame, base_frame, Time.from_msg(stamp),
+                timeout=self.tf_timeout)
+        except TransformException as exc:
+            self.get_logger().warn(
+                f'No TF {odom_frame} <- {base_frame} at scan time: {exc}',
+                throttle_duration_sec=5.0)
+            return
+        odom_base = planar_pose_from_transform(transform)
+        self.map_to_odom_pose = map_to_odom(
+            (float(mean[0]), float(mean[1]), float(mean[2])), odom_base)
+
+    def _publish_map_to_odom(self):
+        # Timer: keep the transform flowing between PF updates so Nav2 never starves
+        if self.map_to_odom_pose is None:
+            return
+        x, y, yaw = self.map_to_odom_pose
+        qx, qy, qz, qw = quaternion_from_yaw(yaw)
+        out = TransformStamped()
+        out.header.stamp = self.get_clock().now().to_msg()
+        out.header.frame_id = self.map_frame
+        out.child_frame_id = self.odom_frame
+        out.transform.translation.x = x
+        out.transform.translation.y = y
+        out.transform.translation.z = 0.0
+        out.transform.rotation.x = qx
+        out.transform.rotation.y = qy
+        out.transform.rotation.z = qz
+        out.transform.rotation.w = qw
+        self.tf_broadcaster.sendTransform(out)
 
     def _publish_pose(self, mean, cov, stamp):
         msg = PoseWithCovarianceStamped()
@@ -359,7 +421,7 @@ def main(args=None):
     node = ParticleFilterNode()
     # TF subscriptions have their own callback group. Keep filter callbacks
     # serial while TF can still arrive during a scan's bounded lookup.
-    executor = MultiThreadedExecutor(num_threads=2)
+    executor = MultiThreadedExecutor(num_threads=3)
     executor.add_node(node)
     try:
         executor.spin()

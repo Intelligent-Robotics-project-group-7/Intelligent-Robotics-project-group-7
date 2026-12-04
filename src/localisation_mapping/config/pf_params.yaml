@@ -43,3 +43,9 @@ particle_filter_node:
 
     publish_particles: true
     rng_seed: -1
+
+    # Closed-loop mode: the PF publishes map -> odom so Nav2 navigates on the PF pose
+    # Leave false when SLAM Toolbox is running, only one node may publish map -> odom
+    publish_map_to_odom: false
+    odom_frame: odom
+    map_to_odom_rate_hz: 20.0

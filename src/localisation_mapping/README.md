@@ -70,7 +70,15 @@ localisation_mapping/
 ├── localisation_mapping/
 │   ├── __init__.py
 │   ├── occupancy_grid_mapper.py
-│   └── pf_core.py
+│   ├── particle_filter_node.py
+│   ├── pf_core.py
+│   ├── pf_ros_utils.py
+│   ├── localisation_logger.py
+│   ├── pose_odom_node.py
+│   ├── odom_baseline.py
+│   ├── match_logs.py
+│   ├── start_check.py
+│   └── metrics.py
 ├── maps/
 │   ├── group7_final.pgm
 │   └── group7_final.yaml
@@ -462,6 +470,128 @@ odometry-only and particle filter comparisons.
 Only one component should publish the `map → odom` transform
 during each localisation experiment.
 
+## Localisation Evaluation Tools
+
+These tools compare the particle filter (PF) and an odometry-only
+baseline against the simulator's ground truth.
+
+| Tool | Input | Output |
+|---|---|---|
+| `pose_odom_node` | `/odom` | `/pose_odom`, the odometry-only pose in the `map` frame |
+| `localisation_logger` | `/pose_pf`, `/pose_odom`, `/sim_ground_truth_pose` | Raw CSV in `~/group7_logs/` |
+| `start_check` | Raw CSV | Pass or fail report on the starting pose |
+| `match_logs` | Raw CSV | Matched CSV, one row per PF estimate |
+| `metrics` | Matched CSV | Position and heading error tables |
+
+### Terminal Setup
+
+In each new terminal:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source <your group environment script>   # group7_env.sh
+export PYTHONPATH=~/ros2_ws/src/Intelligent-Robotics-project-group-7/src/localisation_mapping:$PYTHONPATH
+```
+
+`PYTHONPATH` must point to the folder that contains `setup.py`.
+
+### Live Run Order
+
+Keep the robot at the spawn point until the logger and the
+baseline are both running.
+
+1. Start the simulator and spawn the robot, as above.
+2. Start the saved map with the Nav2 map server, using
+   `maps/group7_final.yaml`. The PF needs `/map` to start.
+3. Start the particle filter:
+
+   ```bash
+   ros2 launch localisation_mapping particle_filter.launch.py
+   ```
+
+4. Start the odometry baseline:
+
+   ```bash
+   python3 -m localisation_mapping.pose_odom_node
+   ```
+
+   Its log should report the odometry origin once the first
+   odometry message arrives.
+
+5. Start the logger:
+
+   ```bash
+   python3 -m localisation_mapping.localisation_logger
+   ```
+
+   It writes to `~/group7_logs/` by default. Stop it with Ctrl+C.
+   If it warns that it can't find the ground-truth entry, restart
+   it with the name listed in the warning:
+
+   ```bash
+   python3 -m localisation_mapping.localisation_logger \
+     --ros-args -p ground_truth_child_frame:=<name>
+   ```
+
+6. Check the start, match and score the run:
+
+   ```bash
+   python3 -m localisation_mapping.start_check ~/group7_logs/<file>.csv
+   python3 -m localisation_mapping.match_logs ~/group7_logs/<file>.csv matched.csv --tolerance 0.05
+   python3 -m localisation_mapping.metrics matched.csv --align-start
+   ```
+
+`start_check` must pass before the other results are used. Its
+exit codes are 0 for pass, 1 for a start offset over the limits,
+and 2 for missing data or no ground truth.
+
+## Closed-Loop Navigation Mode
+
+By default the particle filter only publishes `/pose_pf`, so
+Nav2 navigates on whatever pose SLAM Toolbox provides. For
+closed-loop runs the PF can instead supply the `map → odom`
+transform, so Nav2 drives the robot on the PF's pose.
+
+Exactly one node may publish `map → odom` in a run:
+
+| Run | Publisher of `map → odom` | How |
+|---|---|---|
+| Mapping / SLAM-driven | SLAM Toolbox | default, nothing to set |
+| PF-driven | `particle_filter_node` | `publish_map_to_odom:=true`, SLAM Toolbox **off** |
+| Odometry-only | `pose_odom_node` | `publish_map_to_odom:=true`, SLAM Toolbox and the PF's option **off** |
+
+PF-driven run, with the saved map served on `/map`:
+
+```bash
+ros2 launch localisation_mapping particle_filter.launch.py \
+  publish_map_to_odom:=true
+```
+
+Set `initial_pose_x/y/yaw` in `config/pf_params.yaml` (or in a
+copy passed with `params_file:=<path>`) to the robot's real spawn
+pose in the map. The PF can only correct drift from a start it
+roughly knows.
+
+Odometry-only run (a fixed `map → odom` at the start pose):
+
+```bash
+python3 -m localisation_mapping.pose_odom_node --ros-args \
+  -p publish_map_to_odom:=true \
+  -p initial_pose_x:=<x> -p initial_pose_y:=<y> -p initial_pose_yaw:=<yaw>
+```
+
+The PF-driven transform is republished at `map_to_odom_rate_hz`
+(default 20 Hz) so Nav2 always has a recent transform between
+PF updates. The odometry-only transform is static. Check which
+publisher is active with:
+
+```bash
+ros2 run tf2_ros tf2_echo map odom
+```
+
+If the transform jumps or flickers, a second publisher (usually
+SLAM Toolbox) is still running.
+
 ## Troubleshooting
 
 ### Package Not Found
@@ -530,5 +660,7 @@ When running inside a virtual machine:
 - [x] Final occupancy-grid generation.
 - [x] Saving and storing the final map.
 - [ ] Integration of the final map with particle filter localisation.
+- [x] Localisation evaluation tools (logger, matching, start check, metrics).
+- [ ] Live start-pose alignment check on the simulator.
 - [ ] Quantitative localisation performance evaluation.
 - [ ] Full autonomous search-and-rescue mission evaluation.
