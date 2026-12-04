@@ -427,6 +427,10 @@ Wait for the model to load and report `Activated`. This command uses the existin
 
 `perception_only.launch.py` provides detection, depth estimation and tracking. Automatic `map`-frame target handoff is started separately in the next terminal.
 
+需要用模式 2 时，在上面的 `run` 命令末尾加 `vision_mode:=mlp`。它用 YOLO26x-Pose 和 OAK-D 深度估计人物在 `base_link` 下的 XY。MLP 原始权重和运行权重都在 [model_weights](src/robot-CV/model_weights)，姿态模型准备和独立启动方式见 [MLP 使用说明](src/robot-CV/docs/oakd_mlp_mode.md)。
+
+For mode 2, append `vision_mode:=mlp` to the `run` command above. It estimates the person's `base_link` XY position from YOLO26x-Pose keypoints and OAK-D depth. Both MLP weight files are in [model_weights](src/robot-CV/model_weights). See the [MLP setup notes](src/robot-CV/docs/oakd_mlp_mode.md) for the pose model and launch options.
+
 ### 6.6 终端 5：自动目标交接，在容器内执行 / Terminal 5: automatic target handoff inside the container
 
 先在 Ubuntu 主机执行：

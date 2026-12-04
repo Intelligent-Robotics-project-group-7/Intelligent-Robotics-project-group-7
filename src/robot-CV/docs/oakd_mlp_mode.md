@@ -29,8 +29,9 @@ existing tracking threshold requires at least 8 of 17 joints for handoff.
 The Pose plugin publishes joints down to confidence 0.0001. The adapter and
 localizer apply the usual 0.25 confidence cutoff to person boxes.
 
-The bundled arrays are an inference export of `balanced119_near_weighted.pt`
-(seed 44, SHA-256 `b0022a8d695259b4de1cc1bdb8e920405cf1d062880641972099d4b1a1d`).
+The bundled arrays are an inference export of the original
+[`balanced119_near_weighted.pt`](../model_weights/balanced119_near_weighted.pt)
+(seed 44, SHA-256 `b0022a8d695259b4de1cc1bdb8e920405cf1d062880641972099d4b1a1d28927`).
 This candidate was selected by validation loss on the native Gazebo OAK-D
 640 × 480 training run. At other camera resolutions, the node uses each
 image's native dimensions and intrinsics.
