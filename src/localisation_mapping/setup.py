@@ -19,11 +19,23 @@ setup(
         ),
         (
             'share/' + package_name + '/launch',
-            ['launch/slam_mapping.launch.py', 'launch/particle_filter.launch.py']
+            [
+                'launch/slam_mapping.launch.py',
+                'launch/particle_filter.launch.py',
+                'launch/trial_localisation.launch.py',
+            ]
         ),
         (
             'share/' + package_name + '/config',
-            ['config/slam_params.yaml', 'config/pf_params.yaml']
+            [
+                'config/slam_params.yaml',
+                'config/pf_params.yaml',
+                'config/slam_localisation.yaml',
+            ]
+        ),
+        (
+            'share/' + package_name + '/maps',
+            ['maps/group7_final.yaml', 'maps/group7_final.pgm']
         ),
     ],
 

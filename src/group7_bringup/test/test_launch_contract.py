@@ -165,6 +165,53 @@ class ContractTests(unittest.TestCase):
                    and str(action.args[0].args[0]).endswith('navigation.launch.py'))
         self.assertEqual(dict(nav.kwargs['launch_arguments'])['start_mission'], 'false')
 
+    def platform_following_actions(self, **overrides):
+        # Actions started once the scan is ready, for the given launch values
+        self.context.values.update(overrides)
+        with patch.object(support, 'share', lambda package: self.root / package), \
+                patch.object(support, 'check_navigation_configuration', lambda: action_types['LogInfo'](msg='checked')):
+            actions = support.start_platform(self.context)
+            handler = next(action for action in actions if type(action).__name__ == 'RegisterEventHandler'
+                           and action.args[0].kwargs['target_action'].kwargs.get('executable') == 'wait_ready')
+            return handler.args[0].kwargs['on_exit'](NS(returncode=0), self.context)
+
+    @staticmethod
+    def includes(actions):
+        return {Path(str(action.args[0].args[0])).name: dict(action.kwargs['launch_arguments'])
+                for action in actions if type(action).__name__ == 'IncludeLaunchDescription'}
+
+    def test_default_localisation_keeps_slam_mapping(self):
+        included = self.includes(self.platform_following_actions())
+        self.assertIn('slam_mapping.launch.py', included)
+        self.assertNotIn('trial_localisation.launch.py', included)
+        self.assertEqual(included['navigation.launch.py']['start_mission'], 'false')
+
+    def test_trial_localisation_replaces_slam_with_a_single_arm(self):
+        included = self.includes(self.platform_following_actions(
+            localisation='pf', x='1.5', y='2.0', yaw='0.5', trial_map='/maps/saved.yaml'))
+        self.assertNotIn('slam_mapping.launch.py', included)
+        trial = included['trial_localisation.launch.py']
+        self.assertEqual(trial['arm'], 'pf')
+        self.assertEqual((trial['initial_pose_x'], trial['initial_pose_y'], trial['initial_pose_yaw']),
+                         ('1.5', '2.0', '0.5'))
+        self.assertEqual(trial['map'], '/maps/saved.yaml')
+        self.assertNotIn('pose_graph', trial)
+        self.assertEqual(included['navigation.launch.py']['start_mission'], 'false')
+
+    def test_trial_localisation_passes_pose_graph_for_slam_localisation(self):
+        included = self.includes(self.platform_following_actions(
+            localisation='slam_localisation', pose_graph='/maps/group7_graph'))
+        trial = included['trial_localisation.launch.py']
+        self.assertEqual(trial['arm'], 'slam_localisation')
+        self.assertEqual(trial['pose_graph'], '/maps/group7_graph')
+
+    def test_unknown_localisation_is_rejected_before_anything_starts(self):
+        self.context.values['localisation'] = 'amcl'
+        with patch.object(support, 'share', lambda package: self.root / package), \
+                patch.object(support, 'check_navigation_configuration', lambda: action_types['LogInfo'](msg='checked')):
+            with self.assertRaises(ValueError):
+                support.start_platform(self.context)
+
     def test_docker_supervisor_uses_execute_process_without_ros_cli_arguments(self):
         with patch.object(support, 'share', lambda package: self.root / package):
             actions = support.start_vision(self.context)

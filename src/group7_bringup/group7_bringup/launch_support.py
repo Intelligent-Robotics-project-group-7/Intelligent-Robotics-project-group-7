@@ -41,10 +41,15 @@ DEFAULTS = {
     'require_recording_ack': 'true', 'goal_timeout_s': '600.0',
     'mission_timeout_s': '3600.0', 'require_vision': 'true',
     'start_platform': 'true', 'start_vision': 'true', 'start_mission': 'true',
+    # ZH: 默认 slam 保持原有建图行为；其余模式使用已保存地图的对比试验。
+    # EN: Default slam keeps the mapping behaviour; other values run saved-map trials.
+    'localisation': 'slam', 'trial_map': '', 'pose_graph': '',
 }
+LOCALISATION_MODES = ('slam', 'pf', 'odom', 'slam_localisation')
 OPTIONS = {
     'platform': ('world_file', 'gui', 'rviz', 'software_render', 'lidar_fallback',
-                 'startup_timeout_s', 'x', 'y', 'z', 'yaw'),
+                 'startup_timeout_s', 'x', 'y', 'z', 'yaw',
+                 'localisation', 'trial_map', 'pose_graph'),
     'vision': ('max_fps', 'threads', 'vision_mode'),
     'mission': ('startup_timeout_s', 'target_response', 'require_recording_ack',
                 'goal_timeout_s', 'mission_timeout_s', 'require_vision'),
@@ -143,6 +148,11 @@ def start_platform(context):
     pose = {name: value(context, name) for name in ('x', 'y', 'z', 'yaw')}
     if not all(math.isfinite(float(number)) for number in pose.values()):
         raise ValueError('Spawn coordinates must be finite')
+    localisation = value(context, 'localisation')
+    if localisation not in LOCALISATION_MODES:
+        raise ValueError('localisation must be one of ' + ', '.join(LOCALISATION_MODES))
+    trial_map = value(context, 'trial_map')
+    pose_graph = value(context, 'pose_graph')
     tb4 = share('turtlebot4_gz_bringup')
     resources = [str(world_file.parent), str(tb4 / 'worlds')]
     for package in ('irobot_create_gz_bringup',):
@@ -175,13 +185,30 @@ def start_platform(context):
                  remappings=[(gz_clock, '/clock')], output='screen')
 
     def start_mapping_navigation():
-        actions = [
-            LogInfo(msg='ZH: 传感器已就绪，启动 SLAM 和 Nav2。 EN: Sensors ready; starting SLAM/Nav2.'),
-            include('localisation_mapping', 'slam_mapping.launch.py',
-                    {'use_sim_time': 'true', 'rviz': 'false'}),
-            include('meg_navigation', 'navigation.launch.py',
-                    {'use_sim_time': 'true', 'start_mission': 'false'}),
-        ]
+        if localisation == 'slam':
+            actions = [
+                LogInfo(msg='ZH: 传感器已就绪，启动 SLAM 和 Nav2。 EN: Sensors ready; starting SLAM/Nav2.'),
+                include('localisation_mapping', 'slam_mapping.launch.py',
+                        {'use_sim_time': 'true', 'rviz': 'false'}),
+            ]
+        else:
+            # ZH: 试验模式不启动建图 SLAM，由所选定位方式唯一发布 map→odom。
+            # EN: Trial modes skip mapping SLAM; the chosen arm is the only map->odom publisher.
+            # The spawn pose is the start pose, which holds when the map frame is the world frame.
+            trial = {'arm': localisation, 'use_sim_time': 'true',
+                     'initial_pose_x': pose['x'], 'initial_pose_y': pose['y'],
+                     'initial_pose_yaw': pose['yaw']}
+            if trial_map:
+                trial['map'] = trial_map
+            if pose_graph:
+                trial['pose_graph'] = pose_graph
+            actions = [
+                LogInfo(msg='ZH: 传感器已就绪，启动已保存地图试验 ' + localisation +
+                        '。 EN: Sensors ready; starting saved-map trial: ' + localisation),
+                include('localisation_mapping', 'trial_localisation.launch.py', trial),
+            ]
+        actions.append(include('meg_navigation', 'navigation.launch.py',
+                               {'use_sim_time': 'true', 'start_mission': 'false'}))
         if _group7_requested_rviz:
             actions.append(Node(package='rviz2', executable='rviz2', name='group7_rviz',
                                 parameters=[{'use_sim_time': True}], output='screen'))
@@ -268,8 +295,9 @@ def description(mode):
         names = list(DEFAULTS)
     else:
         names = ['workspace', *OPTIONS[mode]]
+    choices = {'vision_mode': ['depth', 'mlp'], 'localisation': list(LOCALISATION_MODES)}
     declarations = [DeclareLaunchArgument(name, default_value=DEFAULTS[name],
-                                          choices=['depth', 'mlp'] if name == 'vision_mode' else None)
+                                          choices=choices.get(name))
                     for name in names]
     function = {'platform': start_platform, 'vision': start_vision,
                 'mission': start_mission, 'rescue': start_rescue}[mode]
