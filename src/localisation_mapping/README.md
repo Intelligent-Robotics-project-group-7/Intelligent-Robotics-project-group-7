@@ -140,8 +140,8 @@ ros2 launch turtlebot4_gz_bringup turtlebot4_spawn.launch.py \
   robot_name:=turtlebot4 \
   x:=0.0 \
   y:=0.0 \
-  z:=0.1 \
-  yaw:=1.5708 \
+  z:=0.0 \
+  yaw:=0.0 \
   gazebo:=ignition \
   visualize_rays:=false \
   rviz:=false \
@@ -380,6 +380,20 @@ group7_final.yaml
 
 The PGM file contains the occupancy-grid image, while the YAML
 file contains its metadata.
+
+Also save the SLAM Toolbox pose graph while SLAM is still
+running. The `slam_localisation` trial arm needs this; the PF and
+odometry arms only need the PGM and YAML above.
+
+```bash
+ros2 service call /slam_toolbox/serialize_map \
+  slam_toolbox/srv/SerializePoseGraph \
+  "{filename: '/abs/path/trial_graph'}"
+```
+
+This writes `trial_graph.posegraph` and `trial_graph.data`. Keep
+them with the grid map from the **same** mapping run. Later pass
+the path without an extension as `pose_graph:=/abs/path/trial_graph`.
 
 The saved map can be viewed without running RViz:
 
@@ -642,32 +656,44 @@ path without extension as `pose_graph:=`.
 
 Assumptions to confirm before using results:
 
-- The map frame is the world frame, i.e. the mapping run spawned at
-  the same pose the trial spawns at (the launch uses the spawn pose
-  as the start pose in the map).
+- Spawn at `(x, y, z) = (0, 0, 0)` with `yaw:=0.0` for mapping and
+  for every trial (agreed with the group). The launch uses that
+  spawn pose as the start pose in the map.
+- The map frame is the world frame only if mapping used that same
+  spawn.
 - The saved map matches the world being simulated.
+- The pose graph and the occupancy grid come from the same mapping
+  run (see [Saving the Map](#saving-the-map)).
 
 ### Running a trial, step by step
 
 **Status:** the launch wiring is unit-tested and was checked with a
-fake robot. It has not yet run in Gazebo with Nav2 and the mission
-node. Do one short real run per arm before using any results.
+fake robot. It has not yet run in Gazebo with Nav2. Do one short
+real run per arm before using any results.
 
-**Open decisions:** the fixed goal coordinates are not agreed yet,
-so the goal list is marked TBD below. Record the goals used in each
-run's notes.
+**Goals:** use a fixed list of waypoints sent to Nav2 as
+`NavigateToPose` goals (not `FollowPath`, and not the frontier
+mission node — that node has no fixed-goal mode). Exact
+coordinates are still TBD; record the goals YAML used in each
+run's notes. A small waypoint driver script (undock, then goals,
+with a CSV of timestamps) is planned; until it exists, send goals
+manually and note times by hand.
 
 **Before you start**
 
 - Use one mapping run for everything. The map, and the pose graph
   for the `slam_localisation` arm, must come from the same run.
-- Spawn the robot at the same pose the map was built from.
+- Spawn at `(0, 0, 0)`, `yaw:=0.0`, matching the map build.
 - Run one arm at a time. Stop the previous arm before starting the
   next.
+- Start the estimators and the logger while the robot is still
+  docked at the spawn pose. Undock only after `map → odom` is
+  publishing, so the start pose stays correct.
 
 **Steps**
 
-1. Start the simulator and spawn the robot, as in
+1. Start the simulator and spawn the robot at
+   `x:=0.0 y:=0.0 z:=0.0 yaw:=0.0`, as in
    [Running the Simulation](#running-the-simulation).
 2. Start one arm (the standard bringup, which passes the spawn pose
    through automatically):
@@ -697,7 +723,8 @@ run's notes.
    `slam_localisation` arm.
 
 4. Start the logger in a new terminal (same setup as
-   [Live Run Order](#localisation-evaluation-tools)):
+   [Live Run Order](#localisation-evaluation-tools)), while the
+   robot is still docked:
 
    ```bash
    python3 -m localisation_mapping.localisation_logger
@@ -707,9 +734,10 @@ run's notes.
    `~/group7_logs/`. Both estimators are logged in every arm, because
    the one that is not driving runs as a passive observer.
 
-5. Send the goals in the agreed order: **TBD**. Note the start time
-   and when each goal is reached or fails. No mission log exists yet,
-   so these notes are the only record of goal times.
+5. Undock, then send the fixed waypoints in order via Nav2
+   `NavigateToPose` (coordinates TBD / goals YAML). Log each goal's
+   start time and result. Do not use the frontier mission node for
+   these trials.
 
 6. Stop the logger with Ctrl+C, then score the run:
 
@@ -726,7 +754,8 @@ run's notes.
 
 **Comparison rules**
 
-- Use the same map, spawn pose and goals for all three arms.
+- Use the same map, spawn pose `(0, 0, 0)` yaw `0`, and goals for
+  all three arms.
 - Vary the arm order between runs so that run order does not
   favour one arm.
 - The standalone launch takes `observers:=false` to turn off the
