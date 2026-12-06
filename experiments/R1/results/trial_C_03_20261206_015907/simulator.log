@@ -1,0 +1,283 @@
+[INFO] [launch]: All log files can be found below /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/audit/ros_logs/2026-12-06-01-59-08-426233-lucas-VMware-Virtual-Platform-115886
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [115954]
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/assets/world.sdf[0m[1;32m].[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/group7_localisation_eval/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/control], [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/control/state] and [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/playback/control][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mgroup7_localisation_eval[0m[1;32m] initialized with [[0m[1;32m1ms[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/group7_localisation_eval/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/group7_localisation_eval/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/group7_localisation_eval/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/group7_localisation_eval[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot4"]/joint[@name="wheel_drop_left_joint"]/physics/ode/provide_feedback:<urdf-string>:L0]: XML Element[provide_feedback], child of element[ode], not defined in SDF. Copying[provide_feedback] as children of [ode].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot4"]/joint[@name="wheel_drop_right_joint"]/physics/ode/provide_feedback:<urdf-string>:L0]: XML Element[provide_feedback], child of element[ode], not defined in SDF. Copying[provide_feedback] as children of [ode].
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [INFO] [1796522356.286961760] [gz_ros_control]: [gz_ros2_control] Fixed joint ['bumper_joint'] (Entity='277') is skipped.
+[gazebo-1] [INFO] [1796522356.288205101] [gz_ros_control]: [gz_ros2_control] Fixed joint ['front_caster_joint'] (Entity='278') is skipped.
+[gazebo-1] [INFO] [1796522356.288213607] [gz_ros_control]: [gz_ros2_control] Fixed joint ['front_left_bottom_weight_block_joint'] (Entity='279') is skipped.
+[gazebo-1] [INFO] [1796522356.288219268] [gz_ros_control]: [gz_ros2_control] Fixed joint ['front_left_top_weight_block_joint'] (Entity='280') is skipped.
+[gazebo-1] [INFO] [1796522356.288224548] [gz_ros_control]: [gz_ros2_control] Fixed joint ['front_right_bottom_weight_block_joint'] (Entity='281') is skipped.
+[gazebo-1] [INFO] [1796522356.288229467] [gz_ros_control]: [gz_ros2_control] Fixed joint ['front_right_top_weight_block_joint'] (Entity='282') is skipped.
+[gazebo-1] [INFO] [1796522356.288235058] [gz_ros_control]: [gz_ros2_control] Fixed joint ['imu_joint'] (Entity='283') is skipped.
+[gazebo-1] [INFO] [1796522356.288239255] [gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_front_center_left_joint'] (Entity='284') is skipped.
+[gazebo-1] [INFO] [1796522356.288244135] [gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_front_center_right_joint'] (Entity='285') is skipped.
+[gazebo-1] [INFO] [1796522356.288249324] [gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_front_left_joint'] (Entity='286') is skipped.
+[gazebo-1] [INFO] [1796522356.288254414] [gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_front_right_joint'] (Entity='287') is skipped.
+[gazebo-1] [INFO] [1796522356.288259153] [gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_left_joint'] (Entity='288') is skipped.
+[gazebo-1] [INFO] [1796522356.288264082] [gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_right_joint'] (Entity='289') is skipped.
+[gazebo-1] [INFO] [1796522356.288268731] [gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_side_left_joint'] (Entity='290') is skipped.
+[gazebo-1] [INFO] [1796522356.288273380] [gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_omni_joint'] (Entity='291') is skipped.
+[gazebo-1] [INFO] [1796522356.288277297] [gz_ros_control]: [gz_ros2_control] Fixed joint ['mouse_joint'] (Entity='292') is skipped.
+[gazebo-1] [INFO] [1796522356.288281255] [gz_ros_control]: [gz_ros2_control] Fixed joint ['front_left_tower_standoff_joint'] (Entity='293') is skipped.
+[gazebo-1] [INFO] [1796522356.288286124] [gz_ros_control]: [gz_ros2_control] Fixed joint ['front_right_tower_standoff_joint'] (Entity='294') is skipped.
+[gazebo-1] [INFO] [1796522356.288290843] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_camera_bracket_joint'] (Entity='295') is skipped.
+[gazebo-1] [INFO] [1796522356.288295441] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_joint'] (Entity='296') is skipped.
+[gazebo-1] [INFO] [1796522356.288305200] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_imu_joint'] (Entity='297') is skipped.
+[gazebo-1] [INFO] [1796522356.288309438] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_left_camera_joint'] (Entity='298') is skipped.
+[gazebo-1] [INFO] [1796522356.288313976] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_left_camera_optical_joint'] (Entity='299') is skipped.
+[gazebo-1] [INFO] [1796522356.288318835] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_rgb_camera_joint'] (Entity='300') is skipped.
+[gazebo-1] [INFO] [1796522356.288323474] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_rgb_camera_optical_joint'] (Entity='301') is skipped.
+[gazebo-1] [INFO] [1796522356.288328173] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_right_camera_joint'] (Entity='302') is skipped.
+[gazebo-1] [INFO] [1796522356.288332912] [gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_right_camera_optical_joint'] (Entity='303') is skipped.
+[gazebo-1] [INFO] [1796522356.288337581] [gz_ros_control]: [gz_ros2_control] Fixed joint ['rear_left_tower_standoff_joint'] (Entity='304') is skipped.
+[gazebo-1] [INFO] [1796522356.288342209] [gz_ros_control]: [gz_ros2_control] Fixed joint ['rear_right_tower_standoff_joint'] (Entity='305') is skipped.
+[gazebo-1] [INFO] [1796522356.288346808] [gz_ros_control]: [gz_ros2_control] Fixed joint ['rplidar_joint'] (Entity='306') is skipped.
+[gazebo-1] [INFO] [1796522356.288350775] [gz_ros_control]: [gz_ros2_control] Fixed joint ['tower_sensor_plate_joint'] (Entity='307') is skipped.
+[gazebo-1] [INFO] [1796522356.292649153] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1796522356.370264065] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1796522356.370324017] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1796522356.383833124] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1796522356.383943783] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [INFO] [1796522356.428441498] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1796522356.428642556] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-1] [INFO] [1796522356.438690105] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1796522356.438819528] [gz_ros_control]: Loading joint: left_wheel_joint
+[gazebo-1] [INFO] [1796522356.438864753] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1796522356.438876726] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1796522356.438881375] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1796522356.438888699] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1796522356.438892345] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1796522356.439464503] [gz_ros_control]: Loading sensor: imu
+[gazebo-1] [INFO] [1796522356.439484921] [gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1796522356.439490321] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1796522356.439743137] [controller_manager]: Initialize hardware 'left_wheel_controller' 
+[gazebo-1] [WARN] [1796522356.439769888] [controller_manager.hardware_component.system.left_wheel_controller]: Executor is not available during hardware component initialization for 'left_wheel_controller'. Skipping node creation!
+[gazebo-1] [INFO] [1796522356.439881227] [controller_manager]: Successful initialization of hardware 'left_wheel_controller'
+[gazebo-1] [INFO] [1796522356.440190790] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1796522356.440439859] [gz_ros_control]: Loading joint: right_wheel_joint
+[gazebo-1] [INFO] [1796522356.440491797] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1796522356.440500293] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1796522356.440504852] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1796522356.440509470] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1796522356.440512726] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1796522356.440534057] [gz_ros_control]: Loading sensor: imu
+[gazebo-1] [INFO] [1796522356.440538795] [gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1796522356.440555116] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1796522356.440578911] [controller_manager]: Initialize hardware 'right_wheel_controller' 
+[gazebo-1] [WARN] [1796522356.440587056] [controller_manager.hardware_component.system.right_wheel_controller]: Executor is not available during hardware component initialization for 'right_wheel_controller'. Skipping node creation!
+[gazebo-1] [INFO] [1796522356.440602445] [controller_manager]: Successful initialization of hardware 'right_wheel_controller'
+[gazebo-1] [INFO] [1796522356.440671936] [controller_manager]: Activating component 'right_wheel_controller'.
+[gazebo-1] [INFO] [1796522356.440684109] [resource_manager]: 'configure' hardware 'right_wheel_controller' 
+[gazebo-1] [INFO] [1796522356.440689129] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1796522356.440693537] [resource_manager]: Successful 'configure' of hardware 'right_wheel_controller'
+[gazebo-1] [INFO] [1796522356.440700941] [resource_manager]: 'activate' hardware 'right_wheel_controller' 
+[gazebo-1] [INFO] [1796522356.440717622] [resource_manager]: Successful 'activate' of hardware 'right_wheel_controller'
+[gazebo-1] [INFO] [1796522356.440906077] [controller_manager]: Activating component 'left_wheel_controller'.
+[gazebo-1] [INFO] [1796522356.440915094] [resource_manager]: 'configure' hardware 'left_wheel_controller' 
+[gazebo-1] [INFO] [1796522356.440917619] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1796522356.440921917] [resource_manager]: Successful 'configure' of hardware 'left_wheel_controller'
+[gazebo-1] [INFO] [1796522356.440977361] [resource_manager]: 'activate' hardware 'left_wheel_controller' 
+[gazebo-1] [INFO] [1796522356.440982331] [resource_manager]: Successful 'activate' of hardware 'left_wheel_controller'
+[gazebo-1] [WARN] [1796522356.440995706] [controller_manager]: Component 'right_wheel_controller' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [WARN] [1796522356.441003120] [controller_manager]: Component 'left_wheel_controller' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1796522356.441008951] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-1] [INFO] [1796522356.663579148] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1796522356.663650212] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [WARN] [1796522356.671407579] [controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.
+[gazebo-1] [INFO] [1796522356.671462662] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /opt/ros/jazzy/share/irobot_create_control/config/control.yaml --ros-args --remap ~/odom:=odom --remap /tf:=tf --remap /tf_static:=tf_static --remap /diagnostics:=diagnostics -p use_sim_time:=true --param use_sim_time:=true 
+[gazebo-1] [INFO] [1796522356.799647917] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1796522356.799887007] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-1] [INFO] [1796522356.818860188] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] [ERROR] [1796522358.512231448] [gz_ros_control]: Desired controller update period (0.001 s) is faster than the gazebo simulation period (0.005 s).
+[gazebo-1] [INFO] [1796522358.513508603] [controller_manager]: Successfully switched controllers!
+[gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2676] [0m[1;33mTriangle input semantic: '[0m[1;33mCOLOR[0m[1;33m' is currently[0m[1;33m not supported[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2676] [0m[1;33mTriangle input semantic: '[0m[1;33mCOLOR[0m[1;33m' is currently[0m[1;33m not supported[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [OgreGpuRays.cc:292] [0m[1;33mHorizontal FOV for GPU rays is capped at 180 degrees.[0m
+[gazebo-1] [INFO] [1796522359.405378070] [controller_manager]: Loading controller : 'diffdrive_controller' of type 'diff_drive_controller/DiffDriveController'
+[gazebo-1] [INFO] [1796522359.405473189] [controller_manager]: Loading controller 'diffdrive_controller'
+[gazebo-1] [WARN] [1796522359.415334768] [controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.
+[gazebo-1] [INFO] [1796522359.415402025] [controller_manager]: Controller 'diffdrive_controller' node arguments: --ros-args --params-file /opt/ros/jazzy/share/irobot_create_control/config/control.yaml --ros-args --remap ~/odom:=odom --remap /tf:=tf --remap /tf_static:=tf_static --remap /diagnostics:=diagnostics -p use_sim_time:=true --params-file /opt/ros/jazzy/share/irobot_create_control/config/control.yaml --param use_sim_time:=true 
+[gazebo-1] [INFO] [1796522359.751808930] [controller_manager]: Configuring controller: 'diffdrive_controller'
+[gazebo-1] [WARN] [1796522359.752596483] [diffdrive_controller]: [deprecated] has_jerk_limits parameter is deprecated, instead set the respective limits to NAN
+[gazebo-1] [WARN] [1796522359.752633342] [diffdrive_controller]: [deprecated] has_jerk_limits parameter is deprecated, instead set the respective limits to NAN
+[gazebo-1] [WARN] [1796522359.757405378] [diffdrive_controller]: Can't accept new commands. subscriber is inactive
+[gazebo-1] [INFO] [1796522359.903877846] [controller_manager]: Activating controllers: [ diffdrive_controller ]
+[gazebo-1] [INFO] [1796522359.906940748] [controller_manager]: Successfully switched controllers!
+[gazebo-1] [1;31m[Err] [Sensor.cc:421] [0m[1;31mTrying to set update rate of sensor [0m[1;31mstandard_dock::green_buoy_link::green_buoy[0m[1;31m to [0m[1;31m2[0m[1;31m, but the maximum rate in <update_rate> SDF element [0m[1;31mis [0m[1;31m1[0m[1;31m. Ignoring the request.[0m[1;31m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mContact system publishing on [0m[1;32m/bumper_contact[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;31m[Err] [Sensor.cc:421] [0m[1;31mTrying to set update rate of sensor [0m[1;31mstandard_dock::halo_link::halo[0m[1;31m to [0m[1;31m2[0m[1;31m, but the maximum rate in <update_rate> SDF element [0m[1;31mis [0m[1;31m1[0m[1;31m. Ignoring the request.[0m[1;31m[0m
+[gazebo-1] [1;31m[Err] [Sensor.cc:421] [0m[1;31mTrying to set update rate of sensor [0m[1;31mstandard_dock::red_buoy_link::red_buoy[0m[1;31m to [0m[1;31m2[0m[1;31m, but the maximum rate in <update_rate> SDF element [0m[1;31mis [0m[1;31m1[0m[1;31m. Ignoring the request.[0m[1;31m[0m
+[gazebo-1] [WARN] [1796522363.585984719] [diffdrive_controller]: Ignoring the received message (timestamp 3.7750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522363.714062433] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522363.830966969] [diffdrive_controller]: Received TwistStamped with zero timestamp, setting it to current time, this message will only be shown once
+[gazebo-1] [1;31m[Err] [Sensor.cc:421] [0m[1;31mTrying to set update rate of sensor [0m[1;31mstandard_dock::yellow_buoy_link::yellow_buoy[0m[1;31m to [0m[1;31m2[0m[1;31m, but the maximum rate in <update_rate> SDF element [0m[1;31mis [0m[1;31m1[0m[1;31m. Ignoring the request.[0m[1;31m[0m
+[gazebo-1] [WARN] [1796522371.379934059] [diffdrive_controller]: Ignoring the received message (timestamp 4.8250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522371.482544807] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522374.124223731] [diffdrive_controller]: Ignoring the received message (timestamp 5.3500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522375.977363036] [diffdrive_controller]: Ignoring the received message (timestamp 5.8750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522376.028678982] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522378.452118392] [diffdrive_controller]: Ignoring the received message (timestamp 6.9250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522378.461284359] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522379.962973971] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522380.571934684] [diffdrive_controller]: Ignoring the received message (timestamp 8.4750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522381.287665225] [diffdrive_controller]: Ignoring the received message (timestamp 9.0000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522381.297381493] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522381.918686697] [diffdrive_controller]: Ignoring the received message (timestamp 9.5250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522382.517099358] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522383.157516846] [diffdrive_controller]: Ignoring the received message (timestamp 10.5750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522383.787783119] [diffdrive_controller]: Ignoring the received message (timestamp 11.1000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522383.828408368] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522385.227370506] [diffdrive_controller]: Ignoring the received message (timestamp 12.1500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522385.234259448] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522386.880066861] [diffdrive_controller]: Ignoring the received message (timestamp 13.2000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522386.889569727] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522387.634579973] [diffdrive_controller]: Ignoring the received message (timestamp 13.7250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522388.279107516] [diffdrive_controller]: Ignoring the received message (timestamp 14.2500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522388.281443173] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522389.601649428] [diffdrive_controller]: Ignoring the received message (timestamp 15.3000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522389.622328766] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522390.234129081] [diffdrive_controller]: Ignoring the received message (timestamp 15.8250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522390.866853224] [diffdrive_controller]: Ignoring the received message (timestamp 16.3500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522390.874320073] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522392.204833598] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522392.897836495] [diffdrive_controller]: Ignoring the received message (timestamp 17.9250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522393.622768571] [diffdrive_controller]: Ignoring the received message (timestamp 18.4500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522393.626618126] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522396.258444780] [diffdrive_controller]: Ignoring the received message (timestamp 18.9750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522397.168323943] [diffdrive_controller]: Ignoring the received message (timestamp 19.5000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522397.209255389] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522398.028116899] [diffdrive_controller]: Ignoring the received message (timestamp 20.0250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522398.744345777] [diffdrive_controller]: Ignoring the received message (timestamp 20.5500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522398.751065821] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522399.391481853] [diffdrive_controller]: Ignoring the received message (timestamp 21.0750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522400.258628207] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522401.789465635] [diffdrive_controller]: Ignoring the received message (timestamp 22.6500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522401.796951561] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522402.501901722] [diffdrive_controller]: Ignoring the received message (timestamp 23.1750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522403.281040194] [diffdrive_controller]: Ignoring the received message (timestamp 23.7000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522403.303082272] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522404.088617239] [diffdrive_controller]: Ignoring the received message (timestamp 24.2250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522404.776546781] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522405.403194247] [diffdrive_controller]: Ignoring the received message (timestamp 25.2750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522406.063338523] [diffdrive_controller]: Ignoring the received message (timestamp 25.8000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522406.073097697] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522417.769415066] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522418.328046554] [diffdrive_controller]: Ignoring the received message (timestamp 36.4750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522874.934018268] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522874.945901203] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.5150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522874.971232982] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.5350000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.000101339] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.5650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.042731799] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.5900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.089548053] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.6100000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.116804806] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.6350000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.143484523] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.6600000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.173647586] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.6900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.220952191] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.7150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.259668617] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.7400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.289486757] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.7600000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.342614830] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.7900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.398506249] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.8150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.426775388] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.8350000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.447531257] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.8650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.471611179] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.8900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.499006302] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.9100000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.528775184] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.9400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.552014895] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.9650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.596971934] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 0.9900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.646652722] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.0150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.672130305] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.0400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.695253071] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.0600000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.720766902] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.0900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.746739863] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.1100000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.774659033] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.1350000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.795272329] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.1600000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.837390525] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.1900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.874493298] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.2100000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.901416904] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.2400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.925679099] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.2650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.949923311] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.2900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522875.978246546] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.3150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.003274533] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.3400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.024909232] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.3650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.066067209] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.3850000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.110098241] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.4150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.136286342] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.4400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.160104261] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.4650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.185212629] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.4900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.207034751] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522876.212584158] [diffdrive_controller]: Ignoring the received message (timestamp 434.6100000000) because it is older than the current time by 1.5150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522876.841464430] [diffdrive_controller]: Ignoring the received message (timestamp 436.1500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522877.420214658] [diffdrive_controller]: Ignoring the received message (timestamp 436.6750000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522877.424915919] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522878.081507143] [diffdrive_controller]: Ignoring the received message (timestamp 437.2000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522878.753143507] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522880.139186568] [diffdrive_controller]: Ignoring the received message (timestamp 438.2500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522881.513413199] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522882.071637803] [diffdrive_controller]: Ignoring the received message (timestamp 439.8000000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522882.675605982] [diffdrive_controller]: Ignoring the received message (timestamp 440.3250000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522882.683178579] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522883.265461424] [diffdrive_controller]: Ignoring the received message (timestamp 440.8500000000) because it is older than the current time by 0.5000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1796522883.885580494] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522885.338918170] [diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1796522886.448050801] [diffdrive_controller]: Velocity command timed out. Braking.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[gazebo-1] Segmentation fault (core dumped)
+[ERROR] [gazebo-1]: process has died [pid 115954, exit code -2, cmd 'ruby /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz sim -r -s -v 3 /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/assets/world.sdf --force-version 8'].

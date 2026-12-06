@@ -1,0 +1,68 @@
+[INFO] [launch]: All log files can be found below /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/audit/ros_logs/2026-12-06-02-44-42-465429-lucas-VMware-Virtual-Platform-131635
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [131712]
+[INFO] [lifecycle_manager-2]: process started with pid [131713]
+[INFO] [pose_odom_node-3]: process started with pid [131714]
+[lifecycle_manager-2] [INFO] [1796525082.702502209] [lifecycle_manager_eval_map]: Creating
+[lifecycle_manager-2] [INFO] [1796525082.718332317] [lifecycle_manager_eval_map]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-1] [INFO] [1796525082.788411675] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796525082.788524056] [map_server]: Creating
+[lifecycle_manager-2] [INFO] [1796525082.861190164] [lifecycle_manager_eval_map]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-2] [INFO] [1796525082.861243364] [lifecycle_manager_eval_map]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1796525082.877192006] [map_server]: Configuring
+[map_server-1] [INFO] [1796525082.877287876] [map_io]: Loading yaml file: /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.yaml
+[map_server-1] [INFO] [1796525082.877868710] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796525082.877881484] [map_io]: origin[0]: -10.058
+[map_server-1] [INFO] [1796525082.877885952] [map_io]: origin[1]: -10.0583
+[map_server-1] [INFO] [1796525082.877888758] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796525082.877891713] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1796525082.877894348] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796525082.877898386] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796525082.877902193] [map_io]: negate: 0
+[map_server-1] [INFO] [1796525082.878421190] [map_io]: Loading image_file: /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.pgm
+[map_server-1] [INFO] [1796525082.883381100] [map_io]: Read map /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.pgm: 403 X 403 map @ 0.05 m/cell
+[lifecycle_manager-2] [INFO] [1796525082.898332247] [lifecycle_manager_eval_map]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1796525082.899526741] [map_server]: Activating
+[map_server-1] [INFO] [1796525082.899613785] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1796525083.011409213] [lifecycle_manager_eval_map]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1796525083.011493622] [lifecycle_manager_eval_map]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-2] [INFO] [1796525083.011504001] [lifecycle_manager_eval_map]: [34m[1mCreating bond timer...[0m[0m
+[pose_odom_node-3] [INFO] [1796525083.715001607] [pose_odom_node]: Publishing odometry-only pose from start (-1.1902225383697321e-11, 8.470329472543003e-22, 1.5657417650285534e-12)
+[pose_odom_node-3] [INFO] [1796525083.745890075] [pose_odom_node]: Odometry origin set to (-1.1902225573610283e-11, -6.127018408673693e-24, 1.565740573307674e-12)
+[pose_odom_node-3] [INFO] [1796525083.747019331] [pose_odom_node]: Published static map -> odom: (0.000, 0.000, 0.000)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[lifecycle_manager-2] [INFO] [1796525790.049545566] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-2] [INFO] [1796525790.049709394] [lifecycle_manager_eval_map]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_eval_map)
+[lifecycle_manager-2] [INFO] [1796525790.049898440] [lifecycle_manager_eval_map]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [pose_odom_node-3]: sending signal 'SIGINT' to process[pose_odom_node-3]
+[INFO] [lifecycle_manager-2]: sending signal 'SIGINT' to process[lifecycle_manager-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[map_server-1] [INFO] [1796525790.049705653] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1796525790.049814718] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1796525790.049868429] [map_server]: Deactivating
+[map_server-1] [INFO] [1796525790.050132516] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[pose_odom_node-3] Traceback (most recent call last):
+[pose_odom_node-3]   File "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/repository/install/localisation_mapping/lib/localisation_mapping/pose_odom_node", line 33, in <module>
+[pose_odom_node-3]     sys.exit(load_entry_point('localisation-mapping', 'console_scripts', 'pose_odom_node')())
+[map_server-1] [INFO] [1796525790.062145866] [map_server]: Cleaning up
+[pose_odom_node-3]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[pose_odom_node-3]   File "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/repository/src/localisation_mapping/localisation_mapping/pose_odom_node.py", line 120, in main
+[pose_odom_node-3]     node.destroy_node()
+[pose_odom_node-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[pose_odom_node-3]     self.destroy_publisher(self._publishers[0])
+[pose_odom_node-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[pose_odom_node-3]     publisher.destroy()
+[pose_odom_node-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[pose_odom_node-3]     self.__publisher.destroy_when_not_in_use()
+[pose_odom_node-3] KeyboardInterrupt
+[map_server-1] [INFO] [1796525790.079833861] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1796525790.083539754] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-2] [INFO] [1796525790.084047084] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1796525790.214263974] [map_server]: Destroying
+[lifecycle_manager-2] [INFO] [1796525790.221322219] [lifecycle_manager_eval_map]: Destroying lifecycle_manager_eval_map
+[ERROR] [pose_odom_node-3]: process has died [pid 131714, exit code -2, cmd '/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/repository/install/localisation_mapping/lib/localisation_mapping/pose_odom_node --ros-args -r __node:=pose_odom_node --params-file /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/config/odom.yaml'].
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 131713]
+[INFO] [map_server-1]: process has finished cleanly [pid 131712]

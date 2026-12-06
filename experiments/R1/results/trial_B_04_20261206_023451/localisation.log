@@ -1,0 +1,67 @@
+[INFO] [launch]: All log files can be found below /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/audit/ros_logs/2026-12-06-02-35-30-144582-lucas-VMware-Virtual-Platform-128700
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [128766]
+[INFO] [lifecycle_manager-2]: process started with pid [128767]
+[INFO] [pf_authority-3]: process started with pid [128768]
+[lifecycle_manager-2] [INFO] [1796524530.369758198] [lifecycle_manager_eval_map]: Creating
+[lifecycle_manager-2] [INFO] [1796524530.389989267] [lifecycle_manager_eval_map]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-1] [INFO] [1796524530.443989634] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796524530.444086636] [map_server]: Creating
+[lifecycle_manager-2] [INFO] [1796524530.517744557] [lifecycle_manager_eval_map]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-2] [INFO] [1796524530.517859663] [lifecycle_manager_eval_map]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1796524530.536230634] [map_server]: Configuring
+[map_server-1] [INFO] [1796524530.536316796] [map_io]: Loading yaml file: /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.yaml
+[map_server-1] [INFO] [1796524530.536941542] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796524530.536969595] [map_io]: origin[0]: -10.058
+[map_server-1] [INFO] [1796524530.536975056] [map_io]: origin[1]: -10.0583
+[map_server-1] [INFO] [1796524530.536990445] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796524530.536994512] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1796524530.536997237] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796524530.537002096] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796524530.537005453] [map_io]: negate: 0
+[map_server-1] [INFO] [1796524530.538238715] [map_io]: Loading image_file: /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.pgm
+[map_server-1] [INFO] [1796524530.542246462] [map_io]: Read map /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.pgm: 403 X 403 map @ 0.05 m/cell
+[lifecycle_manager-2] [INFO] [1796524530.557398151] [lifecycle_manager_eval_map]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1796524530.557676375] [map_server]: Activating
+[map_server-1] [INFO] [1796524530.557749933] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1796524530.665761207] [lifecycle_manager_eval_map]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1796524530.665823735] [lifecycle_manager_eval_map]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-2] [INFO] [1796524530.665832091] [lifecycle_manager_eval_map]: [34m[1mCreating bond timer...[0m[0m
+[pf_authority-3] [INFO] [1796524531.492314382] [particle_filter_node]: Publishing map -> odom from the particle filter; SLAM Toolbox must not publish it
+[pf_authority-3] [INFO] [1796524531.492962953] [particle_filter_node]: Waiting for OccupancyGrid on map topic
+[pf_authority-3] [INFO] [1796524531.528505005] [particle_filter_node]: Particle filter ready with 500 particles
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[map_server-1] [INFO] [1796525032.516522174] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1796525032.516666396] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1796525032.522740668] [map_server]: Deactivating
+[map_server-1] [INFO] [1796525032.524301788] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1796525032.534699096] [map_server]: Cleaning up
+[map_server-1] [INFO] [1796525032.534779157] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1796525032.517040781] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-2] [INFO] [1796525032.517124629] [lifecycle_manager_eval_map]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_eval_map)
+[lifecycle_manager-2] [INFO] [1796525032.517157891] [lifecycle_manager_eval_map]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [pf_authority-3]: sending signal 'SIGINT' to process[pf_authority-3]
+[INFO] [lifecycle_manager-2]: sending signal 'SIGINT' to process[lifecycle_manager-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-2] [INFO] [1796525032.584553586] [lifecycle_manager_eval_map]: Destroying lifecycle_manager_eval_map
+[map_server-1] [INFO] [1796525032.591074691] [map_server]: Destroying
+[pf_authority-3] Traceback (most recent call last):
+[pf_authority-3]   File "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/repository/install/group7_localisation_eval/lib/group7_localisation_eval/pf_authority", line 33, in <module>
+[pf_authority-3]     sys.exit(load_entry_point('group7-localisation-eval', 'console_scripts', 'pf_authority')())
+[pf_authority-3]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[pf_authority-3]   File "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/repository/src/group7_localisation_eval/group7_localisation_eval/pf_authority.py", line 138, in main
+[pf_authority-3]     node.destroy_node()
+[pf_authority-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1958, in destroy_node
+[pf_authority-3]     self.destroy_subscription(self._subscriptions[0])
+[pf_authority-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1854, in destroy_subscription
+[pf_authority-3]     subscription.destroy()
+[pf_authority-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/subscription.py", line 101, in destroy
+[pf_authority-3]     self.handle.destroy_when_not_in_use()
+[pf_authority-3] KeyboardInterrupt
+[ERROR] [lifecycle_manager-2]: process has died [pid 128767, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager_eval_map --params-file /tmp/launch_params_7jv5pvvf'].
+[ERROR] [map_server-1]: process has died [pid 128766, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_map_server/map_server --ros-args -r __node:=map_server --params-file /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/config/map_server.yaml'].
+[pf_authority-3] The following exception was never retrieved: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[ERROR] [pf_authority-3]: process has died [pid 128768, exit code -2, cmd '/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/repository/install/group7_localisation_eval/lib/group7_localisation_eval/pf_authority --ros-args -r __node:=particle_filter_node --params-file /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/config/pf.yaml --params-file /tmp/launch_params_ma1pxj51'].

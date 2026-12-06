@@ -1,0 +1,2 @@
+[INFO] [1796523415.082546147] [eval_clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[INFO] [1796523946.038540604] [rclcpp]: signal_handler(SIGINT/SIGTERM)

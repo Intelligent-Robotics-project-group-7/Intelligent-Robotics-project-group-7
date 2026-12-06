@@ -1,0 +1,9 @@
+pose_odom_node:
+  ros__parameters:
+    use_sim_time: true
+    publish_map_to_odom: true
+    initial_pose_x: -1.1902225383697321e-11
+    initial_pose_y: 8.470329472543003e-22
+    initial_pose_yaw: 1.5657417650285534e-12
+    map_frame: map
+    odom_frame: odom

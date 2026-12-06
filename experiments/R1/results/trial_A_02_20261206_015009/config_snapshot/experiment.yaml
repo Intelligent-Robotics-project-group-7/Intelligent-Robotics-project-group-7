@@ -1,0 +1,71 @@
+schema_version: 1
+map_ready: true
+alignment_ready: true
+route_validated: true
+world_name: group7_localisation_eval
+spawn_arguments:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+  yaw: 0.0
+spawn_world_pose:
+- 0.001995374244087228
+- -2.987660201288399e-06
+- 2.44164879173406e-05
+initial_map_pose:
+- -1.1902225383697321e-11
+- 8.470329472543003e-22
+- 1.5657417650285534e-12
+world_to_map_se2:
+- -0.001995374182446503
+- 3.036380228390078e-06
+- -2.4416486351598834e-05
+ground_truth:
+  topic: /sim_ground_truth_pose
+  type: nav_msgs/msg/Odometry
+  child_frame: turtlebot4
+  message_frame: group7_localisation_eval
+  model_to_base_se2:
+  - 0.0
+  - 0.0
+  - 0.0
+  extrinsic_verified: true
+timing:
+  evaluation_period_s: 0.1
+  match_tolerance_s: 0.1
+  estimate_max_age_s: 0.6
+  future_tolerance_s: 0.05
+  localisation_gap_abort_s: 2.0
+  minimum_coverage: 0.9
+  truth_speed_guard_mps: 1.0
+start_check:
+  position_m: 0.1
+  heading_deg: 5.0
+  spawn_position_m: 0.03
+  spawn_heading_deg: 3.0
+return_limits:
+  position_m: 0.2
+  heading_deg: 15.0
+timeouts:
+  initialisation_wall_s: 120.0
+  acceptance_wall_s: 15.0
+  goal_sim_s: 900.0
+  goal_wall_s: 2400.0
+  route_sim_s: 2400.0
+  route_wall_s: 7200.0
+undock:
+  max_attempts: 2
+  policy: One repeat after aborted native undock; abort trial if both fail.
+failure_policy: No waypoint retries; no skipping; terminate on first rejected/failed/canceled/timed-out
+  goal.
+initial_alignment_note: One frozen preparation-time registration; initial absolute
+  localisation error is excluded.
+noise_policy: Unmodified common wheel-odometry pose input; no added experiment noise.
+sampling_unit: One independently reset run; not individual pose samples.
+mapping_preparation:
+  do_loop_closing: true
+  sensor_rates_record: audit/manual_mapping/preparation_runtime_changes.json
+  tf_fix_record: audit/tf2_fix_provenance.json
+  periodic_native_graph_checkpoints: true
+  formal_trial: false
+route_id: R1

@@ -1,0 +1,7 @@
+{
+  "build": "3 selected ROS packages passed",
+  "tests": "37 passed",
+  "test_note": "A ROS object teardown warning followed the passing tests: cannot use Destroyable because destruction was requested.",
+  "new_host_live_reproduction": "not verified",
+  "raw_R1_files_sha256_verified": 576
+}

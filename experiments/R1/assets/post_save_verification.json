@@ -1,0 +1,59 @@
+{
+  "saved_files": {
+    "common_map.yaml": {
+      "bytes": 176,
+      "sha256": "098fa2eb3847037c7503ef186912c5986921d0b101e12d2f1a201d7ab649d3e6"
+    },
+    "common_map.pgm": {
+      "bytes": 162424,
+      "sha256": "dd4e32889f94f1c471f4fed4a0f9c5075afcb5ceffa7285990b64a357546539f"
+    },
+    "common_map.posegraph": {
+      "bytes": 67584396,
+      "sha256": "afe004c10a5f301d6dd4220dbbde9c01085b1ce0aabc72cb6ff4e6a6f63e6d67"
+    },
+    "common_map.data": {
+      "bytes": 58851558,
+      "sha256": "0a3c74340b9a42f299aa5c179dc19c6937f6a571787ac9b8f68113744c3ac339"
+    }
+  },
+  "native_localisation_reload": {
+    "scans": 2285,
+    "dataset_records": 2285,
+    "laser_models": 1,
+    "invalid_poses": 0,
+    "first_scan_s": 10.68,
+    "last_scan_s": 1469.94,
+    "lifecycle_inactive": true
+  },
+  "grid_dimensions": [
+    403,
+    403
+  ],
+  "resolution_m": 0.05000000074505806,
+  "world_to_map_se2": [
+    -0.001995374182446503,
+    3.036380228390078e-06,
+    -2.4416486351598834e-05
+  ],
+  "route_geometry_validated": true,
+  "native_checkpoint_count": 46,
+  "formal_trials_run": 0,
+  "review_note": "White is known free space; gray includes obstacle interiors. Geometry check is not a live three-arm navigation test.",
+  "tf_fix": {
+    "base_tag": "0.36.22",
+    "base_commit": "62335b1e1506785a283ba121f451bb962e9b6db3",
+    "fix_source_commit": "06e80a9880d396a2d1935aed8c4e11fa5d66e06f",
+    "changed_files": [
+      "tf2/src/buffer_core.cpp"
+    ],
+    "public_headers_changed": false,
+    "scope": "isolated study overlay only; system ROS installation untouched",
+    "patched_source_sha256": "35b12cd9f26ee24b7f22752697adc52ceabfabe1ad70c446122a6499dfa7b9c2",
+    "runtime_library_sha256": "d19a4cf98313b100c603237d6bfbb026c8be381ea7d536ca58348690b0a9a0e9",
+    "system_packages": [
+      "ros-jazzy-tf2 0.36.22-1noble.20260902.041654",
+      "ros-jazzy-tf2-ros 0.36.23-1noble.20261105.103321"
+    ]
+  }
+}

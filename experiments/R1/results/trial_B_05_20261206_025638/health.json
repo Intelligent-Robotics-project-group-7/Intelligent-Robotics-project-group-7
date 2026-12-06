@@ -1,0 +1,191 @@
+{
+  "trial_id": "trial_B_05_20261206_025638",
+  "group": "B",
+  "sim_s": 449.19500000000005,
+  "wall_monotonic_s": 42917.249108219,
+  "counts": {
+    "clock": 87160,
+    "odom_native": 4477,
+    "hazard": 27020,
+    "ground_truth_world": 4358,
+    "ground_truth_map": 4358,
+    "scan": 6603,
+    "pf_raw": 6594,
+    "estimate_nav_tf": 4350
+  },
+  "last_sources": {
+    "clock": 449.195,
+    "odom_native": 449.145,
+    "hazard": 449.19500000000005,
+    "ground_truth_world": 449.105,
+    "ground_truth_map": 449.105,
+    "scan": 449.15,
+    "pf_raw": 449.15,
+    "estimate_nav_tf": 449.095
+  },
+  "authority": {
+    "expected": "particle_filter_node",
+    "publishers": [
+      "particle_filter_node"
+    ],
+    "gids": [
+      "01108dd1441e0918ad1a335400001e03"
+    ],
+    "unresolved": [],
+    "valid": true
+  },
+  "scan": {
+    "stamp": 449.15,
+    "frame": "turtlebot4/rplidar_link/rplidar",
+    "n": 640
+  },
+  "odom": {
+    "stamp": 449.19,
+    "pose": [
+      -1.2177453121953867,
+      -0.5727476994701719,
+      -2.736579207098981
+    ],
+    "v": 8.448102417914506e-17,
+    "w": -1.284395301634362e-15,
+    "frame": "odom",
+    "child": "base_link"
+  },
+  "truth": {
+    "stamp": 449.185,
+    "world_base": [
+      -0.42638849764477554,
+      -0.09913098809068216,
+      2.958599228790411
+    ],
+    "map_base": [
+      -0.4283862921305406,
+      -0.09911754077197237,
+      2.9585748123040596
+    ]
+  },
+  "initial_truth": {
+    "stamp": 13.405,
+    "world_base": [
+      0.001995374244087228,
+      -2.9876602012884e-06,
+      2.44164879173406e-05
+    ],
+    "map_base": [
+      -1.1902225383697347e-11,
+      0.0,
+      1.5657417650285534e-12
+    ]
+  },
+  "estimate": {
+    "stamp": 449.095,
+    "pose": [
+      -0.4128774185057098,
+      -0.08021071063794308,
+      2.9580143669843353
+    ],
+    "valid": true
+  },
+  "pf_health": {
+    "provider": "particle_filter_node",
+    "sim_s": 449.12,
+    "valid": true,
+    "correction_source_sim_s": 449.08,
+    "last_scan_sim_s": 449.08,
+    "last_odom_sim_s": 449.095,
+    "max_correction_age_s": 0.6,
+    "dropped_stale_scans": 0,
+    "dropped_tf_scans": 0
+  },
+  "clock_resets": 0,
+  "hazard_messages": 27020,
+  "bumper_contact_episodes": 0,
+  "collision_scope": "Bumper hazard episodes only; not exhaustive body collision measurement.",
+  "truth_wrong_child": 0,
+  "truth_wrong_frame": 0,
+  "cmd_vel_publishers": [
+    "cmd_vel_bridge"
+  ],
+  "input_publishers": {
+    "/clock": [
+      {
+        "node": "eval_clock_bridge",
+        "type": "rosgraph_msgs/msg/Clock",
+        "gid": "0110a523ccc6150f97cc927600001703"
+      }
+    ],
+    "/scan": [
+      {
+        "node": "lidar_bridge",
+        "type": "sensor_msgs/msg/LaserScan",
+        "gid": "0110f3454fab1eff9c4992d500001803"
+      }
+    ],
+    "/odom": [
+      {
+        "node": "diffdrive_controller",
+        "type": "nav_msgs/msg/Odometry",
+        "gid": "0110d94b211086b99dbc6d3700007d03"
+      }
+    ],
+    "/sim_ground_truth_pose": [
+      {
+        "node": "pose_republisher_node",
+        "type": "nav_msgs/msg/Odometry",
+        "gid": "01107272bf86ec02a69ffa8900001903"
+      }
+    ]
+  },
+  "nodes": [
+    "hazards_vector_publisher",
+    "odom_base_tf_bridge",
+    "mock_publisher",
+    "buttons_msg_bridge",
+    "turtlebot4_node",
+    "map_server",
+    "turtlebot4_gz_hmi_node",
+    "dock_state_publisher",
+    "bumper_contact_bridge",
+    "sensors_node",
+    "cliff_front_right_bridge",
+    "cliff_side_left_bridge",
+    "joint_state_publisher",
+    "ir_intensity_front_center_left_bridge",
+    "ir_intensity_right_bridge",
+    "camera_bridge",
+    "wheel_status_publisher",
+    "kidnap_estimator_publisher",
+    "eval_tf_authority_audit",
+    "ir_intensity_front_right_bridge",
+    "lifecycle_manager_eval_map",
+    "ir_intensity_front_center_right_bridge",
+    "hmi_buttons_msg_bridge",
+    "pose_republisher_node",
+    "tf_odom_std_dock_link_publisher",
+    "eval_logger",
+    "ir_intensity_front_left_bridge",
+    "motion_control",
+    "particle_filter_node",
+    "ir_intensity_side_left_bridge",
+    "pose_bridge",
+    "ir_intensity_left_bridge",
+    "ui_mgr",
+    "eval_clock_bridge",
+    "ir_intensity_vector_publisher",
+    "cliff_front_left_bridge",
+    "robot_state_publisher",
+    "hmi_display_msg_bridge",
+    "gz_ros_control",
+    "controller_manager",
+    "joint_state_broadcaster",
+    "diffdrive_controller",
+    "camera_stf",
+    "interface_buttons_node",
+    "cliff_side_right_bridge",
+    "lidar_bridge",
+    "robot_state",
+    "hmi_led_msg_bridge",
+    "rplidar_stf",
+    "cmd_vel_bridge"
+  ]
+}

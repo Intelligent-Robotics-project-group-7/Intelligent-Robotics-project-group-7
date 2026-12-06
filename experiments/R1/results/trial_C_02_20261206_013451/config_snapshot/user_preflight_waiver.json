@@ -1,0 +1,51 @@
+{
+  "authorized": true,
+  "instruction_zh": "直接开始实验，跳过验证",
+  "client_date": "2026-12-06",
+  "recorded_unix_s": 1796513337.1941054,
+  "scope": "Skip remaining preparation pilots; retain per-trial startup checks, raw logging, failures and the first-45 data review.",
+  "completed_or_failed_pilots_preserved": [
+    {
+      "route_id": "R1",
+      "group": "A",
+      "block": 1,
+      "directory": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/pilot_results/pilot_A_01_20261205_224143",
+      "process_exit": 0,
+      "route_complete": true,
+      "valid_for_comparison": true,
+      "initialisation_invalid": false
+    },
+    {
+      "route_id": "R1",
+      "group": "B",
+      "block": 1,
+      "directory": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/pilot_results/pilot_B_01_20261205_225106",
+      "process_exit": 0,
+      "route_complete": true,
+      "valid_for_comparison": true,
+      "initialisation_invalid": false
+    },
+    {
+      "route_id": "R1",
+      "group": "C",
+      "block": 1,
+      "directory": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/pilot_results/pilot_C_01_20261205_225954",
+      "process_exit": 0,
+      "route_complete": true,
+      "valid_for_comparison": true,
+      "initialisation_invalid": false
+    },
+    {
+      "route_id": "R2",
+      "group": "A",
+      "block": 1,
+      "directory": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R2/pilot_results/pilot_A_01_20261205_231549",
+      "process_exit": 0,
+      "route_complete": false,
+      "valid_for_comparison": false,
+      "initialisation_invalid": false
+    }
+  ],
+  "remaining_pilots_are_not_claimed_validated": true,
+  "controls": "Existing frozen routes, algorithms, robot, physics, sensor rates, seeds, deadlines and tolerances unchanged."
+}

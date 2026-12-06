@@ -1,0 +1,135 @@
+{
+  "scope": "IDENTICAL_CONTROL_FOR_ALL_LOCALISATION_ARMS",
+  "policy": {
+    "scope": "COMMON_ALL_ARMS_ALL_ROUTES",
+    "rates_hz": {
+      "lidar": 15.0,
+      "rgbd": 0.2,
+      "cliff": 10.0,
+      "ir": 5.0,
+      "dock_buoys": 2.0
+    },
+    "note": "Frozen before measured trials; camera does not provide localisation or navigation input."
+  },
+  "requests": [
+    {
+      "service": "/world/group7_localisation_eval/model/standard_dock/link/green_buoy_link/sensor/green_buoy/scan/set_rate",
+      "rate_hz": 2.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/standard_dock/link/halo_link/sensor/halo/scan/set_rate",
+      "rate_hz": 2.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/standard_dock/link/red_buoy_link/sensor/red_buoy/scan/set_rate",
+      "rate_hz": 2.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/standard_dock/link/yellow_buoy_link/sensor/yellow_buoy/scan/set_rate",
+      "rate_hz": 2.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_front_left/scan/set_rate",
+      "rate_hz": 10.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_front_right/scan/set_rate",
+      "rate_hz": 10.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_side_left/scan/set_rate",
+      "rate_hz": 10.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_side_right/scan/set_rate",
+      "rate_hz": 10.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_center_left/sensor/ir_intensity_front_center_left/scan/set_rate",
+      "rate_hz": 5.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_center_right/sensor/ir_intensity_front_center_right/scan/set_rate",
+      "rate_hz": 5.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_left/sensor/ir_intensity_front_left/scan/set_rate",
+      "rate_hz": 5.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_right/sensor/ir_intensity_front_right/scan/set_rate",
+      "rate_hz": 5.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_left/sensor/ir_intensity_left/scan/set_rate",
+      "rate_hz": 5.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_right/sensor/ir_intensity_right/scan/set_rate",
+      "rate_hz": 5.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_side_left/sensor/ir_intensity_side_left/scan/set_rate",
+      "rate_hz": 5.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/set_rate",
+      "rate_hz": 0.2,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    },
+    {
+      "service": "/world/group7_localisation_eval/model/turtlebot4/link/rplidar_link/sensor/rplidar/scan/set_rate",
+      "rate_hz": 15.0,
+      "exit": 0,
+      "response": "",
+      "stderr": ""
+    }
+  ]
+}

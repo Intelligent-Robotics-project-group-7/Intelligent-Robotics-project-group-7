@@ -1,0 +1,103 @@
+{
+  "generated_unix_s": 1796559440.872063,
+  "base_experiment_commit": "eeb8d31cc53af9873e57e223a0f52a85ff250e39",
+  "records": [
+    {
+      "path": "README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "2626e9145e84aaf5b8e527fedc77be9298a0e72f",
+      "blob": "b173c8ede3e4588487446b6538bd2e98dd223ce7",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "group7_web_console/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "8226aef1d592e768ec5355dd9f56182408c2db2e",
+      "blob": "e3602e8ebe035a4c38e682d7b6120b85c1359f97",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/Dynamic_Window/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "8226aef1d592e768ec5355dd9f56182408c2db2e",
+      "blob": "18078ae49e2df72945d7f353f3fad1d204f142cb",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "8226aef1d592e768ec5355dd9f56182408c2db2e",
+      "blob": "7d061b303a84afea31f13f82cf9d7807e36adec6",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/localisation_mapping/README.md",
+      "source_ref": "origin/feature/no-slam-trials",
+      "readme_commit": "8edf2a8e39a3efcb6e8da19c8506e25a89758b92",
+      "blob": "da3b53d26d63443ad9697e9be895973cdd786dfd",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/meg_navigation/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "532da31eda015cb8b8a1d3f532b0d4dabd2a8cd3",
+      "blob": "c5bf366d27ca55edcaf7b958432d4e33daf968de",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/robot-CV/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "e97789b5e3b8ba923b0f05088591c6bfd9d4e566",
+      "blob": "0b6786af480f61821edeb13b9f4d8e3100fa9e67",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/robotcv2/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "532da31eda015cb8b8a1d3f532b0d4dabd2a8cd3",
+      "blob": "07a36eb1bd3256645831a57d4903fc1e5e11ed6e",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/robotcv3/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "2a4a8123f98427560835698040983ac3267fd8a0",
+      "blob": "c8cbcfa17823146807d1420103b23c47c47bc4a6",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/robotcv3/evidence/group7_head_accuracy/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "2a4a8123f98427560835698040983ac3267fd8a0",
+      "blob": "7bdfbf6786236b0412f43cbad63bf8885393b67f",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/robotcv3/evidence/group7_leg_geometry/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "2a4a8123f98427560835698040983ac3267fd8a0",
+      "blob": "38fec75cd2a9875640085b05df6030609ab80347",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    },
+    {
+      "path": "src/turtlebot4_scene/README.md",
+      "source_ref": "origin/main",
+      "readme_commit": "29e0633fcde90b39adab7fee151bb2598b3da028",
+      "blob": "b0a3c5ba456941c5b8da79822f11ab63dfe35aea",
+      "verbatim": true,
+      "source_rule": "Most recent README-changing commit among fetched GitHub remote branches; prefer main on equal timestamps."
+    }
+  ],
+  "scope": "Existing team README paths only; local experimental documentation is maintained separately in English."
+}

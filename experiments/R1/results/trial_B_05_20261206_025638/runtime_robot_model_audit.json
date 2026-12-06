@@ -1,0 +1,29 @@
+{
+  "valid": true,
+  "only_allowed_sampling_changes": true,
+  "body_tf_and_localisation_lidar_unchanged": true,
+  "mapping_model_sha256": "0887c9c5ab9bb66fd1410efa57f9a01e6ef66ef31ff21a235273d467b6f8b1f7",
+  "runtime_model_sha256": "8f152fbf421fe0cc0c3c4a8d4b165459c477ac2ecdc1ae491a5965a901559052",
+  "changes": [
+    {
+      "sensor": "cliff_front_left",
+      "samples_before": 1,
+      "samples_after": 3
+    },
+    {
+      "sensor": "cliff_front_right",
+      "samples_before": 1,
+      "samples_after": 3
+    },
+    {
+      "sensor": "cliff_side_left",
+      "samples_before": 1,
+      "samples_after": 3
+    },
+    {
+      "sensor": "cliff_side_right",
+      "samples_before": 1,
+      "samples_after": 3
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "trial_id": "trial_C_04_20261206_024403",
+  "group": "C",
+  "state": "SUCCEEDED",
+  "route_complete": true,
+  "completed_waypoints": 4,
+  "expected_waypoints": 4,
+  "failure_reason": null,
+  "initialisation_invalid": false,
+  "navigation_sim_s": 582.47,
+  "navigation_wall_s": 669.1162486560061,
+  "failed_elapsed_sim_s": null,
+  "failed_elapsed_wall_s": null,
+  "rmse_xy_m": 1.0073846498617287,
+  "rmse_yaw_deg": 19.575417954778562,
+  "mean_position_error_m": 0.8907475390759587,
+  "max_position_error_m": 1.3893065366304294,
+  "distance_gt_m": 11.498970991096652,
+  "distance_gt_partial_m": 11.498970991096652,
+  "return_position_error_m": 0.8951629328248943,
+  "return_heading_error_deg": 42.02153798507131,
+  "return_true_success": false,
+  "bumper_contact_episodes": 0,
+  "manual_intervention": "not_independently_measured",
+  "paired_count": 5825,
+  "discarded_estimate_count": 0,
+  "effective_pose_coverage": 0.9998283261802575,
+  "valid_for_comparison": true,
+  "alignment": "fixed preparation-time SE2; initial absolute registration error excluded",
+  "comparison_invalid_reasons": [],
+  "raw_estimator_source": "odom_map_raw",
+  "tf_authority": {
+    "expected": "pose_odom_node",
+    "publishers": [
+      "pose_odom_node"
+    ],
+    "gids": [
+      "0110071faaa155e87f3b28b900001703"
+    ],
+    "unresolved": [],
+    "valid": true
+  },
+  "collision_scope": "Bumper hazard messages only; not exhaustive body contacts.",
+  "effective_sim_wall_ratio": 0.8705064346740277,
+  "raw_estimator_gaps": {
+    "sample_count": 36113,
+    "longest_gap_sim_s": 0.03000000000002956
+  },
+  "estimate_total_count": 5825,
+  "truth_samples_in_window": 5825,
+  "discard_reasons": {},
+  "expected_pose_bins": 5825,
+  "paired_gaps": {
+    "sample_count": 5825,
+    "longest_gap_sim_s": 0.125
+  },
+  "estimate_gaps": {
+    "sample_count": 5825,
+    "longest_gap_sim_s": 0.125
+  },
+  "mean_bracket_dt_s": 0.060507296137336374,
+  "max_bracket_dt_s": 0.09500000000002728,
+  "distance_gt_grid_coverage": 1.0,
+  "truth_discontinuities": 0,
+  "return_reference": "Final stopped true pose versus fixed final waypoint; no per-trial reset alignment",
+  "recovery_count": 14,
+  "goal_retry_count": 0,
+  "waypoint_outcomes": [
+    {
+      "trial_id": "trial_C_04_20261206_024403",
+      "group": "C",
+      "event": "goal_finished",
+      "sim_s": 464.31500000000005,
+      "wall_monotonic_s": 42168.41909929,
+      "wall_unix_s": 1796525605.9848661,
+      "waypoint_id": "south",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "number_of_recoveries": 14,
+      "target": {
+        "id": "south",
+        "x": -0.002105248371017781,
+        "y": -4.4999969622784,
+        "yaw": -2.4416486351598834e-05,
+        "configured_world_pose": [
+          0.0,
+          -4.5,
+          0.0
+        ]
+      }
+    },
+    {
+      "trial_id": "trial_C_04_20261206_024403",
+      "group": "C",
+      "event": "goal_finished",
+      "sim_s": 492.29,
+      "wall_monotonic_s": 42200.063221894,
+      "wall_unix_s": 1796525637.6289887,
+      "waypoint_id": "east_turn",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "number_of_recoveries": 0,
+      "target": {
+        "id": "east_turn",
+        "x": 0.5978947514501327,
+        "y": -4.500011612170209,
+        "yaw": 1.570771910308545,
+        "configured_world_pose": [
+          0.6,
+          -4.5,
+          1.5707963267948966
+        ]
+      }
+    },
+    {
+      "trial_id": "trial_C_04_20261206_024403",
+      "group": "C",
+      "event": "goal_finished",
+      "sim_s": 591.855,
+      "wall_monotonic_s": 42314.223807202,
+      "wall_unix_s": 1796525751.789574,
+      "waypoint_id": "return_corridor",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "number_of_recoveries": 0,
+      "target": {
+        "id": "return_corridor",
+        "x": -0.4020149072522929,
+        "y": -0.7999871967867661,
+        "yaw": 1.570771910308545,
+        "configured_world_pose": [
+          -0.4,
+          -0.8,
+          1.5707963267948966
+        ]
+      }
+    },
+    {
+      "trial_id": "trial_C_04_20261206_024403",
+      "group": "C",
+      "event": "goal_finished",
+      "sim_s": 619.64,
+      "wall_monotonic_s": 42346.028000621,
+      "wall_unix_s": 1796525783.5937672,
+      "waypoint_id": "home",
+      "status": "SUCCEEDED",
+      "action_status": 4,
+      "error_code": 0,
+      "error_msg": "",
+      "number_of_recoveries": 0,
+      "target": {
+        "id": "home",
+        "x": -0.4000000000119022,
+        "y": -6.262967033009159e-13,
+        "yaw": -3.1415926535882277,
+        "configured_world_pose": [
+          -0.3980046256366798,
+          -1.2754255367254222e-05,
+          -3.1415682371018763
+        ]
+      }
+    }
+  ],
+  "collision_measurement_coverage": "available"
+}
