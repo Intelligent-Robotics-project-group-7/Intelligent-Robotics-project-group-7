@@ -1,0 +1,226 @@
+{
+  "complete": true,
+  "native_manager_active": true,
+  "records": [
+    {
+      "service": "/controller_server/get_state",
+      "wall_s": 2.2825609680003254,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=1, label='unconfigured'))"
+    },
+    {
+      "service": "/controller_server/change_state",
+      "wall_s": 2.631412320999516,
+      "response": "lifecycle_msgs.srv.ChangeState_Response(success=True)"
+    },
+    {
+      "service": "/controller_server/get_state",
+      "wall_s": 0.018454475997714326,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/smoother_server/get_state",
+      "wall_s": 0.01755099500223878,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=1, label='unconfigured'))"
+    },
+    {
+      "service": "/smoother_server/change_state",
+      "wall_s": 0.13045776299986755,
+      "response": "lifecycle_msgs.srv.ChangeState_Response(success=True)"
+    },
+    {
+      "service": "/smoother_server/get_state",
+      "wall_s": 0.017879281997011276,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/planner_server/get_state",
+      "wall_s": 0.02463257700219401,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=1, label='unconfigured'))"
+    },
+    {
+      "service": "/planner_server/change_state",
+      "wall_s": 0.49802374800128746,
+      "response": "lifecycle_msgs.srv.ChangeState_Response(success=True)"
+    },
+    {
+      "service": "/planner_server/get_state",
+      "wall_s": 0.021214832999248756,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/behavior_server/get_state",
+      "wall_s": 0.012624053997569717,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=1, label='unconfigured'))"
+    },
+    {
+      "service": "/behavior_server/change_state",
+      "wall_s": 0.21555353499934427,
+      "response": "lifecycle_msgs.srv.ChangeState_Response(success=True)"
+    },
+    {
+      "service": "/behavior_server/get_state",
+      "wall_s": 0.010918171999946935,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/bt_navigator/get_state",
+      "wall_s": 0.025359561997902347,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=1, label='unconfigured'))"
+    },
+    {
+      "service": "/bt_navigator/change_state",
+      "wall_s": 0.5199032259988599,
+      "response": "lifecycle_msgs.srv.ChangeState_Response(success=True)"
+    },
+    {
+      "service": "/bt_navigator/get_state",
+      "wall_s": 0.0066800170025089756,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/velocity_smoother/get_state",
+      "wall_s": 0.008773378998739645,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=1, label='unconfigured'))"
+    },
+    {
+      "service": "/velocity_smoother/change_state",
+      "wall_s": 0.057406658997933846,
+      "response": "lifecycle_msgs.srv.ChangeState_Response(success=True)"
+    },
+    {
+      "service": "/velocity_smoother/get_state",
+      "wall_s": 0.015111868000531103,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/collision_monitor/get_state",
+      "wall_s": 0.004520496000623098,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=1, label='unconfigured'))"
+    },
+    {
+      "service": "/collision_monitor/change_state",
+      "wall_s": 0.1875675429982948,
+      "response": "lifecycle_msgs.srv.ChangeState_Response(success=True)"
+    },
+    {
+      "service": "/collision_monitor/get_state",
+      "wall_s": 0.004475677000300493,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/controller_server/get_state",
+      "wall_s": 0.0012088160001439974,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/controller_server/get_state",
+      "wall_s": 0.004053952001413563,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/smoother_server/get_state",
+      "wall_s": 0.01000786799704656,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/smoother_server/get_state",
+      "wall_s": 0.0025274679974245373,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/planner_server/get_state",
+      "wall_s": 0.0013424579992715735,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/planner_server/get_state",
+      "wall_s": 0.003224184998543933,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/behavior_server/get_state",
+      "wall_s": 0.015186693002760876,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/behavior_server/get_state",
+      "wall_s": 0.01704454599894234,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/bt_navigator/get_state",
+      "wall_s": 0.0013363309990381822,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/bt_navigator/get_state",
+      "wall_s": 0.11691467899800045,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/velocity_smoother/get_state",
+      "wall_s": 0.0135195750008279,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/velocity_smoother/get_state",
+      "wall_s": 0.005333035001967801,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/collision_monitor/get_state",
+      "wall_s": 0.025070080999284983,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/collision_monitor/get_state",
+      "wall_s": 0.007448292999470141,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=2, label='inactive'))"
+    },
+    {
+      "service": "/lifecycle_manager_navigation/manage_nodes",
+      "wall_s": 2.5880440889995953,
+      "response": "nav2_msgs.srv.ManageLifecycleNodes_Response(success=True)"
+    },
+    {
+      "service": "/lifecycle_manager_navigation/is_active",
+      "wall_s": 0.01905384400015464,
+      "response": "std_srvs.srv.Trigger_Response(success=True, message='')"
+    },
+    {
+      "service": "/controller_server/get_state",
+      "wall_s": 0.003079553000134183,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=3, label='active'))"
+    },
+    {
+      "service": "/smoother_server/get_state",
+      "wall_s": 0.012651445002120454,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=3, label='active'))"
+    },
+    {
+      "service": "/planner_server/get_state",
+      "wall_s": 0.01392620399929001,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=3, label='active'))"
+    },
+    {
+      "service": "/behavior_server/get_state",
+      "wall_s": 0.0034019650011032354,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=3, label='active'))"
+    },
+    {
+      "service": "/bt_navigator/get_state",
+      "wall_s": 0.1041516449986375,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=3, label='active'))"
+    },
+    {
+      "service": "/velocity_smoother/get_state",
+      "wall_s": 0.016570553001656663,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=3, label='active'))"
+    },
+    {
+      "service": "/collision_monitor/get_state",
+      "wall_s": 0.010332333000405924,
+      "response": "lifecycle_msgs.srv.GetState_Response(current_state=lifecycle_msgs.msg.State(id=3, label='active'))"
+    }
+  ]
+}

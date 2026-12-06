@@ -1,0 +1,25 @@
+{
+  "upstream_world": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/repository/src/turtlebot4_scene/group7_test.sdf",
+  "upstream_sha256": "76a69f0b49c1c8ece8bad57fc6296fe413c7f592b8312e82536b76c3f720fa3a",
+  "world_name": "group7_localisation_eval",
+  "world_sha256": "aa16459e2dc5b2ca2d4fcbc3b23e7bab092368a0beaae6f6b506a937b60574ef",
+  "max_step_size_s": 0.005,
+  "real_time_factor_target": 1.0,
+  "spawn_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spawn_arguments": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "yaw": 0.0
+  },
+  "changes": [
+    "Dedicated world name",
+    "max_step_size changed from 0.1 to 0.005 before any trial"
+  ],
+  "reference_point": "Gazebo model turtlebot4; base_link planar extrinsic to verify live",
+  "preparation_is_scored": false
+}

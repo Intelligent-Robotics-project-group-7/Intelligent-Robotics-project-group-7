@@ -1,0 +1,32 @@
+定位闭环评估 / Closed-loop localisation evaluation
+统计单位为每轮独立试验；不把位姿帧当作独立重复。 / Trials, not pose samples, are statistical units.
+A: route completion 5/5; valid localisation trials 5
+A rmse_xy_m: {"n": 5, "mean": 0.010256812495567346, "sample_sd": 0.0015780569379295437, "median": 0.010236314970439133}
+A rmse_yaw_deg: {"n": 5, "mean": 1.148775609717464, "sample_sd": 0.2051874717805284, "median": 1.0145627353375424}
+A navigation_sim_s: {"n": 5, "mean": 388.01000000000005, "sample_sd": 7.17359045388013, "median": 388.34000000000003}
+A navigation_wall_s: {"n": 5, "mean": 452.93034346819985, "sample_sd": 13.160825754937429, "median": 456.95463096899766}
+A distance_gt_m: {"n": 5, "mean": 10.260520552973786, "sample_sd": 0.035449431088866105, "median": 10.259620027908786}
+A return_position_error_m: {"n": 5, "mean": 0.08991206872812828, "sample_sd": 0.004243020977389304, "median": 0.08951154149591029}
+A return_heading_error_deg: {"n": 5, "mean": 11.802077914868303, "sample_sd": 0.6571369284351358, "median": 11.693514639610362}
+A effective_pose_coverage: {"n": 5, "mean": 0.9696976313056461, "sample_sd": 0.001084479687165618, "median": 0.9698846371736393}
+B: route completion 5/5; valid localisation trials 5
+B rmse_xy_m: {"n": 5, "mean": 0.030199759432125974, "sample_sd": 0.005730280344811335, "median": 0.02637153143433537}
+B rmse_yaw_deg: {"n": 5, "mean": 0.21330795646021317, "sample_sd": 0.13476977465241174, "median": 0.11878050479006831}
+B navigation_sim_s: {"n": 5, "mean": 414.884, "sample_sd": 48.829212747084114, "median": 408.6}
+B navigation_wall_s: {"n": 5, "mean": 490.91659016320193, "sample_sd": 50.633396554998576, "median": 480.28065689300274}
+B distance_gt_m: {"n": 5, "mean": 10.31975859464845, "sample_sd": 0.1368276326707311, "median": 10.300170923577667}
+B return_position_error_m: {"n": 5, "mean": 0.1252940112015246, "sample_sd": 0.03065372457560724, "median": 0.10783111701311478}
+B return_heading_error_deg: {"n": 5, "mean": 10.773763000677045, "sample_sd": 0.34380957375086874, "median": 10.555737169983377}
+B effective_pose_coverage: {"n": 5, "mean": 0.9712241094337073, "sample_sd": 0.002316534707904914, "median": 0.9710513053119767}
+C: route completion 5/5; valid localisation trials 5
+C rmse_xy_m: {"n": 5, "mean": 0.889354208708431, "sample_sd": 0.09385302577770069, "median": 0.8391362504157459}
+C rmse_yaw_deg: {"n": 5, "mean": 20.846612981346283, "sample_sd": 0.7211181549606925, "median": 21.14547771197122}
+C navigation_sim_s: {"n": 5, "mean": 497.44800000000004, "sample_sd": 146.33986955030406, "median": 398.48}
+C navigation_wall_s: {"n": 5, "mean": 569.2498863453999, "sample_sd": 175.51043406497521, "median": 461.72122034899803}
+C distance_gt_m: {"n": 5, "mean": 10.839428127694683, "sample_sd": 0.7962714954980656, "median": 10.319612512170178}
+C return_position_error_m: {"n": 5, "mean": 0.8659258841207887, "sample_sd": 0.019219791758756915, "median": 0.8670128471115294}
+C return_heading_error_deg: {"n": 5, "mean": 41.8124616061686, "sample_sd": 0.2495507831091762, "median": 41.88698589426579}
+C effective_pose_coverage: {"n": 5, "mean": 0.969882073003793, "sample_sd": 0.0015880182207757714, "median": 0.9693083718129188}
+失败与初始化无效试验均保留；成功耗时与失败终止时间分开。 / Failures and invalid starts are retained; completion and failure elapsed times are separate.
+首帧地图注册已冻结，初始绝对定位误差未包含；无完整碰撞观测时不声称无碰撞。 / Registration is fixed; initial absolute localisation error is excluded; missing collision observations do not imply collision-free operation.
+这些结果比较实际 Nav2 闭环配置，不与未知环境搜救实验混合。 / These closed-loop results are separate from the unknown-environment rescue study.

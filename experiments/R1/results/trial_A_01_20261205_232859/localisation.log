@@ -1,0 +1,76 @@
+[INFO] [launch]: All log files can be found below /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/audit/ros_logs/2026-12-05-23-29-39-453291-lucas-VMware-Virtual-Platform-70137
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [70222]
+[INFO] [lifecycle_manager-2]: process started with pid [70223]
+[INFO] [localization_slam_toolbox_node-3]: process started with pid [70224]
+[lifecycle_manager-2] [INFO] [1796513380.061062053] [lifecycle_manager_eval_map]: Creating
+[lifecycle_manager-2] [INFO] [1796513380.076288090] [lifecycle_manager_eval_map]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[localization_slam_toolbox_node-3] [INFO] [1796513380.106313860] [slam_toolbox]: Node using stack size 40000000
+[map_server-1] [INFO] [1796513380.292985909] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796513380.293080186] [map_server]: Creating
+[localization_slam_toolbox_node-3] [INFO] [1796513380.475761547] [slam_toolbox]: Configuring
+[localization_slam_toolbox_node-3] [INFO] [1796513380.622624806] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[lifecycle_manager-2] [INFO] [1796513380.630788451] [lifecycle_manager_eval_map]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-2] [INFO] [1796513380.631614376] [lifecycle_manager_eval_map]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1796513380.633650134] [map_server]: Configuring
+[map_server-1] [INFO] [1796513380.633748549] [map_io]: Loading yaml file: /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.yaml
+[map_server-1] [INFO] [1796513380.635361967] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796513380.635585017] [map_io]: origin[0]: -10.058
+[map_server-1] [INFO] [1796513380.635591940] [map_io]: origin[1]: -10.0583
+[map_server-1] [INFO] [1796513380.635594895] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796513380.635597821] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1796513380.635600486] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796513380.635662112] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796513380.635672682] [map_io]: negate: 0
+[map_server-1] [INFO] [1796513380.637193215] [map_io]: Loading image_file: /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.pgm
+[localization_slam_toolbox_node-3] [INFO] [1796513380.640592400] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[map_server-1] [INFO] [1796513380.658960502] [map_io]: Read map /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.pgm: 403 X 403 map @ 0.05 m/cell
+[lifecycle_manager-2] [INFO] [1796513380.720586537] [lifecycle_manager_eval_map]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1796513380.721033063] [map_server]: Activating
+[map_server-1] [INFO] [1796513380.721177515] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1796513380.849156836] [lifecycle_manager_eval_map]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1796513380.849214665] [lifecycle_manager_eval_map]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-2] [INFO] [1796513380.849222770] [lifecycle_manager_eval_map]: [34m[1mCreating bond timer...[0m[0m
+[localization_slam_toolbox_node-3] Load From File /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.posegraph 
+[localization_slam_toolbox_node-3] Mapper <- Module
+[localization_slam_toolbox_node-3] Mapper <- m_pSequentialScanMatcher
+[localization_slam_toolbox_node-3] Mapper <- m_pGraph
+[localization_slam_toolbox_node-3] MapperGraph <- Graph; Graph <- m_Edges; Graph <- m_Vertices
+[localization_slam_toolbox_node-3] MapperGraph <- m_pMapper; MapperGraph <- m_pLoopScanMatcher; MapperGraph <- m_pTraversal
+[localization_slam_toolbox_node-3] Mapper <- m_pMapperSensorManager
+[localization_slam_toolbox_node-3] MapperSensorManager <- m_ScanManagers; MapperSensorManager <- m_Scans
+[localization_slam_toolbox_node-3] Mapper <- m_Listeners
+[localization_slam_toolbox_node-3] **Finished serializing Mapper**
+[localization_slam_toolbox_node-3] Load From File
+[localization_slam_toolbox_node-3] **Serializing Dataset**
+[localization_slam_toolbox_node-3] Dataset <- m_SensorNameLookup
+[localization_slam_toolbox_node-3] Dataset <- m_Data
+[localization_slam_toolbox_node-3] Dataset <- m_Lasers
+[localization_slam_toolbox_node-3] Dataset <- m_pDatasetInfo
+[localization_slam_toolbox_node-3] **Finished serializing Dataset**
+[localization_slam_toolbox_node-3] Registering sensor: [Custom Described Lidar]
+[localization_slam_toolbox_node-3] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[localization_slam_toolbox_node-3] W20261205 23:29:41.513983 70224 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[localization_slam_toolbox_node-3] [INFO] [1796513381.544059508] [slam_toolbox]: Activating
+[localization_slam_toolbox_node-3] Registering sensor: [Custom Described Lidar]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[localization_slam_toolbox_node-3] [INFO] [1796513891.841587283] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 70223]
+[INFO] [map_server-1]: process has finished cleanly [pid 70222]
+[map_server-1] [INFO] [1796513891.841633660] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-1] [INFO] [1796513891.841717568] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1796513891.841772782] [map_server]: Deactivating
+[map_server-1] [INFO] [1796513891.841795665] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1796513891.842018325] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-2] [INFO] [1796513891.842081884] [lifecycle_manager_eval_map]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_eval_map)
+[lifecycle_manager-2] [INFO] [1796513891.842109266] [lifecycle_manager_eval_map]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [localization_slam_toolbox_node-3]: sending signal 'SIGINT' to process[localization_slam_toolbox_node-3]
+[map_server-1] [INFO] [1796513891.852321243] [map_server]: Cleaning up
+[map_server-1] [INFO] [1796513891.852359134] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1796513891.894294539] [map_server]: Destroying
+[lifecycle_manager-2] [INFO] [1796513891.892714224] [lifecycle_manager_eval_map]: Destroying lifecycle_manager_eval_map
+[localization_slam_toolbox_node-3] Unregistering sensor: Custom Described Lidar
+[ERROR] [localization_slam_toolbox_node-3]: process has died [pid 70224, exit code -2, cmd '/opt/ros/jazzy/lib/slam_toolbox/localization_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/config/slam_localisation.yaml --params-file /tmp/launch_params_rr4ok43u -r map:=/slam_reference_map -r map_metadata:=/slam_reference_map_metadata'].

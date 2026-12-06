@@ -1,0 +1,12 @@
+--- a/urdf/sensors/cliff_sensor.urdf.xacro
++++ b/urdf/sensors/cliff_sensor.urdf.xacro
+@@ -9,7 +9,8 @@
+   <xacro:property name="fov_rad"             value="${fov_deg*deg2rad}"/>
+   <xacro:property name="min_range"           value="${0.01*cm2m}"/>
+   <xacro:property name="max_range"           value="${15*cm2m}"/>
+-  <xacro:property name="samples"             value="${fov_deg/5}"/>
++  <!-- ZH: 保留5度视场，使用3条射线测试单像素无穷读数。 EN: Keep the 5-degree FOV; test three rays against single-pixel infinite readings. -->
++  <xacro:property name="samples"             value="3"/>
+   <xacro:property name="sensor_name"         value="cliff_${name}"/>
+   <xacro:property name="detection_threshold" value="${8*cm2m}"/>
+ 

@@ -1,0 +1,288 @@
+[INFO] [launch]: All log files can be found below /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/audit/ros_logs/2026-12-06-02-08-18-729343-lucas-VMware-Virtual-Platform-118904
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [118937]
+[INFO] [joint_state_publisher-2]: process started with pid [118938]
+[INFO] [robot_state_publisher-3]: process started with pid [118939]
+[INFO] [static_transform_publisher-4]: process started with pid [118940]
+[INFO] [create-5]: process started with pid [118941]
+[INFO] [create-6]: process started with pid [118942]
+[INFO] [parameter_bridge-7]: process started with pid [118943]
+[INFO] [parameter_bridge-8]: process started with pid [118944]
+[INFO] [parameter_bridge-9]: process started with pid [118945]
+[INFO] [parameter_bridge-10]: process started with pid [118946]
+[INFO] [parameter_bridge-11]: process started with pid [118947]
+[INFO] [parameter_bridge-12]: process started with pid [118948]
+[INFO] [parameter_bridge-13]: process started with pid [118949]
+[INFO] [parameter_bridge-14]: process started with pid [118950]
+[INFO] [parameter_bridge-15]: process started with pid [118953]
+[INFO] [parameter_bridge-16]: process started with pid [118954]
+[INFO] [parameter_bridge-17]: process started with pid [118955]
+[INFO] [parameter_bridge-18]: process started with pid [118956]
+[INFO] [parameter_bridge-19]: process started with pid [118959]
+[INFO] [parameter_bridge-20]: process started with pid [118960]
+[INFO] [parameter_bridge-21]: process started with pid [118961]
+[INFO] [parameter_bridge-22]: process started with pid [118962]
+[INFO] [parameter_bridge-23]: process started with pid [118963]
+[INFO] [parameter_bridge-24]: process started with pid [118964]
+[INFO] [parameter_bridge-25]: process started with pid [118965]
+[INFO] [parameter_bridge-26]: process started with pid [118968]
+[INFO] [parameter_bridge-27]: process started with pid [118969]
+[INFO] [turtlebot4_node-28]: process started with pid [118970]
+[INFO] [turtlebot4_gz_hmi_node-29]: process started with pid [118973]
+[INFO] [spawner-30]: process started with pid [118978]
+[INFO] [hazards_vector_publisher-31]: process started with pid [118979]
+[INFO] [ir_intensity_vector_publisher-32]: process started with pid [118980]
+[INFO] [motion_control-33]: process started with pid [118983]
+[INFO] [wheel_status_publisher-34]: process started with pid [118991]
+[INFO] [mock_publisher-35]: process started with pid [118994]
+[INFO] [robot_state-36]: process started with pid [118995]
+[INFO] [kidnap_estimator_publisher-37]: process started with pid [118999]
+[INFO] [ui_mgr-38]: process started with pid [119002]
+[INFO] [pose_republisher_node-39]: process started with pid [119003]
+[INFO] [sensors_node-40]: process started with pid [119009]
+[INFO] [interface_buttons_node-41]: process started with pid [119015]
+[INFO] [static_transform_publisher-42]: process started with pid [119022]
+[INFO] [static_transform_publisher-43]: process started with pid [119023]
+[robot_state_publisher-1] [WARN] [1796522899.453166025] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1796522899.453317771] [robot_state_publisher]: Robot initialized
+[static_transform_publisher-4] [WARN] [1796522899.457346881] []: Old-style arguments are deprecated; see --help for new-style arguments
+[static_transform_publisher-4] [INFO] [1796522899.486803912] [tf_odom_std_dock_link_publisher]: Spinning until stopped - publishing transform
+[static_transform_publisher-4] translation: ('0.157000', '0.000000', '0.000000')
+[static_transform_publisher-4] rotation: ('0.000000', '0.000000', '1.000000', '0.000000')
+[static_transform_publisher-4] from 'odom' to 'std_dock_link'
+[robot_state_publisher-3] [WARN] [1796522899.503402600] [kdl_parser]: The root link std_dock_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-3] [INFO] [1796522899.503477310] [dock_state_publisher]: Robot initialized
+[create-6] [INFO] [1796522899.535251618] [ros_gz_sim]: Requesting list of world names.
+[create-5] [INFO] [1796522899.552255174] [ros_gz_sim]: Requesting list of world names.
+[parameter_bridge-12] [INFO] [1796522899.578636679] [cliff_front_right_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_front_right/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_front_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-13] [INFO] [1796522899.607646542] [cliff_side_left_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_side_left/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_side_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-9] [INFO] [1796522899.624319520] [odom_base_tf_bridge]: Creating GZ->ROS Bridge: [/model/turtlebot4/tf (ignition.msgs.Pose_V) -> /model/turtlebot4/tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[hazards_vector_publisher-31] [INFO] [1796522899.628240267] [hazards_vector_publisher]: Advertised topic: hazard_detection
+[hazards_vector_publisher-31] [INFO] [1796522899.631320746] [hazards_vector_publisher]: Subscription to topic: _internal/bumper/event
+[hazards_vector_publisher-31] [INFO] [1796522899.631509582] [hazards_vector_publisher]: Subscription to topic: _internal/cliff_front_left/event
+[hazards_vector_publisher-31] [INFO] [1796522899.631600613] [hazards_vector_publisher]: Subscription to topic: _internal/cliff_front_right/event
+[hazards_vector_publisher-31] [INFO] [1796522899.631741608] [hazards_vector_publisher]: Subscription to topic: _internal/cliff_side_left/event
+[hazards_vector_publisher-31] [INFO] [1796522899.631860532] [hazards_vector_publisher]: Subscription to topic: _internal/cliff_side_right/event
+[hazards_vector_publisher-31] [INFO] [1796522899.631945352] [hazards_vector_publisher]: Subscription to topic: _internal/wheel_drop/left_wheel/event
+[hazards_vector_publisher-31] [INFO] [1796522899.632008170] [hazards_vector_publisher]: Subscription to topic: _internal/wheel_drop/right_wheel/event
+[hazards_vector_publisher-31] [INFO] [1796522899.632085386] [hazards_vector_publisher]: Subscription to topic: _internal/backup_limit
+[parameter_bridge-24] [INFO] [1796522899.664407554] [hmi_buttons_msg_bridge]: Creating GZ->ROS Bridge: [/hmi/buttons (gz.msgs.Int32) -> /hmi/buttons (std_msgs/msg/Int32)] (Lazy 0)
+[parameter_bridge-18] [INFO] [1796522899.696391412] [ir_intensity_front_right_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_right/sensor/ir_intensity_front_right/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_right/sensor/ir_intensity_front_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-16] [INFO] [1796522899.710769309] [ir_intensity_front_center_right_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_center_right/sensor/ir_intensity_front_center_right/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_center_right/sensor/ir_intensity_front_center_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1796522899.740154825] [pose_bridge]: Creating GZ->ROS Bridge: [/model/turtlebot4/pose (ignition.msgs.Pose_V) -> /model/turtlebot4/pose (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[create-6] [INFO] [1796522899.744493082] [ros_gz_sim]: Waiting messages on topic [standard_dock_description].
+[parameter_bridge-8] [INFO] [1796522899.748155126] [pose_bridge]: Creating GZ->ROS Bridge: [/model/standard_dock/pose (ignition.msgs.Pose_V) -> /model/standard_dock/pose (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[turtlebot4_node-28] [INFO] [1796522899.754067266] [turtlebot4_node]: Init Turtlebot4 Node Main
+[turtlebot4_node-28] [INFO] [1796522899.780310732] [turtlebot4_node]: Buttons Init
+[turtlebot4_node-28] [INFO] [1796522899.784470192] [turtlebot4_node]: Init Display
+[turtlebot4_node-28] [INFO] [1796522899.785302369] [turtlebot4_node]: Leds Init
+[turtlebot4_node-28] [INFO] [1796522899.791613811] [turtlebot4_node]: Turtlebot4 standard running.
+[parameter_bridge-15] [INFO] [1796522899.811064358] [ir_intensity_front_center_left_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_center_left/sensor/ir_intensity_front_center_left/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_center_left/sensor/ir_intensity_front_center_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[ir_intensity_vector_publisher-32] [INFO] [1796522899.820215716] [ir_intensity_vector_publisher]: Advertised topic: ir_intensity
+[ir_intensity_vector_publisher-32] [INFO] [1796522899.820487788] [ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_front_center_left
+[ir_intensity_vector_publisher-32] [INFO] [1796522899.820651476] [ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_front_center_right
+[ir_intensity_vector_publisher-32] [INFO] [1796522899.820780880] [ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_front_left
+[ir_intensity_vector_publisher-32] [INFO] [1796522899.820906546] [ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_front_right
+[ir_intensity_vector_publisher-32] [INFO] [1796522899.821034427] [ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_left
+[ir_intensity_vector_publisher-32] [INFO] [1796522899.821192705] [ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_right
+[ir_intensity_vector_publisher-32] [INFO] [1796522899.821320526] [ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_side_left
+[create-6] [INFO] [1796522899.838572965] [ros_gz_sim]: Entity creation successful.
+[create-5] [INFO] [1796522899.838932246] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-5] [INFO] [1796522899.854754574] [ros_gz_sim]: Entity creation successful.
+[mock_publisher-35] [INFO] [1796522899.897651009] [mock_publisher]: Advertised mocked topic: slip_status
+[parameter_bridge-21] [INFO] [1796522899.946013876] [ir_intensity_side_left_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_side_left/sensor/ir_intensity_side_left/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_side_left/sensor/ir_intensity_side_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot_state-36] [INFO] [1796522899.952898703] [robot_state]: Advertised topic: battery_state
+[robot_state-36] [INFO] [1796522899.956322248] [robot_state]: Subscription to topic: dock_status
+[robot_state-36] [INFO] [1796522899.957293486] [robot_state]: Advertised topic: stop_status
+[robot_state-36] [INFO] [1796522899.959035476] [robot_state]: Subscription to topic: odom
+[parameter_bridge-7] [INFO] [1796522900.011895168] [cmd_vel_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (ignition.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[parameter_bridge-17] [INFO] [1796522900.026932211] [ir_intensity_front_left_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_left/sensor/ir_intensity_front_left/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_left/sensor/ir_intensity_front_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1796522900.028307300] [cmd_vel_bridge]: Creating ROS->GZ Bridge: [/model/turtlebot4/cmd_vel (geometry_msgs/msg/TwistStamped) -> /model/turtlebot4/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[kidnap_estimator_publisher-37] [INFO] [1796522900.044792335] [kidnap_estimator_publisher]: Advertised topic: kidnap_status
+[kidnap_estimator_publisher-37] [INFO] [1796522900.045415373] [kidnap_estimator_publisher]: Subscription to topic: hazard_detection
+[INFO] [create-6]: process has finished cleanly [pid 118942]
+[parameter_bridge-11] [INFO] [1796522900.105313310] [cliff_front_left_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_front_left/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_front_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[static_transform_publisher-43] [WARN] [1796522900.129445917] []: Old-style arguments are deprecated; see --help for new-style arguments
+[motion_control-33] [INFO] [1796522900.134555201] [motion_control]: Enabling REFLEX_BUMP
+[motion_control-33] [INFO] [1796522900.135493106] [motion_control]: Enabling REFLEX_CLIFF
+[motion_control-33] [INFO] [1796522900.143042634] [motion_control]: Enabling REFLEX_STUCK
+[motion_control-33] [INFO] [1796522900.144645482] [motion_control]: Enabling REFLEX_WHEEL_DROP
+[INFO] [create-5]: process has finished cleanly [pid 118941]
+[static_transform_publisher-43] [INFO] [1796522900.161521242] [camera_stf]: Spinning until stopped - publishing transform
+[static_transform_publisher-43] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-43] rotation: ('0.499952', '-0.500000', '0.500000', '0.500048')
+[static_transform_publisher-43] from 'oakd_rgb_camera_optical_frame' to 'turtlebot4/oakd_rgb_camera_frame/rgbd_camera'
+[parameter_bridge-14] [INFO] [1796522900.172526199] [cliff_side_right_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_side_right/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_side_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[static_transform_publisher-42] [WARN] [1796522900.256834141] []: Old-style arguments are deprecated; see --help for new-style arguments
+[wheel_status_publisher-34] [INFO] [1796522900.262272799] [wheel_status_publisher]: Advertised topic: wheel_vels
+[wheel_status_publisher-34] [INFO] [1796522900.263917445] [wheel_status_publisher]: Advertised topic: wheel_ticks
+[static_transform_publisher-42] [INFO] [1796522900.313443522] [rplidar_stf]: Spinning until stopped - publishing transform
+[static_transform_publisher-42] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-42] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-42] from 'rplidar_link' to 'turtlebot4/rplidar_link/rplidar'
+[parameter_bridge-10] [INFO] [1796522900.372343336] [bumper_contact_bridge]: Creating GZ->ROS Bridge: [/bumper_contact (ignition.msgs.Contacts) -> /bumper_contact (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[parameter_bridge-22] [INFO] [1796522900.420703042] [buttons_msg_bridge]: Creating GZ->ROS Bridge: [/create3_buttons (ignition.msgs.Int32) -> /create3_buttons (std_msgs/msg/Int32)] (Lazy 0)
+[ui_mgr-38] [INFO] [1796522900.599343467] [ui_mgr]: Subscription to topic: cmd_lightring
+[ui_mgr-38] [INFO] [1796522900.599720848] [ui_mgr]: Subscription to topic: cmd_audio
+[parameter_bridge-23] [INFO] [1796522900.679344415] [hmi_display_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/display/raw (std_msgs/msg/String) -> /hmi/display/raw (gz.msgs.StringMsg)] (Lazy 0)
+[parameter_bridge-23] [INFO] [1796522900.683668756] [hmi_display_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/display/selected (std_msgs/msg/Int32) -> /hmi/display/selected (gz.msgs.Int32)] (Lazy 0)
+[parameter_bridge-19] [INFO] [1796522900.733401938] [ir_intensity_left_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_left/sensor/ir_intensity_left/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_left/sensor/ir_intensity_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-26] [INFO] [1796522900.788701629] [lidar_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/rplidar_link/sensor/rplidar/scan (gz.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/rplidar_link/sensor/rplidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-23] [INFO] [1796522900.795708510] [hmi_display_msg_bridge]: Passing message from ROS std_msgs/msg/Int32 to Gazebo gz.msgs.Int32 (showing msg only once per type)
+[parameter_bridge-23] [INFO] [1796522900.795814700] [hmi_display_msg_bridge]: Passing message from ROS std_msgs/msg/String to Gazebo gz.msgs.StringMsg (showing msg only once per type)
+[parameter_bridge-25] [INFO] [1796522900.817458972] [hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/led/power (std_msgs/msg/Int32) -> /hmi/led/power (gz.msgs.Int32)] (Lazy 0)
+[parameter_bridge-25] [INFO] [1796522900.839347775] [hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/led/motors (std_msgs/msg/Int32) -> /hmi/led/motors (gz.msgs.Int32)] (Lazy 0)
+[parameter_bridge-25] [INFO] [1796522900.848726265] [hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/led/comms (std_msgs/msg/Int32) -> /hmi/led/comms (gz.msgs.Int32)] (Lazy 0)
+[parameter_bridge-25] [INFO] [1796522900.863859199] [hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/led/wifi (std_msgs/msg/Int32) -> /hmi/led/wifi (gz.msgs.Int32)] (Lazy 0)
+[parameter_bridge-25] [INFO] [1796522900.873904280] [hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/led/battery (std_msgs/msg/Int32) -> /hmi/led/battery (gz.msgs.Int32)] (Lazy 0)
+[parameter_bridge-20] [INFO] [1796522900.877625486] [ir_intensity_right_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_right/sensor/ir_intensity_right/scan (ignition.msgs.LaserScan) -> /world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_right/sensor/ir_intensity_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-25] [INFO] [1796522900.893129333] [hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/led/user1 (std_msgs/msg/Int32) -> /hmi/led/user1 (gz.msgs.Int32)] (Lazy 0)
+[parameter_bridge-27] [INFO] [1796522900.945736491] [camera_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/image (gz.msgs.Image) -> /world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-27] [INFO] [1796522900.949754604] [camera_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/depth_image (gz.msgs.Image) -> /world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/depth_image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-27] [INFO] [1796522900.951140043] [camera_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/points (gz.msgs.PointCloudPacked) -> /world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-27] [INFO] [1796522900.956235736] [camera_bridge]: Creating GZ->ROS Bridge: [/world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/camera_info (gz.msgs.CameraInfo) -> /world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-25] [INFO] [1796522901.003676106] [hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [/hmi/led/user2 (std_msgs/msg/Int32) -> /hmi/led/user2 (gz.msgs.Int32)] (Lazy 0)
+[parameter_bridge-25] [INFO] [1796522901.017523315] [hmi_led_msg_bridge]: Passing message from ROS std_msgs/msg/Int32 to Gazebo gz.msgs.Int32 (showing msg only once per type)
+[joint_state_publisher-2] [INFO] [1796522901.518676857] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[joint_state_publisher-2] [INFO] [1796522901.526096335] [joint_state_publisher]: Got description, configuring robot
+[spawner-30] [INFO] [1796522901.644227647] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[parameter_bridge-7] [INFO] [1796522903.227459781] [cmd_vel_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[spawner-30] [INFO] [1796522903.233807712] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [spawner-30]: process has finished cleanly [pid 118978]
+[INFO] [spawner-44]: process started with pid [119699]
+[spawner-44] [INFO] [1796522904.079858077] [spawner_diffdrive_controller]: Setting controller param "params_file" to "['/opt/ros/jazzy/share/irobot_create_control/config/control.yaml']" for diffdrive_controller
+[spawner-44] [INFO] [1796522904.534061918] [spawner_diffdrive_controller]: Loaded diffdrive_controller
+[turtlebot4_node-28] [INFO] [1796522904.541490358] [turtlebot4_node]: OAKD stopped
+[turtlebot4_node-28] [INFO] [1796522904.541561672] [turtlebot4_node]: RPLIDAR stopped
+[spawner-44] [INFO] [1796522904.821208461] [spawner_diffdrive_controller]: Configured and activated diffdrive_controller
+[INFO] [spawner-44]: process has finished cleanly [pid 119699]
+[turtlebot4_node-28] [ERROR] [1796522934.555101164] [turtlebot4_node]: Service stop_motor unavailable.
+[turtlebot4_node-28] [ERROR] [1796522934.565748198] [turtlebot4_node]: Service oakd/stop_camera unavailable.
+[motion_control-33] [INFO] [1796522950.732078589] [motion_control]: Received new undock goal
+[turtlebot4_node-28] [INFO] [1796522951.023847353] [turtlebot4_node]: OAKD started
+[turtlebot4_node-28] [INFO] [1796522951.023897197] [turtlebot4_node]: RPLIDAR started
+[motion_control-33] [INFO] [1796522961.175999794] [motion_control]: Undock Goal Succeeded
+[turtlebot4_node-28] [ERROR] [1796522981.034287780] [turtlebot4_node]: Service start_motor unavailable.
+[turtlebot4_node-28] [ERROR] [1796522981.045171269] [turtlebot4_node]: Service oakd/start_camera unavailable.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [static_transform_publisher-43]: sending signal 'SIGINT' to process[static_transform_publisher-43]
+[INFO] [parameter_bridge-23]: process has finished cleanly [pid 118963]
+[INFO] [parameter_bridge-7]: process has finished cleanly [pid 118943]
+[INFO] [parameter_bridge-16]: process has finished cleanly [pid 118954]
+[INFO] [parameter_bridge-8]: process has finished cleanly [pid 118944]
+[INFO] [parameter_bridge-17]: process has finished cleanly [pid 118955]
+[INFO] [parameter_bridge-19]: process has finished cleanly [pid 118959]
+[INFO] [parameter_bridge-12]: process has finished cleanly [pid 118948]
+[INFO] [parameter_bridge-14]: process has finished cleanly [pid 118950]
+[INFO] [parameter_bridge-18]: process has finished cleanly [pid 118956]
+[INFO] [parameter_bridge-9]: process has finished cleanly [pid 118945]
+[INFO] [parameter_bridge-15]: process has finished cleanly [pid 118953]
+[INFO] [parameter_bridge-25]: process has finished cleanly [pid 118965]
+[INFO] [parameter_bridge-11]: process has finished cleanly [pid 118947]
+[INFO] [parameter_bridge-13]: process has finished cleanly [pid 118949]
+[INFO] [parameter_bridge-10]: process has finished cleanly [pid 118946]
+[INFO] [parameter_bridge-27]: process has finished cleanly [pid 118969]
+[INFO] [parameter_bridge-21]: process has finished cleanly [pid 118961]
+[INFO] [parameter_bridge-26]: process has finished cleanly [pid 118968]
+[INFO] [parameter_bridge-24]: process has finished cleanly [pid 118964]
+[INFO] [parameter_bridge-20]: process has finished cleanly [pid 118960]
+[INFO] [parameter_bridge-22]: process has finished cleanly [pid 118962]
+[INFO] [static_transform_publisher-42]: sending signal 'SIGINT' to process[static_transform_publisher-42]
+[ERROR] [static_transform_publisher-43]: process has died [pid 119023, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher 0 0 0 1.5707 -1.5707 0 oakd_rgb_camera_optical_frame turtlebot4/oakd_rgb_camera_frame/rgbd_camera --ros-args -r __node:=camera_stf -r __ns:=/ -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [interface_buttons_node-41]: sending signal 'SIGINT' to process[interface_buttons_node-41]
+[ERROR] [static_transform_publisher-42]: process has died [pid 119022, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher 0 0 0 0 0 0.0 rplidar_link turtlebot4/rplidar_link/rplidar --ros-args -r __node:=rplidar_stf -r __ns:=/ -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [sensors_node-40]: sending signal 'SIGINT' to process[sensors_node-40]
+[INFO] [pose_republisher_node-39]: sending signal 'SIGINT' to process[pose_republisher_node-39]
+[INFO] [ui_mgr-38]: sending signal 'SIGINT' to process[ui_mgr-38]
+[INFO] [kidnap_estimator_publisher-37]: sending signal 'SIGINT' to process[kidnap_estimator_publisher-37]
+[INFO] [robot_state-36]: sending signal 'SIGINT' to process[robot_state-36]
+[INFO] [mock_publisher-35]: sending signal 'SIGINT' to process[mock_publisher-35]
+[INFO] [wheel_status_publisher-34]: sending signal 'SIGINT' to process[wheel_status_publisher-34]
+[INFO] [motion_control-33]: sending signal 'SIGINT' to process[motion_control-33]
+[INFO] [ir_intensity_vector_publisher-32]: sending signal 'SIGINT' to process[ir_intensity_vector_publisher-32]
+[INFO] [hazards_vector_publisher-31]: sending signal 'SIGINT' to process[hazards_vector_publisher-31]
+[INFO] [turtlebot4_gz_hmi_node-29]: sending signal 'SIGINT' to process[turtlebot4_gz_hmi_node-29]
+[INFO] [turtlebot4_node-28]: sending signal 'SIGINT' to process[turtlebot4_node-28]
+[ERROR] [turtlebot4_node-28]: process has died [pid 118970, exit code -2, cmd '/opt/ros/jazzy/lib/turtlebot4_node/turtlebot4_node --ros-args -r __node:=turtlebot4_node -r __ns:=/ --params-file /opt/ros/jazzy/share/turtlebot4_gz_bringup/config/turtlebot4_node.yaml --params-file /tmp/launch_params_ld800z4w'].
+[INFO] [robot_state-36]: process has finished cleanly [pid 118995]
+[INFO] [static_transform_publisher-4]: sending signal 'SIGINT' to process[static_transform_publisher-4]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [joint_state_publisher-2]: sending signal 'SIGINT' to process[joint_state_publisher-2]
+[ERROR] [static_transform_publisher-4]: process has died [pid 118940, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher 0.157 0 0 3.141592 0 0 odom std_dock_link --ros-args -r __node:=tf_odom_std_dock_link_publisher -r __ns:=/ -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[turtlebot4_node-28] [INFO] [1796523408.163154806] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-15] [INFO] [1796523408.163048996] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-22] [INFO] [1796523408.163216106] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[sensors_node-40] [INFO] [1796523408.163421087] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_control-33] [INFO] [1796523408.164402615] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-20] [INFO] [1796523408.163466212] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-14] [INFO] [1796523408.162881887] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-26] [INFO] [1796523408.164005057] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-10] [INFO] [1796523408.164167137] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-27] [INFO] [1796523408.164249006] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-16] [INFO] [1796523408.164422152] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-23] [INFO] [1796523408.164543075] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state-36] [INFO] [1796523408.164698427] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-19] [INFO] [1796523408.164893599] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-18] [INFO] [1796523408.164050242] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-7] [INFO] [1796523408.165107322] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[interface_buttons_node-41] [INFO] [1796523408.165112542] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-17] [INFO] [1796523408.165514057] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-43] [INFO] [1796523408.166797579] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-42] [INFO] [1796523408.166513209] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[kidnap_estimator_publisher-37] [INFO] [1796523408.167153795] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-25] [INFO] [1796523408.169694398] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-13] [INFO] [1796523408.168447681] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ir_intensity_vector_publisher-32] [INFO] [1796523408.170517537] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[hazards_vector_publisher-31] [INFO] [1796523408.169179288] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1796523408.170170564] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-4] [INFO] [1796523408.172672314] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[mock_publisher-35] [INFO] [1796523408.173771254] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ui_mgr-38] [INFO] [1796523408.174296372] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[wheel_status_publisher-34] [INFO] [1796523408.175552377] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-9] [INFO] [1796523408.173183878] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[turtlebot4_gz_hmi_node-29] [INFO] [1796523408.177340403] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-21] [INFO] [1796523408.175926647] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-24] [INFO] [1796523408.170098108] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[pose_republisher_node-39] [INFO] [1796523408.178663008] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-11] [INFO] [1796523408.179055557] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-12] [INFO] [1796523408.182773107] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1796523408.182862189] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-8] [INFO] [1796523408.321670040] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[interface_buttons_node-41] [INFO] [1796523408.812060913] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[sensors_node-40] [INFO] [1796523408.828959849] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[pose_republisher_node-39] [INFO] [1796523408.840360764] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ui_mgr-38] [INFO] [1796523408.847833097] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[kidnap_estimator_publisher-37] [INFO] [1796523408.855091242] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state-36] [INFO] [1796523408.861682426] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[mock_publisher-35] [INFO] [1796523408.884014672] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[wheel_status_publisher-34] [INFO] [1796523408.894523537] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_control-33] [INFO] [1796523408.905470307] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ir_intensity_vector_publisher-32] [INFO] [1796523408.912185881] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[hazards_vector_publisher-31] [INFO] [1796523408.919024656] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[turtlebot4_gz_hmi_node-29] [INFO] [1796523408.925916271] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1796523409.438504175] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1796523409.451402915] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [ir_intensity_vector_publisher-32]: process has finished cleanly [pid 118980]
+[INFO] [turtlebot4_gz_hmi_node-29]: process has finished cleanly [pid 118973]
+[INFO] [kidnap_estimator_publisher-37]: process has finished cleanly [pid 118999]
+[INFO] [mock_publisher-35]: process has finished cleanly [pid 118994]
+[INFO] [wheel_status_publisher-34]: process has finished cleanly [pid 118991]
+[INFO] [interface_buttons_node-41]: process has finished cleanly [pid 119015]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 118937]
+[INFO] [ui_mgr-38]: process has finished cleanly [pid 119002]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 118939]
+[joint_state_publisher-2] Traceback (most recent call last):
+[joint_state_publisher-2]   File "/opt/ros/jazzy/lib/joint_state_publisher/joint_state_publisher", line 33, in <module>
+[joint_state_publisher-2]     sys.exit(load_entry_point('joint-state-publisher==2.4.3', 'console_scripts', 'joint_state_publisher')())
+[joint_state_publisher-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/joint_state_publisher/joint_state_publisher.py", line 571, in main
+[joint_state_publisher-2]     jsp.destroy_node()
+[joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1968, in destroy_node
+[joint_state_publisher-2]     self.__node.destroy_when_not_in_use()
+[joint_state_publisher-2] KeyboardInterrupt
+[INFO] [pose_republisher_node-39]: process has finished cleanly [pid 119003]
+[INFO] [sensors_node-40]: process has finished cleanly [pid 119009]
+[INFO] [hazards_vector_publisher-31]: process has finished cleanly [pid 118979]
+[INFO] [motion_control-33]: process has finished cleanly [pid 118983]
+[ERROR] [joint_state_publisher-2]: process has died [pid 118938, exit code -2, cmd '/opt/ros/jazzy/lib/joint_state_publisher/joint_state_publisher --ros-args -r __node:=joint_state_publisher -r __ns:=/ --params-file /tmp/launch_params_s5l0r7po -r /tf:=tf -r /tf_static:=tf_static'].

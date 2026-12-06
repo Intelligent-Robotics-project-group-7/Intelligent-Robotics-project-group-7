@@ -1,0 +1,9 @@
+scope: COMMON_ALL_ARMS_ALL_ROUTES
+rates_hz:
+  lidar: 15.0
+  rgbd: 0.2
+  cliff: 10.0
+  ir: 5.0
+  dock_buoys: 2.0
+note: Frozen before measured trials; camera does not provide localisation or navigation
+  input.

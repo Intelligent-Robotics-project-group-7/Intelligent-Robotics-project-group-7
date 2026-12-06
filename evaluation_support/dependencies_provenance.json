@@ -1,0 +1,16 @@
+{
+  "base_tag": "0.36.22",
+  "base_commit": "62335b1e1506785a283ba121f451bb962e9b6db3",
+  "fix_source_commit": "06e80a9880d396a2d1935aed8c4e11fa5d66e06f",
+  "changed_files": [
+    "tf2/src/buffer_core.cpp"
+  ],
+  "public_headers_changed": false,
+  "scope": "isolated study overlay only; system ROS installation untouched",
+  "patched_source_sha256": "35b12cd9f26ee24b7f22752697adc52ceabfabe1ad70c446122a6499dfa7b9c2",
+  "runtime_library_sha256": "d19a4cf98313b100c603237d6bfbb026c8be381ea7d536ca58348690b0a9a0e9",
+  "system_packages": [
+    "ros-jazzy-tf2 0.36.22-1noble.20260902.041654",
+    "ros-jazzy-tf2-ros 0.36.23-1noble.20261105.103321"
+  ]
+}

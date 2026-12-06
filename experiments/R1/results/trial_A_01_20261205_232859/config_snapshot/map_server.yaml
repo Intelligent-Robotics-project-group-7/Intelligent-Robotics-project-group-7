@@ -1,0 +1,6 @@
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: /home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/assets/common_map.yaml
+    topic_name: map
+    frame_id: map

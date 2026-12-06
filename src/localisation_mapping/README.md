@@ -140,8 +140,8 @@ ros2 launch turtlebot4_gz_bringup turtlebot4_spawn.launch.py \
   robot_name:=turtlebot4 \
   x:=0.0 \
   y:=0.0 \
-  z:=0.1 \
-  yaw:=1.5708 \
+  z:=0.0 \
+  yaw:=0.0 \
   gazebo:=ignition \
   visualize_rays:=false \
   rviz:=false \
@@ -381,6 +381,20 @@ group7_final.yaml
 The PGM file contains the occupancy-grid image, while the YAML
 file contains its metadata.
 
+Also save the SLAM Toolbox pose graph while SLAM is still
+running. The `slam_localisation` trial arm needs this; the PF and
+odometry arms only need the PGM and YAML above.
+
+```bash
+ros2 service call /slam_toolbox/serialize_map \
+  slam_toolbox/srv/SerializePoseGraph \
+  "{filename: '/abs/path/trial_graph'}"
+```
+
+This writes `trial_graph.posegraph` and `trial_graph.data`. Keep
+them with the grid map from the **same** mapping run. Later pass
+the path without an extension as `pose_graph:=/abs/path/trial_graph`.
+
 The saved map can be viewed without running RViz:
 
 ```bash
@@ -591,6 +605,162 @@ ros2 run tf2_ros tf2_echo map odom
 
 If the transform jumps or flickers, a second publisher (usually
 SLAM Toolbox) is still running.
+
+## Saved-Map Trials
+
+`launch/trial_localisation.launch.py` starts one localisation "arm"
+on a saved map, so Nav2 can be driven by each estimator in turn.
+Exactly one node publishes `map → odom` per arm (checked by
+`test/test_trial_launch.py`).
+
+| `arm` | Publisher of `map → odom` | Also started |
+|---|---|---|
+| `pf` | `particle_filter_node` | map server, `pose_odom_node` as passive observer |
+| `odom` | `pose_odom_node` (static) | map server, PF as passive observer |
+| `slam_localisation` | SLAM Toolbox (`mode: localization`) | passive PF and odometry observers (SLAM Toolbox serves `/map`) |
+
+The observers only publish `/pose_pf` / `/pose_odom` for logging.
+Set `observers:=false` to start the driving estimator alone.
+
+Standalone:
+
+```bash
+ros2 launch localisation_mapping trial_localisation.launch.py arm:=pf \
+  initial_pose_x:=0.0 initial_pose_y:=0.0 initial_pose_yaw:=0.0
+```
+
+Through the platform launch (spawn pose is passed on as the
+initial pose):
+
+```bash
+ros2 launch group7_bringup platform.launch.py localisation:=pf
+ros2 launch group7_bringup platform.launch.py localisation:=odom
+ros2 launch group7_bringup platform.launch.py localisation:=slam_localisation \
+  pose_graph:=/abs/path/trial_graph
+```
+
+`localisation:=slam` (the default) keeps the normal SLAM mapping
+run. `trial_map:=<yaml>` overrides the installed
+`maps/group7_final.yaml`.
+
+The `slam_localisation` arm needs a serialised pose graph from a
+mapping run. At the end of that run, with SLAM Toolbox still up:
+
+```bash
+ros2 service call /slam_toolbox/serialize_map \
+  slam_toolbox/srv/SerializePoseGraph "{filename: '/abs/path/trial_graph'}"
+```
+
+This writes `trial_graph.posegraph` and `trial_graph.data`. Pass the
+path without extension as `pose_graph:=`.
+
+Assumptions to confirm before using results:
+
+- Spawn at `(x, y, z) = (0, 0, 0)` with `yaw:=0.0` for mapping and
+  for every trial (agreed with the group). The launch uses that
+  spawn pose as the start pose in the map.
+- The map frame is the world frame only if mapping used that same
+  spawn.
+- The saved map matches the world being simulated.
+- The pose graph and the occupancy grid come from the same mapping
+  run (see [Saving the Map](#saving-the-map)).
+
+### Running a trial, step by step
+
+**Status:** the launch wiring is unit-tested and was checked with a
+fake robot. It has not yet run in Gazebo with Nav2. Do one short
+real run per arm before using any results.
+
+**Goals:** use a fixed list of waypoints sent to Nav2 as
+`NavigateToPose` goals (not `FollowPath`, and not the frontier
+mission node — that node has no fixed-goal mode). Exact
+coordinates are still TBD; record the goals YAML used in each
+run's notes. A small waypoint driver script (undock, then goals,
+with a CSV of timestamps) is planned; until it exists, send goals
+manually and note times by hand.
+
+**Before you start**
+
+- Use one mapping run for everything. The map, and the pose graph
+  for the `slam_localisation` arm, must come from the same run.
+- Spawn at `(0, 0, 0)`, `yaw:=0.0`, matching the map build.
+- Run one arm at a time. Stop the previous arm before starting the
+  next.
+- Start the estimators and the logger while the robot is still
+  docked at the spawn pose. Undock only after `map → odom` is
+  publishing, so the start pose stays correct.
+
+**Steps**
+
+1. Start the simulator and spawn the robot at
+   `x:=0.0 y:=0.0 z:=0.0 yaw:=0.0`, as in
+   [Running the Simulation](#running-the-simulation).
+2. Start one arm (the standard bringup, which passes the spawn pose
+   through automatically):
+
+   ```bash
+   ros2 launch group7_bringup platform.launch.py localisation:=pf
+   # or
+   ros2 launch group7_bringup platform.launch.py localisation:=odom
+   # or
+   ros2 launch group7_bringup platform.launch.py localisation:=slam_localisation \
+     pose_graph:=/abs/path/trial_graph
+   ```
+
+   Wait until the terminal shows no errors and no nodes restarting.
+   To use a different saved map, add `trial_map:=<abs path to yaml>`.
+
+3. Check that only one node publishes `map → odom`:
+
+   ```bash
+   ros2 run tf2_ros tf2_echo map odom
+   ros2 node list
+   ```
+
+   The transform should stay steady. If it jumps between values, a
+   second publisher is running: stop the run and find it with
+   `ros2 node list`. `slam_toolbox` should appear only in the
+   `slam_localisation` arm.
+
+4. Start the logger in a new terminal (same setup as
+   [Live Run Order](#localisation-evaluation-tools)), while the
+   robot is still docked:
+
+   ```bash
+   python3 -m localisation_mapping.localisation_logger
+   ```
+
+   It records `/pose_pf`, `/pose_odom` and ground truth into
+   `~/group7_logs/`. Both estimators are logged in every arm, because
+   the one that is not driving runs as a passive observer.
+
+5. Undock, then send the fixed waypoints in order via Nav2
+   `NavigateToPose` (coordinates TBD / goals YAML). Log each goal's
+   start time and result. Do not use the frontier mission node for
+   these trials.
+
+6. Stop the logger with Ctrl+C, then score the run:
+
+   ```bash
+   python3 -m localisation_mapping.start_check ~/group7_logs/<file>.csv
+   python3 -m localisation_mapping.match_logs ~/group7_logs/<file>.csv matched.csv --tolerance 0.05
+   python3 -m localisation_mapping.metrics matched.csv --align-start
+   ```
+
+   Do not use the results unless `start_check` passes.
+
+7. Stop the launch with Ctrl+C. Check `ros2 node list` shows no
+   leftover nodes before starting the next arm.
+
+**Comparison rules**
+
+- Use the same map, spawn pose `(0, 0, 0)` yaw `0`, and goals for
+  all three arms.
+- Vary the arm order between runs so that run order does not
+  favour one arm.
+- The standalone launch takes `observers:=false` to turn off the
+  passive estimators. The platform launch does not expose this, and
+  turning observers off removes their columns from the logs.
 
 ## Troubleshooting
 

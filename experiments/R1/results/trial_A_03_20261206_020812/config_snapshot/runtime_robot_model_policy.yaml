@@ -1,0 +1,18 @@
+scope: IDENTICAL_ALL_ROUTES_ALL_ARMS_BEFORE_MEASURED_TRIALS
+allowed_change: 'Four downward cliff GPU sensors: one to three horizontal rays, same
+  five-degree field of view.'
+original_body_tf_and_localisation_lidar_required_unchanged: true
+safety_callback_disabled: false
+template_provenance:
+  system_files_modified: false
+  source: /opt/ros/jazzy/share/irobot_create_description
+  original_sha256: 2407095eea8cf2e4fb913068ec9932687b093884420990986837a4aa8671fc1f
+  patched_sha256: 1044680abfd0c53a3b7ad5f8feb803cc4b23bf89311e6e8c0c5e5b7fd706733a
+  samples_before: 1
+  samples_after: 3
+  fov_degrees_unchanged: 5
+  safety_callback_unchanged: true
+  scope: All trial arms and routes; no robot body, localisation LiDAR, or TF geometry
+    changes intended.
+static_probe_hazard_count: 0
+live_navigation_validation_pending: true

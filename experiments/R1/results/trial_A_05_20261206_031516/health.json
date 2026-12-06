@@ -1,0 +1,184 @@
+{
+  "trial_id": "trial_A_05_20261206_031516",
+  "group": "A",
+  "sim_s": 428.33000000000004,
+  "wall_monotonic_s": 44013.157123395,
+  "counts": {
+    "clock": 82931,
+    "scan": 6284,
+    "hazard": 25711,
+    "odom_native": 4255,
+    "ground_truth_world": 4147,
+    "ground_truth_map": 4147,
+    "slam_raw": 327,
+    "estimate_nav_tf": 4137
+  },
+  "last_sources": {
+    "clock": 428.33,
+    "scan": 428.31,
+    "hazard": 428.32500000000005,
+    "odom_native": 428.295,
+    "ground_truth_world": 428.26,
+    "ground_truth_map": 428.26,
+    "slam_raw": 423.625,
+    "estimate_nav_tf": 428.295
+  },
+  "authority": {
+    "expected": "slam_toolbox",
+    "publishers": [
+      "slam_toolbox"
+    ],
+    "gids": [
+      "0110d589eb6cb6b1d186c9a600002903"
+    ],
+    "unresolved": [],
+    "valid": true
+  },
+  "scan": {
+    "stamp": 428.31,
+    "frame": "turtlebot4/rplidar_link/rplidar",
+    "n": 640
+  },
+  "odom": {
+    "stamp": 428.325,
+    "pose": [
+      -1.2082723749241255,
+      -0.5533079109171184,
+      -2.7770030005693784
+    ],
+    "v": -1.070974902568415e-15,
+    "w": 1.5363559448571599e-15,
+    "frame": "odom",
+    "child": "base_link"
+  },
+  "truth": {
+    "stamp": 428.32,
+    "world_base": [
+      -0.41772893537528494,
+      -0.09275475707788716,
+      2.920733704721275
+    ],
+    "map_base": [
+      -0.41972657417847375,
+      -0.09274152119716196,
+      2.9207092882349235
+    ]
+  },
+  "initial_truth": {
+    "stamp": 13.66,
+    "world_base": [
+      0.001995374244087228,
+      -2.9876602012884e-06,
+      2.44164879173406e-05
+    ],
+    "map_base": [
+      -1.1902225383697347e-11,
+      0.0,
+      1.5657417650285534e-12
+    ]
+  },
+  "estimate": {
+    "stamp": 428.295,
+    "pose": [
+      -0.417640654945979,
+      -0.09216464951831208,
+      2.938766478451031
+    ],
+    "valid": true
+  },
+  "pf_health": null,
+  "clock_resets": 0,
+  "hazard_messages": 25711,
+  "bumper_contact_episodes": 0,
+  "collision_scope": "Bumper hazard episodes only; not exhaustive body collision measurement.",
+  "truth_wrong_child": 0,
+  "truth_wrong_frame": 0,
+  "cmd_vel_publishers": [
+    "cmd_vel_bridge"
+  ],
+  "input_publishers": {
+    "/clock": [
+      {
+        "node": "eval_clock_bridge",
+        "type": "rosgraph_msgs/msg/Clock",
+        "gid": "0110f25d41a764bcef8641a100001703"
+      }
+    ],
+    "/scan": [
+      {
+        "node": "lidar_bridge",
+        "type": "sensor_msgs/msg/LaserScan",
+        "gid": "0110fbf1bc2fcf1c720d22b500001803"
+      }
+    ],
+    "/odom": [
+      {
+        "node": "diffdrive_controller",
+        "type": "nav_msgs/msg/Odometry",
+        "gid": "0110c21168c4ff02137c40d100007d03"
+      }
+    ],
+    "/sim_ground_truth_pose": [
+      {
+        "node": "pose_republisher_node",
+        "type": "nav_msgs/msg/Odometry",
+        "gid": "0110b551947adde96c81b5f900001903"
+      }
+    ]
+  },
+  "nodes": [
+    "robot_state",
+    "camera_bridge",
+    "turtlebot4_gz_hmi_node",
+    "hazards_vector_publisher",
+    "cmd_vel_bridge",
+    "mock_publisher",
+    "dock_state_publisher",
+    "camera_stf",
+    "kidnap_estimator_publisher",
+    "motion_control",
+    "hmi_display_msg_bridge",
+    "joint_state_publisher",
+    "bumper_contact_bridge",
+    "lifecycle_manager_eval_map",
+    "rplidar_stf",
+    "robot_state_publisher",
+    "ir_intensity_side_left_bridge",
+    "wheel_status_publisher",
+    "ir_intensity_right_bridge",
+    "map_server",
+    "cliff_side_right_bridge",
+    "turtlebot4_node",
+    "interface_buttons_node",
+    "ir_intensity_front_left_bridge",
+    "hmi_buttons_msg_bridge",
+    "planner_server",
+    "hmi_led_msg_bridge",
+    "cliff_front_right_bridge",
+    "cliff_front_left_bridge",
+    "buttons_msg_bridge",
+    "ir_intensity_front_center_left_bridge",
+    "tf_odom_std_dock_link_publisher",
+    "ir_intensity_vector_publisher",
+    "launch_ros_141647",
+    "pose_bridge",
+    "odom_base_tf_bridge",
+    "ui_mgr",
+    "ir_intensity_front_center_right_bridge",
+    "ir_intensity_left_bridge",
+    "pose_republisher_node",
+    "eval_tf_authority_audit",
+    "eval_logger",
+    "ir_intensity_front_right_bridge",
+    "gz_ros_control",
+    "controller_manager",
+    "joint_state_broadcaster",
+    "diffdrive_controller",
+    "slam_toolbox",
+    "transform_listener_impl_56211d145350",
+    "sensors_node",
+    "eval_clock_bridge",
+    "cliff_side_left_bridge",
+    "lidar_bridge"
+  ]
+}

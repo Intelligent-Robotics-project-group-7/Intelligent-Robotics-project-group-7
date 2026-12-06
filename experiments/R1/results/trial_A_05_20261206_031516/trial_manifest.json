@@ -1,0 +1,1398 @@
+{
+  "kind": "measured_trial",
+  "group": "A",
+  "pf_seed": 2026120605,
+  "git_commit": "6b7b86ef2baf614df79ce92dba201007103178ba",
+  "package_code_hashes": {
+    "setup.py": "92488d982ca9aa98e2fba673f3d01b17a5f0ea27d82afd206680920e664b6738",
+    "package.xml": "7442065017a3cf8961561d28d3ffe3b749df9e8daf371ec20498bacbac71eab4",
+    "setup.cfg": "4bc938527e1a0876afb82cc22cd099b02ece7def3b4bf83a8bba0ddb0c26f5de",
+    "group7_localisation_eval/scoring.py": "17bfc0e8bfa3c3d40c31d040a1297e37d497bd1eeaf5807424262a3c9f0aa322",
+    "group7_localisation_eval/temporal_coverage.py": "6e3ac5bf794901e77ccf313d5e1a79b2477df089c2b75993aa6abbf92553ec26",
+    "group7_localisation_eval/__init__.py": "38fd16e8004d888a72ca1491de1f3ccd16ad43877f84dd8da1b59890860eefc1",
+    "group7_localisation_eval/pf_authority.py": "75f65cb77148dee3b47be1e01614bb331bd9079400901e33aca054d10a3b3106",
+    "group7_localisation_eval/core.py": "1c723388045b491b179b2f884f9f3e2faaedad37037fe46d867b777b1b7b6a39",
+    "group7_localisation_eval/logger.py": "a7cce4a3afd1811201b7ddfb66968728b4d1e9b18405547fd5ead18387b4098f",
+    "group7_localisation_eval/waypoints.py": "f36a31b20741e42c2a76af1f98b6fc5e1df392c824fa0b651eb31437e14bf92b",
+    "group7_localisation_eval/prepare_map.py": "80506b3b36605127a2bc86341b7a6c2b1cd323b7e85d5d3be6ae50fbfac32492",
+    ".pytest_cache/CACHEDIR.TAG": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+    ".pytest_cache/README.md": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+    ".pytest_cache/.gitignore": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+    "launch/localisation.launch.py": "e38b89feb22d3a7bf21cb66ea592f6c996ae2d569d9f5be5b0c448d68355074b",
+    "test/test_robot_model_audit.py": "c93e57d6cfe8d9713c052947836833d81fff402593f911af14640439647da557",
+    "test/test_ros_contracts.py": "4973b371c4be15d57345b2e6c362335c4f72b033125b961bb049b303fcd7170e",
+    "test/test_temporal_coverage.py": "826089a086e629dbd81c7f7ee9c9c73d3b8fa91399224a47761682ed2ed5b866",
+    "test/test_redesigned_routes.py": "997cc6922e9d5ff169cb3f2d620e994634076f36e54149a141439e6eb631c05e",
+    "test/test_map_tools.py": "3c6b1c394edbf5634307fc88f6fc3892635e1085d46436f5216bd15e2e0f519d",
+    "test/test_multi_route.py": "32b87ee7462cfc42d058e4e18aee6b81f1708d3adba44671a5829605425a54ae",
+    "test/test_priority_schedule.py": "8280e4ea92c182cfd63e23335b4e340a8f38a08d4de1264914b3fbc71e438246",
+    "test/test_evaluation.py": "9e9d625d09b712734c24e1f015e57138a76ecef0f0b09282cdde4aff516f4cb4",
+    "resource/group7_localisation_eval": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    ".pytest_cache/v/cache/nodeids": "e8f1a9facd62a0dfd385f424387521317ab20adca1b814fe81b08b4604cb80ba",
+    ".pytest_cache/v/cache/lastfailed": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    ".pytest_cache/v/cache/stepwise": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "tool_hashes": {
+    "tune_mapping_sensors.py": "50c7478865b6a1c5a04e43ef7153f8a2b4186fd0f399d05cdb393b5259f6caa3",
+    "build_tf2_fix.py": "52896f02e20975b877ac092d41bed986350335fbf679483707b4d53f7ac4b375",
+    "audit_robot_model.py": "9cdd6df9c5ee38dbb95bc50ca12d1b485916a152d0aee30a9a60c41c9a06d9b2",
+    "navigation_eval.launch.py": "d08bc9fd05ae6dec85ab9a16c94f2ccf5897f97a542af8c0a9c0b7e77132f2a8",
+    "multi_route.py": "0611fe7f4c2b681ff50d2abf406b4726be7c0a076b107023fcf57a070691658f",
+    "tune_trial_sensors.py": "de04cce0e73ab5f601047e61fd173f7d425fdb4db63984328d291b454cedc02d",
+    "activate_navigation.py": "052738537ac7d0229fabb6404c3ba8b09fbf22bad61c05e03efb3caf36a887c3",
+    "process_ctl.py": "d5cc2b089104af7c66de29e3e4cc8384b38328306cf3f2cf08b13a2dfe31196b",
+    "bench.py": "6f1aaf3d583ffb1e026a7437b3806f354bcf59a612ba70c75586605305c9de90",
+    "build_cliff_sampling_fix.py": "982cb3ab8f7262af9f944601d2740921bc7b4e4cbefa97066b529e4b836e88e6",
+    "configure.py": "895e9e88184f191256113df2f8840d478768c5694cc043cfc492f5cb2eca6b26",
+    "map_assets.py": "61f31ac193a4dbefaf6e19a9e82a76413e4954d65e23c38ed83ca541514dce74",
+    "plot_results.py": "43b2b735b182c0bcf607f597dbc642efa1441799bfea13a960473caf2b775156"
+  },
+  "wall_started_monotonic_s": 43479.275143085,
+  "wall_started_unix_s": 1796526916.8409102,
+  "ros_domain_id": "43",
+  "rmw": "rmw_cyclonedds_cpp",
+  "gazebo_partition": "group7_localisation_eval_20261206",
+  "platform_ubuntu": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "truth_policy": "Scoring and declared initial registration only; never continuous estimator/navigation input.",
+  "noise_policy": "Native common wheel odometry; no injected motion noise.",
+  "map_manifest": {
+    "mapping_session": {
+      "pid": 30368,
+      "birth": "2147454",
+      "command": [
+        "ros2",
+        "launch",
+        "slam_toolbox",
+        "online_async_launch.py",
+        "use_sim_time:=true",
+        "slam_params_file:=/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/config/slam_mapping.yaml"
+      ],
+      "log": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/audit/manual_mapping/mapping.log",
+      "started_wall": 1796504912.1317937
+    },
+    "calibration": {
+      "schema_version": 1,
+      "purpose": "ONE_INITIAL_REGISTRATION_NOT_CONTINUOUS_TRUTH_INPUT",
+      "samples": [
+        {
+          "stamp": 10.99,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225802233636e-11,
+            -6.2580726592132155e-24,
+            1.5657419480482545e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900774e-06,
+            -2.441648635159865e-05
+          ]
+        },
+        {
+          "stamp": 11.01,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225807489524e-11,
+            -6.258072667442578e-24,
+            1.5657418788454393e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159872e-05
+          ]
+        },
+        {
+          "stamp": 11.03,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225817954783e-11,
+            -6.258072683828476e-24,
+            1.5657418322666407e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598766e-05
+          ]
+        },
+        {
+          "stamp": 11.05,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225824544023e-11,
+            -6.258072694145524e-24,
+            1.5657418242816948e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598776e-05
+          ]
+        },
+        {
+          "stamp": 11.07,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225824776589e-11,
+            -6.2580726945096566e-24,
+            1.5657418695296862e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159873e-05
+          ]
+        },
+        {
+          "stamp": 11.09,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225824363146e-11,
+            -6.258072693862311e-24,
+            1.5657418668680444e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598732e-05
+          ]
+        },
+        {
+          "stamp": 11.11,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225831249545e-11,
+            -6.258072704644636e-24,
+            1.5657418775146248e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598722e-05
+          ]
+        },
+        {
+          "stamp": 11.13,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.190222584535827e-11,
+            -6.258072726735255e-24,
+            1.5657419214317887e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598678e-05
+          ]
+        },
+        {
+          "stamp": 11.15,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225858110386e-11,
+            -6.258072746701778e-24,
+            1.5657419280858926e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900774e-06,
+            -2.441648635159867e-05
+          ]
+        },
+        {
+          "stamp": 11.17,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225850565059e-11,
+            -6.2580727348877465e-24,
+            1.565741924093423e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598674e-05
+          ]
+        },
+        {
+          "stamp": 11.19,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225850823463e-11,
+            -6.258072735292338e-24,
+            1.565741938732487e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900774e-06,
+            -2.441648635159866e-05
+          ]
+        },
+        {
+          "stamp": 11.21,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.190222585156766e-11,
+            -6.258072736457557e-24,
+            1.565741938732487e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900774e-06,
+            -2.441648635159866e-05
+          ]
+        },
+        {
+          "stamp": 11.23,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225854699489e-11,
+            -6.258072741361191e-24,
+            1.5657419094543733e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598688e-05
+          ]
+        },
+        {
+          "stamp": 11.25,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225860901125e-11,
+            -6.2580727510713524e-24,
+            1.5657419081235524e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159869e-05
+          ]
+        },
+        {
+          "stamp": 11.27,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225862722855e-11,
+            -6.258072753923714e-24,
+            1.5657419067927386e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159869e-05
+          ]
+        },
+        {
+          "stamp": 11.29,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225863691861e-11,
+            -6.258072755440924e-24,
+            1.5657418575522709e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598742e-05
+          ]
+        },
+        {
+          "stamp": 11.31,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225866017475e-11,
+            -6.258072759082233e-24,
+            1.56574185622145e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598742e-05
+          ]
+        },
+        {
+          "stamp": 11.33,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225867412843e-11,
+            -6.2580727612670196e-24,
+            1.5657418628755612e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598735e-05
+          ]
+        },
+        {
+          "stamp": 11.35,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225870901262e-11,
+            -6.2580727667289864e-24,
+            1.5657418681988445e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598732e-05
+          ]
+        },
+        {
+          "stamp": 11.37,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225875164886e-11,
+            -6.2580727734047195e-24,
+            1.5657418256124879e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598773e-05
+          ]
+        },
+        {
+          "stamp": 11.39,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225873201034e-11,
+            -6.258072770329833e-24,
+            1.5657418429131935e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598756e-05
+          ]
+        },
+        {
+          "stamp": 11.41,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225872141589e-11,
+            -6.258072768671013e-24,
+            1.5657418389207241e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159876e-05
+          ]
+        },
+        {
+          "stamp": 11.43,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225868394768e-11,
+            -6.2580727628044575e-24,
+            1.5657417950035464e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598803e-05
+          ]
+        },
+        {
+          "stamp": 11.45,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225868343088e-11,
+            -6.258072762723541e-24,
+            1.5657418096426102e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159879e-05
+          ]
+        },
+        {
+          "stamp": 11.47,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225865242272e-11,
+            -6.258072757868462e-24,
+            1.5657417936727325e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598807e-05
+          ]
+        },
+        {
+          "stamp": 11.49,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225862296495e-11,
+            -6.258072753256134e-24,
+            1.5657417737103785e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598824e-05
+          ]
+        },
+        {
+          "stamp": 11.51,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225859738323e-11,
+            -6.258072749250695e-24,
+            1.5657417444322717e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598854e-05
+          ]
+        },
+        {
+          "stamp": 11.53,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225858420475e-11,
+            -6.258072747187286e-24,
+            1.5657417750411926e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598824e-05
+          ]
+        },
+        {
+          "stamp": 11.55,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225860125924e-11,
+            -6.258072749857579e-24,
+            1.5657418136350802e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598786e-05
+          ]
+        },
+        {
+          "stamp": 11.57,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225850203305e-11,
+            -6.25807273432132e-24,
+            1.5657417470939137e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159885e-05
+          ]
+        },
+        {
+          "stamp": 11.59,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225848807939e-11,
+            -6.258072732136536e-24,
+            1.5657417484247415e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159885e-05
+          ]
+        },
+        {
+          "stamp": 11.61,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225849776942e-11,
+            -6.258072733653747e-24,
+            1.565741759071336e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.441648635159884e-05
+          ]
+        },
+        {
+          "stamp": 11.63,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225864777148e-11,
+            -6.2580727571401976e-24,
+            1.5657416752294708e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598925e-05
+          ]
+        },
+        {
+          "stamp": 11.65,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225873821203e-11,
+            -6.258072771300848e-24,
+            1.56574164062806e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.441648635159896e-05
+          ]
+        },
+        {
+          "stamp": 11.67,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225885397591e-11,
+            -6.2580727894264834e-24,
+            1.565741695191818e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598905e-05
+          ]
+        },
+        {
+          "stamp": 11.69,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225884699905e-11,
+            -6.25807278833409e-24,
+            1.5657416911993416e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598908e-05
+          ]
+        },
+        {
+          "stamp": 11.71,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225883382059e-11,
+            -6.258072786270681e-24,
+            1.5657417337856914e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.036380228390078e-06,
+            -2.4416486351598864e-05
+          ]
+        },
+        {
+          "stamp": 11.73,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.19022258801262e-11,
+            -6.258072781172845e-24,
+            1.5657416938609972e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598905e-05
+          ]
+        },
+        {
+          "stamp": 11.75,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225882400134e-11,
+            -6.2580727847332355e-24,
+            1.5657416845452375e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598915e-05
+          ]
+        },
+        {
+          "stamp": 11.77,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225885087508e-11,
+            -6.258072788940972e-24,
+            1.565741680552775e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.441648635159892e-05
+          ]
+        },
+        {
+          "stamp": 11.79,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225884002225e-11,
+            -6.258072787241695e-24,
+            1.5657416406280876e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.441648635159896e-05
+          ]
+        },
+        {
+          "stamp": 11.81,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225882193413e-11,
+            -6.258072784409564e-24,
+            1.5657416166732571e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598983e-05
+          ]
+        },
+        {
+          "stamp": 11.83,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225874544728e-11,
+            -6.258072772433699e-24,
+            1.5657416153424291e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598983e-05
+          ]
+        },
+        {
+          "stamp": 11.85,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225872800519e-11,
+            -6.258072769702715e-24,
+            1.5657416246581958e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598973e-05
+          ]
+        },
+        {
+          "stamp": 11.870000000000001,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225869118297e-11,
+            -6.25807276393731e-24,
+            1.5657416060266625e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598993e-05
+          ]
+        },
+        {
+          "stamp": 11.89,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225867257806e-11,
+            -6.2580727610242624e-24,
+            1.5657416113499597e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351598986e-05
+          ]
+        },
+        {
+          "stamp": 11.91,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225866947722e-11,
+            -6.258072760538754e-24,
+            1.5657415661019681e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351599034e-05
+          ]
+        },
+        {
+          "stamp": 11.93,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225862503216e-11,
+            -6.258072753579805e-24,
+            1.5657415847334945e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351599013e-05
+          ]
+        },
+        {
+          "stamp": 11.95,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225868808213e-11,
+            -6.258072763451801e-24,
+            1.565741558117029e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.441648635159904e-05
+          ]
+        },
+        {
+          "stamp": 11.97,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225871960713e-11,
+            -6.2580727683878e-24,
+            1.5657415607786846e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.4416486351599037e-05
+          ]
+        },
+        {
+          "stamp": 11.99,
+          "world_base": [
+            0.001995374244087228,
+            -2.9876602012884e-06,
+            2.44164879173406e-05
+          ],
+          "map_base": [
+            -1.1902225874777288e-11,
+            -6.2580727727978294e-24,
+            1.565741578079383e-12
+          ],
+          "world_to_map": [
+            -0.0019953741824465035,
+            3.0363802283900783e-06,
+            -2.441648635159902e-05
+          ]
+        }
+      ],
+      "world_to_map_se2": [
+        -0.001995374182446503,
+        3.036380228390078e-06,
+        -2.4416486351598834e-05
+      ],
+      "spawn_world_pose": [
+        0.001995374244087228,
+        -2.987660201288399e-06,
+        2.44164879173406e-05
+      ],
+      "initial_map_pose": [
+        -1.1902225383697321e-11,
+        8.470329472543003e-22,
+        1.5657417650285534e-12
+      ],
+      "model_to_base": {
+        "urdf_root": "base_link",
+        "planar_model_frame_convention": "Gazebo spawn model frame follows URDF root",
+        "reference": "base_link"
+      },
+      "model_to_base_se2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_description_sha256": "0887c9c5ab9bb66fd1410efa57f9a01e6ef66ef31ff21a235273d467b6f8b1f7",
+      "initial_absolute_localisation_error_excluded": true,
+      "owned_mapping_process": {
+        "pid": 30368,
+        "birth": "2147454",
+        "command": [
+          "ros2",
+          "launch",
+          "slam_toolbox",
+          "online_async_launch.py",
+          "use_sim_time:=true",
+          "slam_params_file:=/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/config/slam_mapping.yaml"
+        ],
+        "log": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/audit/manual_mapping/mapping.log",
+        "started_wall": 1796504912.1317937
+      },
+      "world_sha256": "aa16459e2dc5b2ca2d4fcbc3b23e7bab092368a0beaae6f6b506a937b60574ef"
+    },
+    "capture_sim_s": 1477.015,
+    "same_mapping_session": true,
+    "mapping_preparation": {
+      "do_loop_closing": true,
+      "sensor_rates_record": "audit/manual_mapping/preparation_runtime_changes.json",
+      "tf_fix_record": "audit/tf2_fix_provenance.json",
+      "periodic_native_graph_checkpoints": true,
+      "formal_trial": false
+    },
+    "mapping_evidence": {
+      "audit/manual_mapping/preparation_runtime_changes.json": {
+        "sha256": "2b0cfe42fa30fa7fa6e15fe12ec6644d874637d0c9972e5c624c0dba8fb27c82",
+        "content": {
+          "purpose": "MAP_PREPARATION_ONLY_NOT_A_TRIAL",
+          "rates": [
+            {
+              "service": "/world/group7_localisation_eval/model/standard_dock/link/green_buoy_link/sensor/green_buoy/scan/set_rate",
+              "mapping_rate_hz": 2.0,
+              "original_rate_hz": null,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/standard_dock/link/halo_link/sensor/halo/scan/set_rate",
+              "mapping_rate_hz": 2.0,
+              "original_rate_hz": null,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/standard_dock/link/red_buoy_link/sensor/red_buoy/scan/set_rate",
+              "mapping_rate_hz": 2.0,
+              "original_rate_hz": null,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/standard_dock/link/yellow_buoy_link/sensor/yellow_buoy/scan/set_rate",
+              "mapping_rate_hz": 2.0,
+              "original_rate_hz": null,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_front_left/scan/set_rate",
+              "mapping_rate_hz": 10.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_front_right/scan/set_rate",
+              "mapping_rate_hz": 10.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_side_left/scan/set_rate",
+              "mapping_rate_hz": 10.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/base_link/sensor/cliff_side_right/scan/set_rate",
+              "mapping_rate_hz": 10.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_center_left/sensor/ir_intensity_front_center_left/scan/set_rate",
+              "mapping_rate_hz": 5.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_center_right/sensor/ir_intensity_front_center_right/scan/set_rate",
+              "mapping_rate_hz": 5.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_left/sensor/ir_intensity_front_left/scan/set_rate",
+              "mapping_rate_hz": 5.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_front_right/sensor/ir_intensity_front_right/scan/set_rate",
+              "mapping_rate_hz": 5.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_left/sensor/ir_intensity_left/scan/set_rate",
+              "mapping_rate_hz": 5.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_right/sensor/ir_intensity_right/scan/set_rate",
+              "mapping_rate_hz": 5.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/ir_intensity_side_left/sensor/ir_intensity_side_left/scan/set_rate",
+              "mapping_rate_hz": 5.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/set_rate",
+              "mapping_rate_hz": 0.2,
+              "original_rate_hz": 30.0,
+              "exit": 0
+            },
+            {
+              "service": "/world/group7_localisation_eval/model/turtlebot4/link/rplidar_link/sensor/rplidar/scan/set_rate",
+              "mapping_rate_hz": 15.0,
+              "original_rate_hz": 62.0,
+              "exit": 0
+            }
+          ],
+          "restore_policy": "Fresh trial robot spawn restores original rates; no SDF/URDF edits"
+        }
+      },
+      "audit/tf2_fix_provenance.json": {
+        "sha256": "ebc1669e51ec4fd84031c685cab3e7be97e29eb02070a83ba1dea2d83abde4ef",
+        "content": {
+          "base_tag": "0.36.22",
+          "base_commit": "62335b1e1506785a283ba121f451bb962e9b6db3",
+          "fix_source_commit": "06e80a9880d396a2d1935aed8c4e11fa5d66e06f",
+          "changed_files": [
+            "tf2/src/buffer_core.cpp"
+          ],
+          "public_headers_changed": false,
+          "scope": "isolated study overlay only; system ROS installation untouched",
+          "patched_source_sha256": "35b12cd9f26ee24b7f22752697adc52ceabfabe1ad70c446122a6499dfa7b9c2",
+          "runtime_library_sha256": "d19a4cf98313b100c603237d6bfbb026c8be381ea7d536ca58348690b0a9a0e9",
+          "system_packages": [
+            "ros-jazzy-tf2 0.36.22-1noble.20260902.041654",
+            "ros-jazzy-tf2-ros 0.36.23-1noble.20261105.103321"
+          ]
+        }
+      },
+      "audit/manual_mapping/slam_runtime_parameters.yaml": {
+        "sha256": "636891a32bb116540f3620a72b4103fcc41cf08833cdc91d49d0b52bca8a8ae9",
+        "content": {
+          "/slam_toolbox": {
+            "ros__parameters": {
+              "/bond_disable_heartbeat_timeout": true,
+              "angle_variance_penalty": 1.0,
+              "base_frame": "base_link",
+              "ceres_dogleg_type": "TRADITIONAL_DOGLEG",
+              "ceres_linear_solver": "SPARSE_NORMAL_CHOLESKY",
+              "ceres_loss_function": "None",
+              "ceres_preconditioner": "SCHUR_JACOBI",
+              "ceres_trust_strategy": "LEVENBERG_MARQUARDT",
+              "check_min_dist_and_heading_precisely": false,
+              "coarse_angle_resolution": 0.0349,
+              "coarse_search_angle_offset": 0.349,
+              "correlation_search_space_dimension": 0.5,
+              "correlation_search_space_resolution": 0.01,
+              "correlation_search_space_smear_deviation": 0.1,
+              "debug_logging": false,
+              "distance_variance_penalty": 0.5,
+              "do_loop_closing": true,
+              "enable_interactive_mode": true,
+              "fine_search_angle_offset": 0.00349,
+              "interactive_mode": false,
+              "link_match_minimum_response_fine": 0.3,
+              "link_scan_maximum_distance": 1.5,
+              "loop_match_maximum_variance_coarse": 1.0,
+              "loop_match_minimum_chain_size": 10,
+              "loop_match_minimum_response_coarse": 0.5,
+              "loop_match_minimum_response_fine": 0.6,
+              "loop_search_maximum_distance": 2.0,
+              "loop_search_space_dimension": 4.0,
+              "loop_search_space_resolution": 0.05,
+              "loop_search_space_smear_deviation": 0.03,
+              "map_file_name": "",
+              "map_frame": "map",
+              "map_name": "/map",
+              "map_start_at_dock": false,
+              "map_start_pose": [],
+              "map_update_interval": 2.0,
+              "max_laser_range": 12.0,
+              "min_pass_through": 1,
+              "minimum_angle_penalty": 0.9,
+              "minimum_distance_penalty": 0.5,
+              "minimum_time_interval": 0.1,
+              "minimum_travel_distance": 0.05,
+              "minimum_travel_heading": 0.05,
+              "mode": "mapping",
+              "occupancy_threshold": 0.1,
+              "odom_frame": "odom",
+              "paused_new_measurements": false,
+              "paused_processing": false,
+              "position_covariance_scale": 1.0,
+              "qos_overrides": {
+                "/clock": {
+                  "subscription": {
+                    "depth": 1,
+                    "durability": "volatile",
+                    "history": "keep_last",
+                    "reliability": "best_effort"
+                  }
+                },
+                "/tf": {
+                  "publisher": {
+                    "depth": 100,
+                    "durability": "volatile",
+                    "history": "keep_last",
+                    "reliability": "reliable"
+                  }
+                }
+              },
+              "resolution": 0.05,
+              "restamp_tf": false,
+              "scan_buffer_maximum_scan_distance": 10.0,
+              "scan_buffer_size": 10,
+              "scan_queue_size": 1,
+              "scan_topic": "/scan",
+              "solver_plugin": "solver_plugins::CeresSolver",
+              "stack_size_to_use": 40000000,
+              "start_type_description_service": true,
+              "tf_buffer_duration": 30.0,
+              "throttle_scans": 1,
+              "transform_publish_period": 0.05,
+              "transform_timeout": 0.3,
+              "use_lifecycle_manager": false,
+              "use_map_saver": true,
+              "use_response_expansion": true,
+              "use_scan_barycenter": true,
+              "use_scan_matching": true,
+              "use_sim_time": true,
+              "yaw_covariance_scale": 1.0
+            }
+          }
+        }
+      }
+    },
+    "map_header_stamp": 1475.55,
+    "map_dimensions": [
+      403,
+      403
+    ],
+    "files": {
+      "common_map.yaml": "098fa2eb3847037c7503ef186912c5986921d0b101e12d2f1a201d7ab649d3e6",
+      "common_map.pgm": "dd4e32889f94f1c471f4fed4a0f9c5075afcb5ceffa7285990b64a357546539f",
+      "common_map.posegraph": "afe004c10a5f301d6dd4220dbbde9c01085b1ce0aabc72cb6ff4e6a6f63e6d67",
+      "common_map.data": "0a3c74340b9a42f299aa5c179dc19c6937f6a571787ac9b8f68113744c3ac339"
+    },
+    "world_sha256": "aa16459e2dc5b2ca2d4fcbc3b23e7bab092368a0beaae6f6b506a937b60574ef",
+    "waypoints_sha256": "1afe2740d97aa1d5abf178265c74c91da873c7064ce86977fbe750c02899a6df",
+    "nav2_sha256": "c6a074836b8dccfcb04115996960b22b625915beac2f4a5ab29ee412e8a44c6f",
+    "configuration_hashes": {
+      "map_server.yaml": "9b9a2e71eb715dcec1d6759bc06b2e79bfd1bfa8cac327e6d3ccfbdf72ab8f3d",
+      "waypoints.yaml": "1afe2740d97aa1d5abf178265c74c91da873c7064ce86977fbe750c02899a6df",
+      "slam_localisation.yaml": "25283032e57264e9d4ef9828ba10570f504af9fe8655f1c5fc390016ae879860",
+      "slam_mapping.yaml": "2f03dc1d39606c69b225833097319831d0d5bc30822e9472821aef8854df45b7",
+      "nav2.yaml": "c6a074836b8dccfcb04115996960b22b625915beac2f4a5ab29ee412e8a44c6f",
+      "experiment.yaml": "979c401847870ceb2c7c9e60d071dd1ccfe7af678466d3afde03e5af10ad4440",
+      "odom.yaml": "d087c70e33672442894bf0ea6ab4850d3dc5ce0ac9205111bfd0115ba05d91e8",
+      "pf.yaml": "f5216a9fb34270dd9bc9c745c3d49a204891041d7f8902761eabf53d5554d53a",
+      "common_sensor_rates.yaml": "91e760d5a8140849ebef70a528e7eb60db78ff4becbbfe5ac6cf782f2c0dad9c",
+      "runtime_robot_model_policy.yaml": "8f5d3094d1d2d83ace38df88ace594e613f5e900c19622a0d7b208c542039e9e"
+    },
+    "robot_description_sha256": "0887c9c5ab9bb66fd1410efa57f9a01e6ef66ef31ff21a235273d467b6f8b1f7",
+    "upstream_commit": "985e055e253fb9b7d7a745d06033b3f2230a71db",
+    "route_geometry_validation": {
+      "valid": true,
+      "method": "known-free 0.35m eight-neighbour A* without corner cuts",
+      "leg_lengths_m": [
+        4.665685494473368,
+        0.6000000089406967,
+        4.114213623679651,
+        0.800000011920929
+      ]
+    },
+    "initial_absolute_registration_error_excluded": true,
+    "parent_map_manifest_sha256": "287febc7fa12ac56a924b7deb96bafea5c06e4d90cf9f4f2ca19284a0b39c88f",
+    "route_id": "R1",
+    "preflight_amendment": "Before any measured trials: common sensor rates, goal-angle activation matched to 0.15 m position tolerance, and common 900 s goal / 2400 s route simulation deadlines; original maps unchanged.",
+    "known_initial_pose_pf_prior": {
+      "standard_deviation_x_m": 0.03,
+      "standard_deviation_y_m": 0.03,
+      "standard_deviation_yaw_rad": 0.03,
+      "basis": "Declared known spawn and one frozen preparation-time map registration; no runtime truth or trajectory alignment.",
+      "seed_schedule_unchanged": true,
+      "start_check_limits_unchanged": true,
+      "particle_count_unchanged": 500
+    },
+    "runtime_robot_model_policy": {
+      "scope": "IDENTICAL_ALL_ROUTES_ALL_ARMS_BEFORE_MEASURED_TRIALS",
+      "allowed_change": "Four downward cliff GPU sensors: one to three horizontal rays, same five-degree field of view.",
+      "original_body_tf_and_localisation_lidar_required_unchanged": true,
+      "safety_callback_disabled": false,
+      "template_provenance": {
+        "system_files_modified": false,
+        "source": "/opt/ros/jazzy/share/irobot_create_description",
+        "original_sha256": "2407095eea8cf2e4fb913068ec9932687b093884420990986837a4aa8671fc1f",
+        "patched_sha256": "1044680abfd0c53a3b7ad5f8feb803cc4b23bf89311e6e8c0c5e5b7fd706733a",
+        "samples_before": 1,
+        "samples_after": 3,
+        "fov_degrees_unchanged": 5,
+        "safety_callback_unchanged": true,
+        "scope": "All trial arms and routes; no robot body, localisation LiDAR, or TF geometry changes intended."
+      },
+      "static_probe_hazard_count": 0,
+      "live_navigation_validation_pending": true
+    }
+  },
+  "preflight_waiver": {
+    "authorized": true,
+    "instruction_zh": "\u76f4\u63a5\u5f00\u59cb\u5b9e\u9a8c\uff0c\u8df3\u8fc7\u9a8c\u8bc1",
+    "client_date": "2026-12-06",
+    "recorded_unix_s": 1796513337.1941054,
+    "scope": "Skip remaining preparation pilots; retain per-trial startup checks, raw logging, failures and the first-45 data review.",
+    "completed_or_failed_pilots_preserved": [
+      {
+        "route_id": "R1",
+        "group": "A",
+        "block": 1,
+        "directory": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/pilot_results/pilot_A_01_20261205_224143",
+        "process_exit": 0,
+        "route_complete": true,
+        "valid_for_comparison": true,
+        "initialisation_invalid": false
+      },
+      {
+        "route_id": "R1",
+        "group": "B",
+        "block": 1,
+        "directory": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/pilot_results/pilot_B_01_20261205_225106",
+        "process_exit": 0,
+        "route_complete": true,
+        "valid_for_comparison": true,
+        "initialisation_invalid": false
+      },
+      {
+        "route_id": "R1",
+        "group": "C",
+        "block": 1,
+        "directory": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R1/pilot_results/pilot_C_01_20261205_225954",
+        "process_exit": 0,
+        "route_complete": true,
+        "valid_for_comparison": true,
+        "initialisation_invalid": false
+      },
+      {
+        "route_id": "R2",
+        "group": "A",
+        "block": 1,
+        "directory": "/home/lucas/Documents/Group7/Rescued_vehicle/localisation_closed_loop_eval_20261206/route_study/R2/pilot_results/pilot_A_01_20261205_231549",
+        "process_exit": 0,
+        "route_complete": false,
+        "valid_for_comparison": false,
+        "initialisation_invalid": false
+      }
+    ],
+    "remaining_pilots_are_not_claimed_validated": true,
+    "controls": "Existing frozen routes, algorithms, robot, physics, sensor rates, seeds, deadlines and tolerances unchanged."
+  }
+}

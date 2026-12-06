@@ -1,0 +1,46 @@
+route_id: R1
+description: 短路线：南侧通道 / Short southern corridor
+frame_id: map
+waypoints:
+- id: south
+  x: -0.002105248371017781
+  y: -4.4999969622784
+  yaw: -2.4416486351598834e-05
+  configured_world_pose:
+  - 0.0
+  - -4.5
+  - 0.0
+- id: east_turn
+  x: 0.5978947514501327
+  y: -4.500011612170209
+  yaw: 1.570771910308545
+  configured_world_pose:
+  - 0.6
+  - -4.5
+  - 1.5707963267948966
+- id: return_corridor
+  x: -0.4020149072522929
+  y: -0.7999871967867661
+  yaw: 1.570771910308545
+  configured_world_pose:
+  - -0.4
+  - -0.8
+  - 1.5707963267948966
+- id: home
+  x: -0.4000000000119022
+  y: -6.262967033009159e-13
+  yaw: -3.1415926535882277
+  configured_world_pose:
+  - -0.3980046256366798
+  - -1.2754255367254222e-05
+  - -3.1415682371018763
+geometry_only_not_live_validated: true
+minimum_clearance_m: 0.35
+nominal_grid_path_lengths_m:
+- 4.665685494473368
+- 0.6000000089406967
+- 4.114213623679651
+- 0.800000011920929
+nominal_total_grid_length_m: 10.179899139014644
+waypoint_failure_policy: No waypoint retries; no skipping; terminate on first rejected/failed/canceled/timed-out
+  goal.

@@ -1,0 +1,58 @@
+{
+  "enough_samples": true,
+  "n": 5,
+  "limits": {
+    "position_m": 0.1,
+    "heading_deg": 5.0,
+    "spawn_position_m": 0.03,
+    "spawn_heading_deg": 3.0
+  },
+  "alignment": "fixed preparation-time world/map calibration; no per-trial re-alignment",
+  "samples": [
+    {
+      "stamp": 24.495,
+      "position_error_m": 2.7504386142377955e-19,
+      "heading_error_deg": 4.4164322482233346e-16,
+      "spawn_error_m": 8.470329472543003e-22,
+      "spawn_heading_error_deg": 0.0,
+      "source_dt_s": 0.015000000000000568
+    },
+    {
+      "stamp": 24.99,
+      "position_error_m": 2.9380373037265807e-19,
+      "heading_error_deg": 4.6779716512698555e-16,
+      "spawn_error_m": 8.470329472543003e-22,
+      "spawn_heading_error_deg": 0.0,
+      "source_dt_s": 0.00999999999999801
+    },
+    {
+      "stamp": 25.49,
+      "position_error_m": 3.4031583078755605e-19,
+      "heading_error_deg": 4.973823794046781e-16,
+      "spawn_error_m": 8.470329472543003e-22,
+      "spawn_heading_error_deg": 0.0,
+      "source_dt_s": 0.00999999999999801
+    },
+    {
+      "stamp": 25.99,
+      "position_error_m": 4.1659575716956803e-19,
+      "heading_error_deg": 5.13242498727443e-16,
+      "spawn_error_m": 8.470329472543003e-22,
+      "spawn_heading_error_deg": 0.0,
+      "source_dt_s": 0.00999999999999801
+    },
+    {
+      "stamp": 26.495,
+      "position_error_m": 4.694646117791523e-19,
+      "heading_error_deg": 5.319238818674709e-16,
+      "spawn_error_m": 8.470329472543003e-22,
+      "spawn_heading_error_deg": 0.0,
+      "source_dt_s": 0.015000000000000568
+    }
+  ],
+  "mean_position_error_m": 3.590447583065428e-19,
+  "mean_heading_error_deg": 4.903978299897822e-16,
+  "max_spawn_error_m": 8.470329472543003e-22,
+  "max_spawn_heading_error_deg": 0.0,
+  "passed": true
+}

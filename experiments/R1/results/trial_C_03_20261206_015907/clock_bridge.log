@@ -1,0 +1,4 @@
+[INFO] [1796522348.340587365] [eval_clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[INFO] [1796522888.625858779] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+corrupted double-linked list
+[ros2run]: Aborted

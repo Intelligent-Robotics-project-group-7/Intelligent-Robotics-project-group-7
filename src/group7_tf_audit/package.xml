@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>group7_tf_audit</name><version>0.1.0</version>
+  <description>Read-only TF publisher provenance / 只读 TF 来源审计</description>
+  <maintainer email="lucas@example.invalid">Group 7</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend><depend>tf2_msgs</depend><depend>std_msgs</depend>
+  <depend>cyclonedds</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

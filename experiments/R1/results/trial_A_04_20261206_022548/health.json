@@ -1,0 +1,187 @@
+{
+  "trial_id": "trial_A_04_20261206_022548",
+  "group": "A",
+  "sim_s": 437.74,
+  "wall_monotonic_s": 41044.523395599,
+  "counts": {
+    "scan": 6431,
+    "odom_native": 4356,
+    "clock": 84876,
+    "hazard": 26312,
+    "ground_truth_world": 4244,
+    "ground_truth_map": 4244,
+    "slam_raw": 328,
+    "estimate_nav_tf": 4233
+  },
+  "last_sources": {
+    "scan": 437.71,
+    "odom_native": 437.73,
+    "clock": 437.74,
+    "hazard": 437.725,
+    "ground_truth_world": 437.66,
+    "ground_truth_map": 437.66,
+    "slam_raw": 432.365,
+    "estimate_nav_tf": 437.695
+  },
+  "authority": {
+    "expected": "slam_toolbox",
+    "publishers": [
+      "slam_toolbox"
+    ],
+    "gids": [
+      "011015154814d935f9ab8cc400002903"
+    ],
+    "unresolved": [],
+    "valid": true
+  },
+  "scan": {
+    "stamp": 437.71,
+    "frame": "turtlebot4/rplidar_link/rplidar",
+    "n": 640
+  },
+  "odom": {
+    "stamp": 437.73,
+    "pose": [
+      -1.2110629262614347,
+      -0.555555945905358,
+      -2.7565139122471085
+    ],
+    "v": -1.1956581316801425e-16,
+    "w": -4.647510640926683e-16,
+    "frame": "odom",
+    "child": "base_link"
+  },
+  "truth": {
+    "stamp": 437.72,
+    "world_base": [
+      -0.4179394345586887,
+      -0.0872762596490508,
+      2.939676391665406
+    ],
+    "map_base": [
+      -0.41993693959615713,
+      -0.08726301863030819,
+      2.9396519751790544
+    ]
+  },
+  "initial_truth": {
+    "stamp": 13.36,
+    "world_base": [
+      0.001995374244087228,
+      -2.9876602012884e-06,
+      2.44164879173406e-05
+    ],
+    "map_base": [
+      -1.1902225383697347e-11,
+      0.0,
+      1.5657417650285534e-12
+    ]
+  },
+  "estimate": {
+    "stamp": 437.695,
+    "pose": [
+      -0.42110062504590995,
+      -0.08499370198699432,
+      2.9624547057609885
+    ],
+    "valid": true
+  },
+  "pf_health": null,
+  "clock_resets": 0,
+  "hazard_messages": 26312,
+  "bumper_contact_episodes": 0,
+  "collision_scope": "Bumper hazard episodes only; not exhaustive body collision measurement.",
+  "truth_wrong_child": 0,
+  "truth_wrong_frame": 0,
+  "cmd_vel_publishers": [
+    "cmd_vel_bridge"
+  ],
+  "input_publishers": {
+    "/clock": [
+      {
+        "node": "eval_clock_bridge",
+        "type": "rosgraph_msgs/msg/Clock",
+        "gid": "0110b9e02844ff2912b54d7900001703"
+      }
+    ],
+    "/scan": [
+      {
+        "node": "lidar_bridge",
+        "type": "sensor_msgs/msg/LaserScan",
+        "gid": "01108504d6dc31e96f736f9c00001803"
+      }
+    ],
+    "/odom": [
+      {
+        "node": "diffdrive_controller",
+        "type": "nav_msgs/msg/Odometry",
+        "gid": "0110eb27ec02640e0857ff0800007d03"
+      }
+    ],
+    "/sim_ground_truth_pose": [
+      {
+        "node": "pose_republisher_node",
+        "type": "nav_msgs/msg/Odometry",
+        "gid": "0110da955a50e2789e4d18a100001903"
+      }
+    ]
+  },
+  "nodes": [
+    "launch_ros_125734",
+    "tf_odom_std_dock_link_publisher",
+    "ir_intensity_left_bridge",
+    "ir_intensity_front_center_right_bridge",
+    "cmd_vel_bridge",
+    "slam_toolbox",
+    "transform_listener_impl_5d3d0b825000",
+    "mock_publisher",
+    "ir_intensity_front_left_bridge",
+    "cliff_side_right_bridge",
+    "eval_logger",
+    "dock_state_publisher",
+    "sensors_node",
+    "cliff_front_left_bridge",
+    "joint_state_publisher",
+    "cliff_side_left_bridge",
+    "ui_mgr",
+    "motion_control",
+    "cliff_front_right_bridge",
+    "lidar_bridge",
+    "ir_intensity_side_left_bridge",
+    "hmi_led_msg_bridge",
+    "hmi_buttons_msg_bridge",
+    "hazards_vector_publisher",
+    "lifecycle_manager_eval_map",
+    "camera_bridge",
+    "turtlebot4_node",
+    "ir_intensity_right_bridge",
+    "robot_state",
+    "camera_stf",
+    "interface_buttons_node",
+    "eval_clock_bridge",
+    "map_server",
+    "ir_intensity_vector_publisher",
+    "pose_bridge",
+    "robot_state_publisher",
+    "ir_intensity_front_right_bridge",
+    "bt_navigator",
+    "bt_navigator_navigate_through_poses_rclcpp_node",
+    "ir_intensity_front_center_left_bridge",
+    "turtlebot4_gz_hmi_node",
+    "hmi_display_msg_bridge",
+    "rplidar_stf",
+    "pose_republisher_node",
+    "buttons_msg_bridge",
+    "odom_base_tf_bridge",
+    "planner_server",
+    "global_costmap",
+    "gz_ros_control",
+    "controller_manager",
+    "joint_state_broadcaster",
+    "diffdrive_controller",
+    "bumper_contact_bridge",
+    "wheel_status_publisher",
+    "kidnap_estimator_publisher",
+    "eval_tf_authority_audit"
+  ]
+}
